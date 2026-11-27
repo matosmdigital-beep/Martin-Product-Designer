@@ -1,0 +1,144 @@
+---
+import { TIPOS_DE_PROYECTO } from '../lib/sitio';
+
+export interface Props {
+  /** Email alternativo que se ofrece si el envío falla. */
+  emailAlternativo: string;
+}
+
+const { emailAlternativo } = Astro.props;
+
+// La clave de Web3Forms se lee de la variable de entorno; nunca se escribe en el código.
+const claveAcceso = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const configurado = claveAcceso.trim().length > 0;
+// Sin JavaScript, Web3Forms redirige aquí tras enviar.
+const urlGracias = new URL('/contacto/gracias/', Astro.site).href;
+
+const campo =
+  'bg-surface border-line text-ink w-full rounded-sm border px-3 py-2.5 text-base transition-colors ' +
+  'hover:border-muted focus-visible:border-ink aria-[invalid=true]:border-danger';
+const etiqueta = 'font-semibold';
+const error = 'text-danger text-sm empty:hidden';
+---
+
+{
+  import.meta.env.DEV && !configurado && (
+    <p class="border-line bg-surface mb-6 rounded-sm border p-4 text-sm" role="note">
+      <strong>Aviso solo visible en desarrollo:</strong> falta <code>PUBLIC_WEB3FORMS_KEY</code> en tu archivo
+      <code>.env</code>. El formulario se muestra, pero no enviará mensajes hasta que la añadas.
+    </p>
+  )
+}
+
+<form
+  id="formulario-contacto"
+  class="flex flex-col gap-6"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  accept-charset="UTF-8"
+  data-configurado={configurado ? 'si' : 'no'}
+  data-email={emailAlternativo}
+>
+  <input type="hidden" name="access_key" value={claveAcceso} />
+  <input type="hidden" name="subject" value="Nuevo mensaje desde el portafolio" />
+  <input type="hidden" name="from_name" value="Portafolio · Martín García" />
+  <input type="hidden" name="redirect" value={urlGracias} />
+
+  <!-- Honeypot anti-spam: invisible para personas; si un bot lo marca, Web3Forms descarta el envío. -->
+  <div class="solo-lectores" aria-hidden="true">
+    <label>
+      No marques esta casilla
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <p class="text-muted text-sm">Los campos marcados con * son obligatorios.</p>
+
+  <div class="flex flex-col gap-2">
+    <label for="campo-nombre" class={etiqueta}>Nombre *</label>
+    <input
+      id="campo-nombre"
+      name="name"
+      type="text"
+      autocomplete="name"
+      required
+      maxlength="120"
+      aria-describedby="error-nombre"
+      class={campo}
+      data-mensaje-requerido="Escribe tu nombre."
+    />
+    <p id="error-nombre" class={error}></p>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label for="campo-email" class={etiqueta}>Email *</label>
+    <input
+      id="campo-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+      required
+      maxlength="200"
+      aria-describedby="error-email"
+      class={campo}
+      data-mensaje-requerido="Escribe tu email para que pueda responderte."
+      data-mensaje-formato="Escribe un email válido, por ejemplo nombre@empresa.com."
+    />
+    <p id="error-email" class={error}></p>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label for="campo-empresa" class={etiqueta}>
+      Empresa <span class="text-muted font-normal">(opcional)</span>
+    </label>
+    <input
+      id="campo-empresa"
+      name="empresa"
+      type="text"
+      autocomplete="organization"
+      maxlength="120"
+      class={campo}
+    />
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label for="campo-tipo" class={etiqueta}>Tipo de proyecto *</label>
+    <select
+      id="campo-tipo"
+      name="tipo_de_proyecto"
+      required
+      aria-describedby="error-tipo"
+      class={campo}
+      data-mensaje-requerido="Elige el tipo de proyecto."
+    >
+      <option value="">Elige una opción</option>
+      {TIPOS_DE_PROYECTO.map((tipo) => <option value={tipo}>{tipo}</option>)}
+    </select>
+    <p id="error-tipo" class={error}></p>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label for="campo-mensaje" class={etiqueta}>Mensaje *</label>
+    <textarea
+      id="campo-mensaje"
+      name="message"
+      rows="6"
+      required
+      minlength="10"
+      maxlength="5000"
+      aria-describedby="ayuda-mensaje error-mensaje"
+      class={campo}
+      data-mensaje-requerido="Escribe tu mensaje."
+      data-mensaje-corto="El mensaje es muy corto: escribe al menos 10 caracteres."></textarea>
+    <p id="ayuda-mensaje" class="text-muted text-sm">Cuéntame en qué consiste el proyecto y los plazos.</p>
+    <p id="error-mensaje" class={error}></p>
+  </div>
+
+  <div class="flex flex-col items-start gap-4">
+    <button type="submit" class="boton" data-texto-enviando="Enviando…">Enviar mensaje</button>
+    <div id="estado-formulario" role="status" aria-live="polite" class="w-full"></div>
+  </div>
+</form>
+
+<script src="../scripts/contact-form.ts"></script>
