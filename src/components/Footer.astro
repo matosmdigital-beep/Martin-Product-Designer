@@ -1,0 +1,31 @@
+---
+import { obtenerPerfil } from '../lib/contenido';
+
+const perfil = await obtenerPerfil();
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-line mt-section border-t">
+  <div class="contenedor flex flex-col gap-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-muted">© {anio} {perfil.nombre}</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Contacto y redes">
+      <li><a class="hover:underline" href={`mailto:${perfil.email}`}>{perfil.email}</a></li>
+      {
+        perfil.linkedin && (
+          <li>
+            <a class="hover:underline" href={perfil.linkedin} rel="me noopener" target="_blank">
+              LinkedIn<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        )
+      }
+      {
+        perfil.cv && (
+          <li>
+            <a class="hover:underline" href={perfil.cv}>CV</a>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</footer>

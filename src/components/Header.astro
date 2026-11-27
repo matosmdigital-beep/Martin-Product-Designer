@@ -1,0 +1,35 @@
+---
+import Wordmark from '../assets/logo/wordmark.svg';
+import { NAVEGACION, SITIO } from '../lib/sitio';
+
+const ruta = Astro.url.pathname;
+const normalizada = ruta.endsWith('/') ? ruta : `${ruta}/`;
+/** 'page' en la página exacta; 'true' dentro de su sección (p. ej. un caso de estudio). */
+const estadoActual = (href: string) =>
+  normalizada === href ? 'page' : normalizada.startsWith(href) ? 'true' : undefined;
+---
+
+<header class="border-line border-b">
+  <div class="contenedor flex items-center justify-between gap-4 py-4">
+    <a href="/" class="text-ink inline-flex shrink-0 items-center py-1" aria-label={`${SITIO.nombre}, ir al inicio`}>
+      <Wordmark class="h-7 w-auto sm:h-8" aria-hidden="true" focusable="false" />
+    </a>
+    <nav aria-label="Principal">
+      <ul class="flex items-center gap-4 text-sm sm:gap-8 sm:text-base">
+        {
+          NAVEGACION.map(({ href, etiqueta }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={estadoActual(href)}
+                class="text-muted hover:text-ink inline-block py-2 font-medium underline-offset-8 hover:underline [&[aria-current]]:text-ink [&[aria-current]]:underline"
+              >
+                {etiqueta}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
