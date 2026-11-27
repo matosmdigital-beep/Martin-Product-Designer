@@ -1,0 +1,59 @@
+# Portafolio de Martín García (Product Designer)
+
+Sitio estático con casos de estudio. Todo el contenido y la interfaz están en español.
+
+## Stack
+- **Astro 7** (`output: 'static'`, sin adaptador) con TypeScript estricto (`astro/tsconfigs/strictest`).
+- **Tailwind CSS 4** vía `@tailwindcss/vite`. Los tokens están en `src/styles/tokens.css` (`@theme`) y son el **único** lugar con colores, tipografías, espaciados, radios y anchos. Los colores por defecto de Tailwind están desactivados (`--color-*: initial`).
+- **Keystatic** (`@keystatic/astro` 6 + `@keystatic/core`) en modo `storage: 'local'`. **Solo se carga con `astro dev`** gracias a la integración `keystaticSoloEnDev` de `astro.config.mjs`. El build no contiene `/keystatic` ni `/api/keystatic`.
+- **Markdoc** (`@astrojs/markdoc`) para el cuerpo de los casos de estudio (`.mdoc`).
+- **React** solo porque lo necesita el panel de Keystatic. Las islas interactivas pueden usarlo si hace falta.
+- **Web3Forms** para el formulario de contacto (sin servidor propio).
+- `@astrojs/sitemap`, `robots.txt` generado en `src/pages/robots.txt.ts`, transiciones con `<ClientRouter />`.
+- Deploy: Vercel desde GitHub (`matosmdigital-beep/Martin-Product-Designer`), preset Astro, sin adaptador.
+
+## Estructura
+```
+astro.config.mjs        integraciones; Keystatic solo en dev
+keystatic.config.ts     campos del panel (colección "proyectos", singleton "perfil")
+src/content.config.ts   esquemas de Astro: deben reflejar keystatic.config.ts
+src/content/
+  proyectos/*.mdoc      un archivo por caso; el nombre del archivo es el slug
+  perfil.yaml           singleton del perfil
+src/assets/
+  proyectos/<slug>/     imágenes de cada caso (portada y cuerpo); se optimizan con astro:assets
+  perfil/               foto de perfil
+  logo/wordmark.svg     logo del header (fill="currentColor")
+src/styles/tokens.css   tokens de diseño (único lugar)
+src/styles/global.css   base, .contenedor, .prosa, .boton, .enlace, .solo-lectores
+src/layouts/BaseLayout.astro   <head> con SEO, favicon, ClientRouter, skip link, header y footer
+src/components/         Seo, Header, Footer, ProjectCard, ContactCTA, ContactForm
+src/scripts/contact-form.ts    validación y envío del formulario (mejora progresiva)
+src/lib/sitio.ts        nombre del sitio, navegación, tipos de proyecto del formulario
+src/lib/contenido.ts    obtenerProyectos / obtenerDestacados / obtenerPerfil
+src/pages/              /, /proyectos, /proyectos/[slug], /sobre-mi, /contacto, /contacto/gracias, 404
+public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-default.png, site.webmanifest
+```
+
+## Comandos
+- `npm run dev`: servidor local en http://127.0.0.1:4321 y panel en http://127.0.0.1:4321/keystatic. Keystatic fuerza el host `127.0.0.1`. Si Astro lo deja en segundo plano: `npx astro dev stop`, `npx astro dev logs`.
+- `npm run build`: `astro check` (tipos) y build estático en `dist/`.
+- `npm run preview`: sirve `dist/`.
+
+## Variables de entorno (`.env`, ver `.env.example`)
+- `PUBLIC_WEB3FORMS_KEY`: clave de acceso de Web3Forms. Se inserta en el HTML en el build. Sin ella, el formulario se muestra, pero avisa de que no está activo y ofrece el email.
+- `PUBLIC_SITE_URL`: URL pública sin barra final (sitemap, canónicas, Open Graph). Si falta, se usa `https://martin-product-designer.vercel.app`.
+
+## Convenciones
+- **Al añadir o cambiar un campo de contenido**, cambia a la vez `keystatic.config.ts` y `src/content.config.ts`.
+- Imágenes de contenido: siempre en `src/assets/...` con rutas relativas (`../../assets/proyectos/<slug>/archivo.jpg`) para que pasen por `<Image />`. Nunca en `public/`.
+- Estilos: utilidades de Tailwind generadas por los tokens (`bg-paper`, `text-muted`, `mt-section`…). No escribas valores de color ni de espaciado sueltos: añade un token si falta.
+- Accesibilidad: HTML semántico, un solo `h1` por página, labels visibles, errores con `aria-describedby` y `aria-invalid`, estados en `role="status"`, foco visible (token `accent`). Los bordes de los campos usan `muted` (≥3:1); `line` es solo decorativo.
+- Scripts del cliente: inicializa en `astro:page-load` (por las transiciones del ClientRouter) y protégelos de la doble inicialización.
+- El formulario debe funcionar sin JavaScript: POST nativo a Web3Forms con `redirect` a `/contacto/gracias/`.
+- Commits pequeños con mensajes en español.
+
+## Estado
+- Base técnica terminada con un diseño visual neutro y provisional. El siguiente paso es implementar el diseño de Figma (tokens, tipografías e imágenes) y publicar.
+- El contenido es de ejemplo: los 2 proyectos, el perfil, `hola@ejemplo.com` y las imágenes de `src/assets/` son marcadores.
+- `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
