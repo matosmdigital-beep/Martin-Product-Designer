@@ -1,0 +1,19 @@
+---
+export interface Props {
+  titulo?: string;
+  texto?: string;
+}
+
+const {
+  titulo = '¿Hablamos de tu próximo proyecto?',
+  texto = 'Cuéntame qué necesitas y te respondo en un par de días.',
+} = Astro.props;
+---
+
+<section class="contenedor mt-section" aria-labelledby="cta-contacto">
+  <div class="bg-ink text-paper flex flex-col items-start gap-4 rounded-lg p-8 sm:p-12">
+    <h2 id="cta-contacto" class="font-display text-2xl leading-tight font-bold sm:text-3xl">{titulo}</h2>
+    <p class="max-w-prose text-lg opacity-90">{texto}</p>
+    <a href="/contacto/" class="boton bg-paper text-ink hover:bg-surface mt-2">Escríbeme</a>
+  </div>
+</section>

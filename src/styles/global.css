@@ -119,3 +119,54 @@
     border: 0;
   }
 }
+
+@layer components {
+  /* Botón o enlace con aspecto de botón */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+  .boton:hover {
+    background-color: color-mix(in srgb, var(--color-ink) 82%, var(--color-paper));
+  }
+  .boton:active {
+    transform: translateY(1px);
+  }
+  .boton[aria-disabled='true'],
+  .boton:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  /* Variante con borde */
+  .boton-secundario {
+    background-color: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+  .boton-secundario:hover {
+    background-color: var(--color-surface);
+  }
+
+  /* Enlace de texto */
+  .enlace {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .enlace:hover {
+    text-decoration-thickness: 2px;
+  }
+}

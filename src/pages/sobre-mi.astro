@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { obtenerPerfil } from '../lib/contenido';
+
+const perfil = await obtenerPerfil();
+const parrafos = perfil.bio.split(/\n{2,}/).filter(Boolean);
+---
+
+<BaseLayout titulo="Sobre mí" descripcion={`${perfil.nombre}, Product Designer. ${perfil.titular}`}>
+  <div class="contenedor pt-section grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start">
+    {
+      perfil.foto && (
+        <Image
+          src={perfil.foto}
+          alt={perfil.fotoAlt ?? `Retrato de ${perfil.nombre}`}
+          widths={[320, 640, 960]}
+          sizes="(min-width: 48rem) 40vw, 100vw"
+          loading="eager"
+          class="aspect-square w-full max-w-sm rounded-lg object-cover"
+        />
+      )
+    }
+    <div>
+      <h1 class="font-display text-3xl font-bold sm:text-4xl">Sobre mí</h1>
+      <p class="mt-4 text-xl font-semibold">{perfil.titular}</p>
+      <div class="prosa mt-6">
+        {parrafos.map((parrafo) => <p>{parrafo}</p>)}
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-4">
+        <li><a href="/contacto/" class="boton">Contactar</a></li>
+        {
+          perfil.linkedin && (
+            <li>
+              <a href={perfil.linkedin} class="boton boton-secundario" rel="me noopener" target="_blank">
+                LinkedIn<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+          )
+        }
+        {
+          perfil.cv && (
+            <li>
+              <a href={perfil.cv} class="boton boton-secundario">Descargar CV</a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+  <ContactCTA />
+</BaseLayout>

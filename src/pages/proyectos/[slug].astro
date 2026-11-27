@@ -1,0 +1,98 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { obtenerProyectos, type Proyecto } from '../../lib/contenido';
+
+export const getStaticPaths = (async () => {
+  const proyectos = await obtenerProyectos();
+  return proyectos.map((proyecto, i) => ({
+    params: { slug: proyecto.id },
+    props: { proyecto, siguiente: proyectos[(i + 1) % proyectos.length] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  proyecto: Proyecto;
+  siguiente: Proyecto | undefined;
+}
+
+const { proyecto, siguiente } = Astro.props;
+const { titulo, resumen, cliente, anio, rol, sector, etiquetas, portada, portadaAlt } = proyecto.data;
+const { Content } = await render(proyecto);
+
+// Imagen para redes sociales recortada a 1200 × 630 a partir de la portada.
+const imagenOg = await getImage({ src: portada, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const ficha = [
+  { termino: 'Cliente', valor: cliente },
+  { termino: 'Año', valor: String(anio) },
+  { termino: 'Mi rol', valor: rol },
+  { termino: 'Sector', valor: sector },
+];
+---
+
+<BaseLayout titulo={titulo} descripcion={resumen} imagen={imagenOg.src} tipo="article">
+  <article>
+    <header class="contenedor pt-section">
+      <a href="/proyectos/" class="enlace text-sm">← Todos los proyectos</a>
+      <h1 class="font-display mt-6 max-w-3xl text-3xl leading-tight font-bold sm:text-4xl">{titulo}</h1>
+      <p class="text-muted mt-4 max-w-2xl text-lg">{resumen}</p>
+
+      <dl class="border-line mt-10 grid grid-cols-2 gap-6 border-y py-6 sm:grid-cols-4">
+        {
+          ficha.map(({ termino, valor }) => (
+            <div>
+              <dt class="text-muted text-sm">{termino}</dt>
+              <dd class="mt-1 font-semibold">{valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      {
+        etiquetas.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Etiquetas">
+            {etiquetas.map((etiqueta) => (
+              <li class="border-line rounded-sm border px-2 py-0.5 text-sm">{etiqueta}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="contenedor mt-10">
+      <Image
+        src={portada}
+        alt={portadaAlt}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 72rem) 68rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full rounded-lg"
+        transition:name={`portada-${proyecto.id}`}
+      />
+    </div>
+
+    <div class="contenedor mt-section">
+      <div class="prosa mx-auto">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    siguiente && siguiente.id !== proyecto.id && (
+      <nav class="contenedor mt-section" aria-label="Siguiente proyecto">
+        <a href={`/proyectos/${siguiente.id}/`} class="border-line hover:bg-surface block rounded-md border p-6">
+          <span class="text-muted block text-sm">Siguiente proyecto</span>
+          <span class="font-display mt-1 block text-xl font-bold">{siguiente.data.titulo} →</span>
+        </a>
+      </nav>
+    )
+  }
+
+  <ContactCTA titulo="¿Te interesa un proyecto así?" texto="Si tienes un reto parecido, cuéntamelo." />
+</BaseLayout>
