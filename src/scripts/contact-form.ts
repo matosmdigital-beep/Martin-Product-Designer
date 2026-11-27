@@ -18,10 +18,15 @@ const escapar = (texto: string) =>
 
 function mensajeDeError(campo: Campo): string {
   const v = campo.validity;
-  if (v.valid) return '';
   if (v.valueMissing) return campo.dataset['mensajeRequerido'] ?? 'Completa este campo.';
+  // `tooShort` solo se activa con texto escrito a mano (no con autocompletado ni valores
+  // pegados por scripts), así que la longitud mínima se comprueba aquí explícitamente.
+  const minimo = 'minLength' in campo ? campo.minLength : -1;
+  if (v.tooShort || (minimo > 0 && campo.value.length < minimo)) {
+    return campo.dataset['mensajeCorto'] ?? 'El texto es demasiado corto.';
+  }
+  if (v.valid) return '';
   if (v.typeMismatch) return campo.dataset['mensajeFormato'] ?? 'El formato no es válido.';
-  if (v.tooShort) return campo.dataset['mensajeCorto'] ?? 'El texto es demasiado corto.';
   if (v.tooLong) return 'El texto es demasiado largo.';
   return campo.validationMessage;
 }

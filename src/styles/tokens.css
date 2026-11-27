@@ -11,11 +11,11 @@
   --color-ink: #111111;          /* texto principal y marca */
   --color-paper: #f4f4f2;        /* fondo */
   --color-surface: #ffffff;      /* tarjetas y campos */
-  --color-muted: #55554f;        /* texto secundario (contraste 7,1:1 sobre paper) */
-  --color-line: #d6d6d0;         /* bordes y separadores */
-  --color-accent: #1d4ed8;       /* enlaces y foco (contraste 6,7:1 sobre paper) */
-  --color-danger: #b42318;       /* errores (contraste 5,9:1 sobre surface) */
-  --color-success: #166534;      /* confirmaciones (contraste 6,9:1 sobre surface) */
+  --color-muted: #55554f;        /* texto secundario y bordes de campos (6,8:1 sobre paper) */
+  --color-line: #d6d6d0;         /* separadores decorativos (no usar como borde de campos) */
+  --color-accent: #1d4ed8;       /* enlaces y foco (6,1:1 sobre paper) */
+  --color-danger: #b42318;       /* errores (6,6:1 sobre surface) */
+  --color-success: #166534;      /* confirmaciones (7,1:1 sobre surface) */
 
   /* Tipografías (provisionales: pila del sistema, sin descargas) */
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
