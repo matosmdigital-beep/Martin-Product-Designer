@@ -1,0 +1,51 @@
+/*
+ * TOKENS DE DISEÑO — único lugar donde se definen colores, tipografías y espaciados.
+ * Tailwind genera las utilidades a partir de aquí (bg-paper, text-ink, font-display, p-gutter…).
+ * Cuando llegue el diseño de Figma, se actualizan estos valores y el resto del sitio los hereda.
+ */
+@theme {
+  /* Se eliminan los colores por defecto de Tailwind: solo existen los del sistema. */
+  --color-*: initial;
+
+  /* Colores (tomados del logo) */
+  --color-ink: #111111;          /* texto principal y marca */
+  --color-paper: #f4f4f2;        /* fondo */
+  --color-surface: #ffffff;      /* tarjetas y campos */
+  --color-muted: #55554f;        /* texto secundario (contraste 7,1:1 sobre paper) */
+  --color-line: #d6d6d0;         /* bordes y separadores */
+  --color-accent: #1d4ed8;       /* enlaces y foco (contraste 6,7:1 sobre paper) */
+  --color-danger: #b42318;       /* errores (contraste 5,9:1 sobre surface) */
+  --color-success: #166534;      /* confirmaciones (contraste 6,9:1 sobre surface) */
+
+  /* Tipografías (provisionales: pila del sistema, sin descargas) */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escala tipográfica */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+
+  /* Espaciado: escala base (p-1 = 0.25rem…) y espacios semánticos */
+  --spacing: 0.25rem;
+  --spacing-gutter: 1rem;        /* margen lateral en móvil */
+  --spacing-gutter-lg: 2rem;     /* margen lateral en escritorio */
+  --spacing-section: 4rem;       /* separación entre secciones */
+  --spacing-section-lg: 6rem;
+
+  /* Anchos */
+  --container-content: 72rem;    /* ancho máximo del contenido */
+  --container-prose: 42rem;      /* ancho de lectura de los casos de estudio */
+
+  /* Bordes y movimiento */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 200ms;
+}

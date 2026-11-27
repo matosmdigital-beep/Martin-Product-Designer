@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Contenedor con margen lateral responsive */
+  .contenedor {
+    width: 100%;
+    max-width: var(--container-content);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .contenedor {
+      padding-inline: var(--spacing-gutter-lg);
+    }
+  }
+
+  /* Texto largo de los casos de estudio (salida de Markdoc) */
+  .prosa {
+    max-width: var(--container-prose);
+    font-size: var(--text-lg);
+  }
+  .prosa > * + * {
+    margin-top: 1.25em;
+  }
+  .prosa h2 {
+    margin-top: 2.5em;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.25;
+    font-weight: 700;
+  }
+  .prosa h3 {
+    margin-top: 2em;
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  .prosa a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .prosa ul,
+  .prosa ol {
+    padding-left: 1.25em;
+  }
+  .prosa ul {
+    list-style: disc;
+  }
+  .prosa ol {
+    list-style: decimal;
+  }
+  .prosa li + li {
+    margin-top: 0.5em;
+  }
+  .prosa blockquote {
+    border-left: 3px solid var(--color-ink);
+    padding-left: 1em;
+    font-style: italic;
+    color: var(--color-muted);
+  }
+  .prosa img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  .prosa hr {
+    border-color: var(--color-line);
+  }
+
+  /* Ocultar visualmente sin ocultar a lectores de pantalla */
+  .solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
