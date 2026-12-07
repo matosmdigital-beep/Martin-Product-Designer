@@ -1,0 +1,34 @@
+---
+/** Solo para /componentes: enseña el mismo contenido en tema claro y en oscuro. */
+export interface Props {
+  titulo: string;
+  figma: string;
+  nota?: string | undefined;
+  /** Clases del contenedor de cada tema. */
+  disposicion?: string | undefined;
+}
+
+const { titulo, figma, nota, disposicion = 'flex flex-wrap items-center gap-6' } = Astro.props;
+const id = `muestra-${figma.replace(':', '-')}`;
+const temas = [
+  { tema: 'claro', nombre: 'Claro' },
+  { tema: 'oscuro', nombre: 'Oscuro' },
+] as const;
+---
+
+<section class="contenedor mt-section" aria-labelledby={id}>
+  <h2 id={id} class="text-h2">{titulo}</h2>
+  <p class="text-body-s text-secondary mt-1">Figma {figma}{nota && ` · ${nota}`}</p>
+  <div class="mt-6 flex flex-col gap-4">
+    {
+      temas.map(({ tema, nombre }) => (
+        <div class="border-default rounded-xl border p-4 sm:p-8" data-tema={tema}>
+          <p class="text-overline text-secondary mb-4">{nombre}</p>
+          <div class={disposicion}>
+            <slot />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

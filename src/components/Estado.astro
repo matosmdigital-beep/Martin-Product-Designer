@@ -1,0 +1,22 @@
+---
+/** Figma: Status badge (19:101). El punto es decorativo: el estado lo dice el texto. */
+export interface Props {
+  estado?: 'disponible' | 'no-disponible' | undefined;
+  /** Label de Figma. */
+  etiqueta?: string | undefined;
+  class?: string | undefined;
+}
+
+const {
+  estado = 'disponible',
+  etiqueta = estado === 'disponible' ? 'Disponible para nuevas oportunidades' : 'No disponible por ahora',
+  class: clase,
+} = Astro.props;
+---
+
+<p class:list={['text-label-s text-primary inline-flex items-center gap-2', clase]}>
+  <span
+    class:list={['size-2 shrink-0 rounded-full', estado === 'disponible' ? 'bg-success' : 'bg-icon-disabled']}
+    aria-hidden="true"></span>
+  {etiqueta}
+</p>

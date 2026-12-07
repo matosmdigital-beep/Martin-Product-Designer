@@ -1,0 +1,34 @@
+---
+/** Figma: Icons (16:2). Trazo de 1,75 sobre una caja de 24 px; el color es el del texto (currentColor). */
+import type { NombreIcono } from '../lib/iconos';
+import { TRAZOS } from '../lib/iconos';
+
+export interface Props {
+  nombre: NombreIcono;
+  /** 24 es el tamaño base; 20 va en botones M y 16 en botones S y enlaces. */
+  tamano?: 16 | 20 | 24 | undefined;
+  /** Texto alternativo. Sin él, el icono es decorativo y se oculta a lectores de pantalla. */
+  titulo?: string | undefined;
+  class?: string | undefined;
+}
+
+const { nombre, tamano = 24, titulo, class: clase } = Astro.props;
+---
+
+<svg
+  class:list={['shrink-0', clase]}
+  width={tamano}
+  height={tamano}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  focusable="false"
+  role={titulo ? 'img' : undefined}
+  aria-label={titulo}
+  aria-hidden={titulo ? undefined : 'true'}
+>
+  {TRAZOS[nombre].map((d) => <path d={d} />)}
+</svg>

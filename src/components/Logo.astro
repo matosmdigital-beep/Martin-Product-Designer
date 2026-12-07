@@ -1,0 +1,42 @@
+---
+/**
+ * Figma: Logo/Wordmark (16:65) y Logo/Lockup con tagline (60:126).
+ * El tamaño sigue el del Navbar: 22 px de alto en móvil y 31 px en escritorio. "Escritorio" es un
+ * contenedor (`@container`) de 64rem o más, que en el Header equivale al ancho de la ventana.
+ */
+import Wordmark from '../assets/logo/wordmark.svg';
+
+export interface Props {
+  /** `adaptable`: solo wordmark en móvil y lockup con tagline en escritorio (decisión de Martín). */
+  variante?: 'wordmark' | 'lockup' | 'adaptable' | undefined;
+  /** Color/Inverse de Figma: para fondos `bg-inverse`. */
+  color?: 'default' | 'inverse' | undefined;
+  class?: string | undefined;
+}
+
+const { variante = 'adaptable', color = 'default', class: clase } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-3', color === 'inverse' ? 'text-inverse' : 'text-primary', clase]}>
+  <Wordmark
+    class:list={['w-auto', variante === 'wordmark' ? 'h-5.5' : variante === 'lockup' ? 'h-7.75' : 'h-5.5 @5xl:h-7.75']}
+    aria-hidden="true"
+    focusable="false"
+  />
+  {
+    variante !== 'wordmark' && (
+      <span
+        class:list={['items-center gap-3', variante === 'adaptable' ? 'hidden @5xl:inline-flex' : 'inline-flex']}
+        aria-hidden="true"
+      >
+        <span class="h-6 w-px bg-current" />
+        <span class="text-label-s leading-3.5">
+          Product
+          <br />
+          Designer
+        </span>
+      </span>
+    )
+  }
+  <span class="solo-lectores">martín, Product Designer</span>
+</span>

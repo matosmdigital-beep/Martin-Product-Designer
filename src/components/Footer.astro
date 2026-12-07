@@ -1,31 +1,70 @@
 ---
+/**
+ * Figma: Footer (20:158). Breakpoint Desktop a partir de 64rem de ancho propio.
+ * Cada enlace se muestra solo si hay dato; por defecto, email, LinkedIn y CV salen del perfil.
+ */
+import Enlace from './Enlace.astro';
 import { obtenerPerfil } from '../lib/contenido';
+import { SITIO } from '../lib/sitio';
+
+export interface Props {
+  /** `oscuro` para las páginas que terminan en oscuro; sin él hereda el tema. */
+  tema?: 'claro' | 'oscuro' | undefined;
+  email?: string | undefined;
+  linkedin?: string | undefined;
+  medium?: string | undefined;
+  whatsapp?: string | undefined;
+  cv?: string | undefined;
+  class?: string | undefined;
+}
 
 const perfil = await obtenerPerfil();
+const {
+  tema,
+  email = perfil.email,
+  linkedin = perfil.linkedin,
+  medium,
+  whatsapp,
+  cv = perfil.cv,
+  class: clase,
+} = Astro.props;
+
 const anio = new Date().getFullYear();
+const redes = [
+  { etiqueta: 'LinkedIn', href: linkedin },
+  { etiqueta: 'Medium', href: medium },
+  { etiqueta: 'WhatsApp', href: whatsapp },
+];
 ---
 
-<footer class="border-line mt-section border-t">
-  <div class="contenedor flex flex-col gap-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-muted">© {anio} {perfil.nombre}</p>
-    <ul class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Contacto y redes">
-      <li><a class="hover:underline" href={`mailto:${perfil.email}`}>{perfil.email}</a></li>
+<footer class:list={['@container bg-page border-default border-t', clase]} data-tema={tema}>
+  <div class="flex flex-col gap-4 px-5 py-8 @5xl:flex-row-reverse @5xl:items-center @5xl:justify-between @5xl:gap-6 @5xl:px-12">
+    <ul class="flex flex-wrap items-center gap-4 @5xl:gap-6" aria-label="Contacto y redes">
+      <li><Enlace href={`mailto:${email}`}>Email</Enlace></li>
       {
-        perfil.linkedin && (
-          <li>
-            <a class="hover:underline" href={perfil.linkedin} rel="me noopener" target="_blank">
-              LinkedIn<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-            </a>
-          </li>
+        redes.map(
+          ({ etiqueta, href }) =>
+            href && (
+              <li>
+                <Enlace href={href} icono="arrow-up-right" externo rel="me">
+                  {etiqueta}
+                </Enlace>
+              </li>
+            ),
         )
       }
       {
-        perfil.cv && (
+        cv && (
           <li>
-            <a class="hover:underline" href={perfil.cv}>CV</a>
+            <Enlace href={cv} icono="arrow-down">
+              <span class="solo-lectores">Descargar </span>CV
+            </Enlace>
           </li>
         )
       }
     </ul>
+    <p class="text-body-s text-secondary">
+      {`© ${anio} ${perfil.nombre}`}<span class="hidden @5xl:inline">{` · ${SITIO.cargo}`}</span>{` · ${SITIO.ciudad}`}
+    </p>
   </div>
 </footer>

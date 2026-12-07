@@ -1,0 +1,28 @@
+---
+/**
+ * Figma: Section header (21:203). Pasa de columna (Mobile) a fila (Desktop) según el ancho disponible.
+ * Usa `id` en el <section aria-labelledby> que lo contiene.
+ */
+export interface Props {
+  titulo: string;
+  overline?: string | undefined;
+  meta?: string | undefined;
+  nivel?: 'h1' | 'h2' | 'h3' | undefined;
+  /** id del título. */
+  id?: string | undefined;
+  class?: string | undefined;
+}
+
+const { titulo, overline, meta, nivel = 'h2', id, class: clase } = Astro.props;
+const Titulo = nivel;
+---
+
+<div class:list={['@container', clase]}>
+  <div class="flex flex-col gap-2 @2xl:flex-row @2xl:items-end @2xl:justify-between @2xl:gap-6">
+    <div class="flex flex-col gap-2">
+      {overline && <p class="text-overline text-accent">{overline}</p>}
+      <Titulo id={id} class="text-h2 text-primary">{titulo}</Titulo>
+    </div>
+    {meta && <p class="text-label-s text-secondary">{meta}</p>}
+  </div>
+</div>

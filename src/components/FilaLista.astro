@@ -1,0 +1,27 @@
+---
+/** Figma: List row (21:152). Icono ↗ si el destino es externo y → si es interno. Envuélvela en <li>. */
+import Icono from './Icono.astro';
+
+export interface Props {
+  href: string;
+  titulo: string;
+  subtitulo: string;
+  externo?: boolean | undefined;
+}
+
+const { href, titulo, subtitulo, externo = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group border-default hover:bg-neutral-hover flex min-h-22 items-center gap-6 border-b px-2 py-5 transition-colors"
+  target={externo ? '_blank' : undefined}
+  rel={externo ? 'noopener' : undefined}
+>
+  <span class="flex flex-1 flex-col gap-1">
+    <span class="text-label-l text-primary group-hover:text-accent">{titulo}</span>
+    <span class="text-body-s text-secondary">{subtitulo}</span>
+  </span>
+  <Icono nombre={externo ? 'arrow-up-right' : 'arrow-right'} class="text-icon-primary group-hover:text-icon-accent" />
+  {externo && <span class="solo-lectores">(se abre en una pestaña nueva)</span>}
+</a>

@@ -4,7 +4,8 @@ Sitio estático con casos de estudio. Todo el contenido y la interfaz están en 
 
 ## Stack
 - **Astro 7** (`output: 'static'`, sin adaptador) con TypeScript estricto (`astro/tsconfigs/strictest`).
-- **Tailwind CSS 4** vía `@tailwindcss/vite`. Los tokens están en `src/styles/tokens.css` (`@theme`) y son el **único** lugar con colores, tipografías, espaciados, radios y anchos. Los colores por defecto de Tailwind están desactivados (`--color-*: initial`).
+- **Tailwind CSS 4** vía `@tailwindcss/vite`. Los tokens están en `src/styles/tokens.css` y son el **único** lugar con colores, tipografías, espaciados, radios, sombras y anchos. Los colores por defecto de Tailwind están desactivados (`--color-*: initial`).
+- **Inter** autoalojada con `@fontsource-variable/inter` (importada en `global.css` y precargada en `BaseLayout`). **motion** instalado para las animaciones de la fase 5.
 - **Keystatic** (`@keystatic/astro` 6 + `@keystatic/core`) en modo `storage: 'local'`. **Solo se carga con `astro dev`** gracias a la integración `keystaticSoloEnDev` de `astro.config.mjs`. El build no contiene `/keystatic` ni `/api/keystatic`.
 - **Markdoc** (`@astrojs/markdoc`) para el cuerpo de los casos de estudio (`.mdoc`).
 - **React** solo porque lo necesita el panel de Keystatic. Las islas interactivas pueden usarlo si hace falta.
@@ -27,11 +28,17 @@ src/assets/
 src/styles/tokens.css   tokens de diseño (único lugar)
 src/styles/global.css   base, .contenedor, .prosa, .boton, .enlace, .solo-lectores
 src/layouts/BaseLayout.astro   <head> con SEO, favicon, ClientRouter, skip link, header y footer
-src/components/         Seo, Header, Footer, ProjectCard, ContactCTA, ContactForm
+src/components/         un componente por cada uno de Figma, más Seo, ContactCTA y ContactForm
+  Boton, Enlace, Etiqueta, Estado, Icono, Logo, Media
+  Header (Navbar), Footer, ProjectCard, FilaLista, CopiarEmail
+  Metrica, Paso, Callout, EncabezadoSeccion
+  muestra/              solo para la página /componentes
 src/scripts/contact-form.ts    validación y envío del formulario (mejora progresiva)
 src/lib/sitio.ts        nombre del sitio, navegación, tipos de proyecto del formulario
 src/lib/contenido.ts    obtenerProyectos / obtenerDestacados / obtenerPerfil
+src/lib/iconos.ts       trazos SVG de los iconos de Figma
 src/pages/              /, /proyectos, /proyectos/[slug], /sobre-mi, /contacto, /contacto/gracias, 404
+                        y /componentes (muestra interna: noindex y fuera del sitemap)
 public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-default.png, site.webmanifest
 ```
 
@@ -47,13 +54,20 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 ## Convenciones
 - **Al añadir o cambiar un campo de contenido**, cambia a la vez `keystatic.config.ts` y `src/content.config.ts`.
 - Imágenes de contenido: siempre en `src/assets/...` con rutas relativas (`../../assets/proyectos/<slug>/archivo.jpg`) para que pasen por `<Image />`. Nunca en `public/`.
-- Estilos: utilidades de Tailwind generadas por los tokens (`bg-paper`, `text-muted`, `mt-section`…). No escribas valores de color ni de espaciado sueltos: añade un token si falta.
-- Accesibilidad: HTML semántico, un solo `h1` por página, labels visibles, errores con `aria-describedby` y `aria-invalid`, estados en `role="status"`, foco visible (token `accent`). Los bordes de los campos usan `muted` (≥3:1); `line` es solo decorativo.
-- Scripts del cliente: inicializa en `astro:page-load` (por las transiciones del ClientRouter) y protégelos de la doble inicialización.
+- Estilos: utilidades de Tailwind generadas por los tokens (`bg-page`, `text-secondary`, `text-h2`, `mt-section`…). No escribas valores de color ni de espaciado sueltos: añade un token si falta. Los alias `ink`, `paper`, `muted`, `line` y `accent` (y la escala `text-sm`…`text-4xl`) están obsoletos: quedan solo en las páginas sin rediseñar.
+- Color en CSS propio (`<style>`, `global.css`): usa `var(--tema-*)` para que siga al `data-tema` de la sección; nunca los primitivos (`--neutral-*`, `--cobalt-*`). `danger` y `focus` no están en Figma: se añadieron para que el error y el foco cumplan el contraste en oscuro.
+- Componentes: úsalos antes de escribir HTML suelto. Las propiedades están en español (`tipo`, `tamano`, `estilo`, `tono`) y reflejan las variantes de Figma. Funcionan en claro y en oscuro (`data-tema`) sin cambios.
+- Accesibilidad: HTML semántico, un solo `h1` por página, labels visibles, errores con `aria-describedby` y `aria-invalid`, estados en `role="status"`, foco visible (token `focus`). Los bordes de los campos usan `muted` (≥3:1); `line` es solo decorativo.
+- Scripts del cliente: deben sobrevivir a las transiciones del ClientRouter sin inicializarse dos veces. Usa eventos delegados en `document` (Header, CopiarEmail) o inicializa en `astro:page-load` con una marca de "ya iniciado".
+- En Astro, un salto de línea entre dos expresiones no deja espacio: escribe el texto en una sola cadena.
 - El formulario debe funcionar sin JavaScript: POST nativo a Web3Forms con `redirect` a `/contacto/gracias/`.
 - Commits pequeños con mensajes en español.
 
 ## Estado
-- Base técnica terminada con un diseño visual neutro y provisional. El siguiente paso es implementar el diseño de Figma (tokens, tipografías e imágenes) y publicar.
+- Base técnica terminada con un diseño visual neutro y provisional.
+- **El diseño en alta está especificado en `docs/diseno-alta.md`** (tokens, componentes, Home, plantilla de caso, contenido de los 5 casos, imágenes y animaciones). Úsalo como fuente para desarrollar y lee Figma solo para detalles puntuales: Martín paga las llamadas a Figma por uso.
+- Fase 1 hecha (7 dic 2026): `tokens.css` tiene los tokens de Figma. El **tema oscuro se aplica por sección** con `data-tema="oscuro"`, que redefine las variables `--tema-*`. Inter está autoalojada con `@fontsource-variable/inter`, los 14 estilos de texto son utilidades `text-*` y `motion` ya está instalado. La estructura de la página de alta está guardada en `docs/figma/metadata-30-356.xml`, para no releer Figma.
+- Fase 2 hecha (7 dic 2026): los componentes de Figma existen y se revisan en `/componentes`. Las páginas ya usan el Header, el Footer y las tarjetas nuevas; su rediseño es la fase 4. El selector ES/EN está oculto (decisión de Martín).
+- Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
 - El contenido es de ejemplo: los 2 proyectos, el perfil, `hola@ejemplo.com` y las imágenes de `src/assets/` son marcadores.
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.

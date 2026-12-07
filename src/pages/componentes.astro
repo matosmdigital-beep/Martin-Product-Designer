@@ -1,0 +1,222 @@
+---
+/** Muestra de los componentes para revisarlos. No se indexa ni entra en el sitemap. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Muestra from '../components/muestra/Muestra.astro';
+import Boton from '../components/Boton.astro';
+import Callout from '../components/Callout.astro';
+import CopiarEmail from '../components/CopiarEmail.astro';
+import EncabezadoSeccion from '../components/EncabezadoSeccion.astro';
+import Enlace from '../components/Enlace.astro';
+import Estado from '../components/Estado.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import FilaLista from '../components/FilaLista.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Icono from '../components/Icono.astro';
+import Logo from '../components/Logo.astro';
+import Media from '../components/Media.astro';
+import Metrica from '../components/Metrica.astro';
+import Paso from '../components/Paso.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { obtenerPerfil, obtenerProyectos } from '../lib/contenido';
+import { TRAZOS, type NombreIcono } from '../lib/iconos';
+
+const perfil = await obtenerPerfil();
+const portada = (await obtenerProyectos())[0]?.data.portada;
+const iconos = Object.keys(TRAZOS) as NombreIcono[];
+const temas = ['claro', 'oscuro'] as const;
+// Enlaces de ejemplo: en la web real salen del perfil.
+const ejemplo = '#contenido';
+---
+
+<BaseLayout titulo="Componentes" descripcion="Muestra interna de los componentes del portafolio." noIndex>
+  <div class="contenedor pt-section">
+    <h1 class="text-display-mobile sm:text-h1">Componentes</h1>
+    <p class="text-body-l text-secondary mt-4 max-w-prose">
+      Cada componente de Figma en tema claro y oscuro. Los estados <em>hover</em>, pulsado y foco se prueban con el
+      ratón y con la tecla Tab.
+    </p>
+  </div>
+
+  <Muestra titulo="Botón" figma="17:82">
+    <div class="flex w-full flex-wrap items-center gap-4">
+      <Boton>Primario M</Boton>
+      <Boton icono="arrow-right">Con icono</Boton>
+      <Boton deshabilitado icono="arrow-right">Deshabilitado</Boton>
+      <Boton tamano="s">Primario S</Boton>
+      <Boton tamano="s" icono="arrow-right">Con icono</Boton>
+      <Boton tamano="s" deshabilitado>Deshabilitado</Boton>
+    </div>
+    <div class="flex w-full flex-wrap items-center gap-4">
+      <Boton tipo="secundario">Secundario M</Boton>
+      <Boton tipo="secundario" icono="download">Con icono</Boton>
+      <Boton tipo="secundario" deshabilitado>Deshabilitado</Boton>
+      <Boton tipo="secundario" tamano="s">Secundario S</Boton>
+      <Boton tipo="secundario" tamano="s" icono="arrow-up-right" href={ejemplo} externo>Enlace externo</Boton>
+      <Boton tipo="secundario" tamano="s" deshabilitado href={ejemplo}>Enlace deshabilitado</Boton>
+    </div>
+  </Muestra>
+
+  <Muestra titulo="Enlace" figma="19:46">
+    <Enlace href={ejemplo}>Default</Enlace>
+    <Enlace href={ejemplo} icono="arrow-right">Leer caso</Enlace>
+    <Enlace href={ejemplo} estilo="acento">Acento</Enlace>
+    <Enlace href={ejemplo} estilo="acento" icono="arrow-up-right" externo>Externo</Enlace>
+    <p class="text-body-m w-full">Y un <a class="enlace" href={ejemplo}>enlace dentro de un párrafo</a>.</p>
+  </Muestra>
+
+  <Muestra titulo="Etiqueta y Estado" figma="19:93" nota="Status badge 19:101">
+    <Etiqueta>Contorno</Etiqueta>
+    <Etiqueta estilo="sutil">Sutil</Etiqueta>
+    <Estado />
+    <Estado estado="no-disponible" />
+  </Muestra>
+
+  <section class="contenedor mt-section" aria-labelledby="muestra-navbar">
+    <h2 id="muestra-navbar" class="text-h2">Header / Navbar</h2>
+    <p class="text-body-s text-secondary mt-1">
+      Figma 20:101 · escritorio y móvil (en la caja estrecha, pulsa el botón de menú). El enlace al CV solo aparece
+      cuando hay CV.
+    </p>
+    <div class="mt-6 flex flex-col gap-8">
+      {
+        temas.map((tema) => (
+          <div class="flex flex-col gap-4" data-tema={tema}>
+            <p class="text-overline text-secondary px-4 pt-4">{tema}</p>
+            <Header id={`menu-${tema}`} etiqueta={`Muestra ${tema}`} ruta="/proyectos/" cv={ejemplo} />
+            <div class="w-full max-w-sm px-4 pb-4">
+              <Header id={`menu-movil-${tema}`} etiqueta={`Muestra móvil ${tema}`} ruta="/sobre-mi/" cv={ejemplo} />
+            </div>
+          </div>
+        ))
+      }
+      <div data-tema="oscuro">
+        <p class="text-overline text-secondary px-4 pt-4">Transparente sobre hero oscuro</p>
+        <div class="bg-subtle relative mt-4 min-h-96">
+          <Header transparente id="menu-hero" etiqueta="Muestra transparente" cv={ejemplo} />
+        </div>
+        <p class="text-overline text-secondary px-4 pt-4">Transparente en móvil</p>
+        <div class="bg-subtle relative m-4 min-h-96 max-w-sm">
+          <Header transparente id="menu-hero-movil" etiqueta="Muestra transparente móvil" cv={ejemplo} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Muestra titulo="Footer" figma="20:158" nota="escritorio y móvil" disposicion="flex flex-col gap-4">
+    <Footer cv={ejemplo} medium={ejemplo} whatsapp={ejemplo} />
+    <div class="border-default max-w-sm border">
+      <Footer cv={ejemplo} medium={ejemplo} whatsapp={ejemplo} />
+    </div>
+  </Muestra>
+
+  <Muestra titulo="Media" figma="21:109" disposicion="grid items-start gap-4 sm:grid-cols-3">
+    <Media ratio="16:10" placeholder="16:10" />
+    <Media ratio="4:3" placeholder="4:3" />
+    <Media ratio="1:1" placeholder="1:1" />
+    <Media ratio="16:10" imagen={portada} alt="Ejemplo con imagen recortada" />
+    <Media ratio="1:1" imagen={portada} ajuste="contain" alt="Ejemplo con imagen completa" />
+  </Muestra>
+
+  <Muestra titulo="Project card" figma="21:132" disposicion="grid gap-8 md:grid-cols-2">
+    <ProjectCard
+      href={ejemplo}
+      meta="Fintech · Banca corporativa · Web · 2023"
+      titulo="Formularios cambiarios de divisas"
+      resultado="De 13 formularios a un flujo escalable, validado con 7 clientes y en producción."
+      portada={portada}
+      portadaAlt="Portada de ejemplo"
+    />
+    <ProjectCard
+      href={ejemplo}
+      meta="Sin portada"
+      titulo="Tarjeta con placeholder"
+      resultado="Así se ve mientras falta la imagen."
+    />
+  </Muestra>
+
+  <Muestra titulo="Fila de lista" figma="21:152" disposicion="block">
+    <ul>
+      <li>
+        <FilaLista
+          href={ejemplo}
+          titulo="Panel de notificaciones email"
+          subtitulo="Wealth Management · Objetivo: +10 % de apertura de correos"
+        />
+      </li>
+      <li>
+        <FilaLista
+          href={ejemplo}
+          titulo="3 prompts de ChatGPT para Product Designers"
+          subtitulo="Artículo en LinkedIn"
+          externo
+        />
+      </li>
+    </ul>
+  </Muestra>
+
+  <Muestra titulo="Métrica" figma="21:160" disposicion="grid gap-8 sm:grid-cols-3">
+    <Metrica valor="+30" etiqueta="entrevistas con usuarios (L)" />
+    <Metrica valor="87,5 %" etiqueta="éxito mínimo en tareas clave (L)" />
+    <Metrica valor="+30" etiqueta="entrevistas con usuarios (M)" tamano="m" />
+  </Muestra>
+
+  <Muestra titulo="Paso" figma="21:161" disposicion="grid gap-8 sm:grid-cols-2">
+    <Paso
+      numero="01"
+      titulo="UX Research & Discovery"
+      descripcion="Entrevistas, pruebas de usabilidad y benchmark para resolver el problema correcto."
+    />
+    <Paso numero="02" titulo="UI y prototipado" descripcion="De wireframe a alta fidelidad en Figma." />
+  </Muestra>
+
+  <Muestra titulo="Callout" figma="21:171" disposicion="grid gap-4 md:grid-cols-2">
+    <Callout titulo="Neutro">Argumenté con benchmark y riesgo de deuda técnica.</Callout>
+    <Callout titulo="Acento" tono="acento">Los testeos mostraron que nadie usaba más de 2 formularios a la vez.</Callout>
+  </Muestra>
+
+  <Muestra titulo="Copiar email" figma="21:187" nota="pulsa el email para copiarlo" disposicion="block">
+    <CopiarEmail email={perfil.email} />
+  </Muestra>
+
+  <Muestra titulo="Encabezado de sección" figma="21:203" disposicion="flex flex-col gap-12">
+    <EncabezadoSeccion
+      nivel="h3"
+      overline="02 · Proceso"
+      titulo="Trabajo seleccionado"
+      meta="4 casos · Fintech y banca corporativa"
+    />
+    <EncabezadoSeccion nivel="h3" titulo="Solo título" />
+    <div class="w-full max-w-sm">
+      <EncabezadoSeccion
+        nivel="h3"
+        overline="Móvil"
+        titulo="Trabajo seleccionado"
+        meta="4 casos · Fintech y banca corporativa"
+      />
+    </div>
+  </Muestra>
+
+  <Muestra titulo="Logo" figma="16:65" nota="Lockup 60:126">
+    <Logo variante="wordmark" />
+    <Logo variante="lockup" />
+    <span class="bg-inverse inline-flex rounded-lg p-4">
+      <Logo variante="lockup" color="inverse" />
+    </span>
+    <div class="@container w-full">
+      <p class="text-body-s text-secondary mb-2">Adaptable (lockup solo desde el ancho de escritorio):</p>
+      <Logo />
+    </div>
+  </Muestra>
+
+  <Muestra titulo="Iconos" figma="16:2" disposicion="grid grid-cols-2 gap-4 sm:grid-cols-5">
+    {
+      iconos.map((nombre) => (
+        <p class="text-icon-primary flex items-center gap-2">
+          <Icono nombre={nombre} />
+          <span class="text-label-s text-secondary">{nombre}</span>
+        </p>
+      ))
+    }
+  </Muestra>
+</BaseLayout>

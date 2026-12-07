@@ -1,0 +1,65 @@
+---
+/**
+ * Figma: Button (17:82). Con `href` es un enlace; sin él, un <button>.
+ * Los estados Hover, Pressed y Focus son CSS (`.boton` en global.css).
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icono from './Icono.astro';
+import type { NombreIcono } from '../lib/iconos';
+
+type Propias = {
+  /** Type de Figma. */
+  tipo?: 'primario' | 'secundario' | undefined;
+  /** Size de Figma. */
+  tamano?: 'm' | 's' | undefined;
+  /** Show icon + Icon de Figma. */
+  icono?: NombreIcono | undefined;
+  deshabilitado?: boolean | undefined;
+  class?: string | undefined;
+};
+
+export type Props = Propias &
+  (
+    | (HTMLAttributes<'a'> & { href: string; externo?: boolean | undefined })
+    | (HTMLAttributes<'button'> & { href?: never; externo?: never })
+  );
+
+const {
+  tipo = 'primario',
+  tamano = 'm',
+  icono,
+  deshabilitado = false,
+  class: clase,
+  href,
+  externo = false,
+  ...resto
+} = Astro.props as Propias & { href?: string; externo?: boolean } & Record<string, unknown>;
+
+const clases = ['boton', tipo === 'secundario' && 'boton-secundario', tamano === 's' && 'boton-s', clase];
+const medidaIcono = tamano === 's' ? 16 : 20;
+const enlace = resto as HTMLAttributes<'a'>;
+const boton = resto as HTMLAttributes<'button'>;
+---
+
+{
+  href !== undefined ? (
+    <a
+      {...enlace}
+      class:list={clases}
+      href={deshabilitado ? undefined : href}
+      role={deshabilitado ? 'link' : undefined}
+      aria-disabled={deshabilitado ? 'true' : undefined}
+      target={externo ? '_blank' : undefined}
+      rel={externo ? 'noopener' : undefined}
+    >
+      <slot />
+      {icono && <Icono nombre={icono} tamano={medidaIcono} />}
+      {externo && <span class="solo-lectores"> (se abre en una pestaña nueva)</span>}
+    </a>
+  ) : (
+    <button type="button" {...boton} class:list={clases} disabled={deshabilitado}>
+      <slot />
+      {icono && <Icono nombre={icono} tamano={medidaIcono} />}
+    </button>
+  )
+}

@@ -1,0 +1,20 @@
+---
+/** Figma: Step (21:161). */
+export interface Props {
+  numero: string;
+  titulo: string;
+  descripcion: string;
+  /** Nivel del título según la jerarquía de la página. */
+  nivel?: 'h2' | 'h3' | 'h4' | undefined;
+  class?: string | undefined;
+}
+
+const { numero, titulo, descripcion, nivel = 'h3', class: clase } = Astro.props;
+const Titulo = nivel;
+---
+
+<div class:list={['border-strong flex flex-col gap-2 border-t-2 pt-4', clase]}>
+  <p class="text-overline text-accent" aria-hidden="true">{numero}</p>
+  <Titulo class="text-h4 text-primary">{titulo}</Titulo>
+  <p class="text-body-s text-secondary">{descripcion}</p>
+</div>
