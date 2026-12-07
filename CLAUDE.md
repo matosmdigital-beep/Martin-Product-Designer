@@ -56,6 +56,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 ## Estado
 - Base técnica terminada con un diseño visual neutro y provisional.
 - **El diseño en alta está especificado en `docs/diseno-alta.md`** (tokens, componentes, Home, plantilla de caso, contenido de los 5 casos, imágenes y animaciones). Úsalo como fuente para desarrollar y lee Figma solo para detalles puntuales: Martín paga las llamadas a Figma por uso.
+- Fase 1 hecha (7 dic 2026): `tokens.css` tiene los tokens de Figma. El **tema oscuro se aplica por sección** con `data-tema="oscuro"`, que redefine las variables `--tema-*`. Inter está autoalojada con `@fontsource-variable/inter`, los 14 estilos de texto son utilidades `text-*` y `motion` ya está instalado. La estructura de la página de alta está guardada en `docs/figma/metadata-30-356.xml`, para no releer Figma.
 - Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
 - El contenido es de ejemplo: los 2 proyectos, el perfil, `hola@ejemplo.com` y las imágenes de `src/assets/` son marcadores.
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
