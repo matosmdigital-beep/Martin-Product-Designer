@@ -1,0 +1,17 @@
+---
+/** Figma: Metric (21:160). */
+export interface Props {
+  valor: string;
+  etiqueta: string;
+  /** Size de Figma. */
+  tamano?: 'l' | 'm' | undefined;
+  class?: string | undefined;
+}
+
+const { valor, etiqueta, tamano = 'l', class: clase } = Astro.props;
+---
+
+<p class:list={['flex flex-col gap-1', clase]}>
+  <span class:list={['text-primary', tamano === 'l' ? 'text-metric-l' : 'text-h2']}>{valor}</span>
+  <span class="text-body-s text-secondary">{etiqueta}</span>
+</p>

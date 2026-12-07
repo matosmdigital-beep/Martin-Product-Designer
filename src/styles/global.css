@@ -123,46 +123,53 @@
 }
 
 @layer components {
-  /* Botón o enlace con aspecto de botón */
+  /* Botón o enlace con aspecto de botón (Figma: Button 17:82). Lo usa Boton.astro. */
   .boton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: var(--radius-sm);
-    background-color: var(--tema-bg-inverse);
-    color: var(--tema-text-inverse);
-    font-weight: 600;
-    text-decoration: none;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-label-l text-on-accent no-underline;
     transition:
       background-color var(--duration-base) var(--ease-out),
-      transform var(--duration-base) var(--ease-out);
+      color var(--duration-base) var(--ease-out);
   }
   .boton:hover {
-    background-color: color-mix(in srgb, var(--tema-bg-inverse) 82%, var(--tema-bg-page));
+    background-color: var(--tema-bg-accent-hover);
   }
   .boton:active {
-    transform: translateY(1px);
-  }
-  .boton[aria-disabled='true'],
-  .boton:disabled {
-    cursor: progress;
-    opacity: 0.7;
+    background-color: var(--tema-bg-accent-pressed);
   }
 
-  /* Variante con borde */
+  /* Type=Secondary (el borde es una sombra interior para no cambiar la altura) */
   .boton-secundario {
-    background-color: transparent;
+    background-color: var(--tema-bg-surface);
     color: var(--tema-text-primary);
-    box-shadow: inset 0 0 0 1.5px var(--tema-border-strong);
+    box-shadow: inset 0 0 0 1px var(--tema-border-strong);
   }
   .boton-secundario:hover {
-    background-color: var(--tema-bg-surface);
+    background-color: var(--tema-bg-neutral-hover);
+  }
+  .boton-secundario:active {
+    background-color: var(--tema-bg-neutral-pressed);
   }
 
-  /* Enlace de texto */
+  /* Size=S */
+  .boton-s {
+    @apply px-4 py-2 text-label-m;
+  }
+
+  /* State=Disabled */
+  .boton:is(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+    background-color: var(--tema-bg-disabled);
+    color: var(--tema-text-disabled);
+  }
+  .boton[data-texto-enviando]:disabled {
+    cursor: progress;
+  }
+  .boton-secundario:is(:disabled, [aria-disabled='true']) {
+    background-color: var(--tema-bg-surface);
+    box-shadow: inset 0 0 0 1px var(--tema-border-disabled);
+  }
+
+  /* Enlace de texto dentro de un párrafo */
   .enlace {
     color: var(--tema-text-accent);
     text-decoration: underline;

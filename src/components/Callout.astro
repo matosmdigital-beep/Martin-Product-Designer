@@ -1,0 +1,24 @@
+---
+/** Figma: Callout (21:171). El cuerpo (Body) va en el slot. */
+export interface Props {
+  titulo: string;
+  /** Tone de Figma. */
+  tono?: 'neutro' | 'acento' | undefined;
+  nivel?: 'h2' | 'h3' | 'h4' | undefined;
+  class?: string | undefined;
+}
+
+const { titulo, tono = 'neutro', nivel = 'h3', class: clase } = Astro.props;
+const Titulo = nivel;
+---
+
+<div
+  class:list={[
+    'flex flex-col gap-2 rounded-lg border p-6',
+    tono === 'acento' ? 'bg-accent-subtle border-accent' : 'bg-surface border-strong',
+    clase,
+  ]}
+>
+  <Titulo class="text-h4 text-primary">{titulo}</Titulo>
+  <div class="text-body-m text-primary"><slot /></div>
+</div>

@@ -1,0 +1,32 @@
+---
+/** Figma: Link (19:46). Enlace independiente; para enlaces dentro de un párrafo usa la clase `.enlace`. */
+import type { HTMLAttributes } from 'astro/types';
+import Icono from './Icono.astro';
+import type { NombreIcono } from '../lib/iconos';
+
+export interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  /** Style de Figma. */
+  estilo?: 'default' | 'acento' | undefined;
+  icono?: NombreIcono | undefined;
+  /** Abre en pestaña nueva y lo anuncia. */
+  externo?: boolean | undefined;
+}
+
+const { estilo = 'default', icono, externo = false, class: clase, rel, ...resto } = Astro.props;
+---
+
+<a
+  {...resto}
+  class:list={[
+    'text-label-m inline-flex items-center gap-1 rounded-sm transition-colors hover:text-accent-hover',
+    estilo === 'acento' ? 'text-accent' : 'text-primary',
+    clase,
+  ]}
+  target={externo ? '_blank' : undefined}
+  rel={externo ? [rel, 'noopener'].filter(Boolean).join(' ') : rel}
+>
+  <slot />
+  {icono && <Icono nombre={icono} tamano={16} />}
+  {externo && <span class="solo-lectores"> (se abre en una pestaña nueva)</span>}
+</a>
