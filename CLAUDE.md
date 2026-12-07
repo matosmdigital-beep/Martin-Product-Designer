@@ -4,7 +4,8 @@ Sitio estático con casos de estudio. Todo el contenido y la interfaz están en 
 
 ## Stack
 - **Astro 7** (`output: 'static'`, sin adaptador) con TypeScript estricto (`astro/tsconfigs/strictest`).
-- **Tailwind CSS 4** vía `@tailwindcss/vite`. Los tokens están en `src/styles/tokens.css` (`@theme`) y son el **único** lugar con colores, tipografías, espaciados, radios y anchos. Los colores por defecto de Tailwind están desactivados (`--color-*: initial`).
+- **Tailwind CSS 4** vía `@tailwindcss/vite`. Los tokens están en `src/styles/tokens.css` y son el **único** lugar con colores, tipografías, espaciados, radios, sombras y anchos. Los colores por defecto de Tailwind están desactivados (`--color-*: initial`).
+- **Inter** autoalojada con `@fontsource-variable/inter` (importada en `global.css` y precargada en `BaseLayout`). **motion** instalado para las animaciones de la fase 5.
 - **Keystatic** (`@keystatic/astro` 6 + `@keystatic/core`) en modo `storage: 'local'`. **Solo se carga con `astro dev`** gracias a la integración `keystaticSoloEnDev` de `astro.config.mjs`. El build no contiene `/keystatic` ni `/api/keystatic`.
 - **Markdoc** (`@astrojs/markdoc`) para el cuerpo de los casos de estudio (`.mdoc`).
 - **React** solo porque lo necesita el panel de Keystatic. Las islas interactivas pueden usarlo si hace falta.
@@ -53,7 +54,8 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 ## Convenciones
 - **Al añadir o cambiar un campo de contenido**, cambia a la vez `keystatic.config.ts` y `src/content.config.ts`.
 - Imágenes de contenido: siempre en `src/assets/...` con rutas relativas (`../../assets/proyectos/<slug>/archivo.jpg`) para que pasen por `<Image />`. Nunca en `public/`.
-- Estilos: utilidades de Tailwind generadas por los tokens (`bg-page`, `text-secondary`, `text-h2`, `mt-section`…). No escribas valores de color ni de espaciado sueltos: añade un token si falta. Los alias `ink`, `paper`, `muted`, `line` y `accent` están obsoletos: quedan solo en las páginas sin rediseñar.
+- Estilos: utilidades de Tailwind generadas por los tokens (`bg-page`, `text-secondary`, `text-h2`, `mt-section`…). No escribas valores de color ni de espaciado sueltos: añade un token si falta. Los alias `ink`, `paper`, `muted`, `line` y `accent` (y la escala `text-sm`…`text-4xl`) están obsoletos: quedan solo en las páginas sin rediseñar.
+- Color en CSS propio (`<style>`, `global.css`): usa `var(--tema-*)` para que siga al `data-tema` de la sección; nunca los primitivos (`--neutral-*`, `--cobalt-*`). `danger` y `focus` no están en Figma: se añadieron para que el error y el foco cumplan el contraste en oscuro.
 - Componentes: úsalos antes de escribir HTML suelto. Las propiedades están en español (`tipo`, `tamano`, `estilo`, `tono`) y reflejan las variantes de Figma. Funcionan en claro y en oscuro (`data-tema`) sin cambios.
 - Accesibilidad: HTML semántico, un solo `h1` por página, labels visibles, errores con `aria-describedby` y `aria-invalid`, estados en `role="status"`, foco visible (token `focus`). Los bordes de los campos usan `muted` (≥3:1); `line` es solo decorativo.
 - Scripts del cliente: deben sobrevivir a las transiciones del ClientRouter sin inicializarse dos veces. Usa eventos delegados en `document` (Header, CopiarEmail) o inicializa en `astro:page-load` con una marca de "ya iniciado".
