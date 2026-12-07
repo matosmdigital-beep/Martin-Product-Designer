@@ -148,7 +148,9 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
     if (boton) {
       const abrir = !header.hasAttribute('data-abierto');
       cambiar(header, abrir);
-      if (abrir) partes(header).menu?.querySelector('a')?.focus();
+      // El foco entra al abrir y se queda en el botón al cerrar (Safari no lo pone ahí por sí solo).
+      const { boton: control, menu } = partes(header);
+      (abrir ? menu?.querySelector('a') : control)?.focus({ preventScroll: true });
     } else if (destino.closest('[data-menu] a')) {
       cambiar(header, false);
     }
@@ -166,7 +168,10 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
     const destino = evento.relatedTarget;
     if (!(destino instanceof Node)) return;
     for (const header of abiertos()) {
-      if (!header.contains(destino)) cambiar(header, false);
+      // Safari y Firefox en macOS no enfocan los botones al hacer clic: el foco sube al contenedor
+      // enfocable (p. ej. <main tabindex="-1">). Eso no es salir del menú; si se cerrara aquí,
+      // el clic en la X lo volvería a abrir.
+      if (!header.contains(destino) && !destino.contains(header)) cambiar(header, false);
     }
   });
 
