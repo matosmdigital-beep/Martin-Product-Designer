@@ -66,6 +66,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 ## Estado
 - Base técnica terminada con un diseño visual neutro y provisional.
 - **El diseño en alta está especificado en `docs/diseno-alta.md`** (tokens, componentes, Home, plantilla de caso, contenido de los 5 casos, imágenes y animaciones). Úsalo como fuente para desarrollar y lee Figma solo para detalles puntuales: Martín paga las llamadas a Figma por uso.
+- **`docs/` no se sube a GitHub** (decisión de Martín: el repositorio es público). Está en `.gitignore` y solo existe en la carpeta principal del proyecto: un worktree o un clon no la tienen. No la añadas con `git add -f` ni subas la referencia local `refs/respaldo/main-con-docs`.
 - Fase 1 hecha (7 dic 2026): `tokens.css` tiene los tokens de Figma. El **tema oscuro se aplica por sección** con `data-tema="oscuro"`, que redefine las variables `--tema-*`. Inter está autoalojada con `@fontsource-variable/inter`, los 14 estilos de texto son utilidades `text-*` y `motion` ya está instalado. La estructura de la página de alta está guardada en `docs/figma/metadata-30-356.xml`, para no releer Figma.
 - Fase 2 hecha (7 dic 2026): los componentes de Figma existen y se revisan en `/componentes`. Las páginas ya usan el Header, el Footer y las tarjetas nuevas; su rediseño es la fase 4. El selector ES/EN está oculto (decisión de Martín).
 - Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
