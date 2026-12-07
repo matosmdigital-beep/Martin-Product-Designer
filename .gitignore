@@ -21,3 +21,6 @@ npm-debug.log*
 
 # configuración local de Claude Code
 .claude/
+
+# documentos internos: el repositorio es público
+docs/
