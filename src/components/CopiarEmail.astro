@@ -1,0 +1,68 @@
+---
+/**
+ * Figma: Email copy (21:187). Copia el email al portapapeles y anuncia "¡Copiado!" (role="status").
+ * Sin JavaScript es un enlace mailto:.
+ */
+import Icono from './Icono.astro';
+
+export interface Props {
+  email: string;
+  class?: string | undefined;
+}
+
+const { email, class: clase } = Astro.props;
+---
+
+<div class:list={['group/copiar inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1', clase]} data-copiar-email>
+  <button
+    type="button"
+    class="text-primary hover:text-accent group-data-copiado/copiar:text-accent flex max-w-full cursor-pointer items-center gap-3 rounded-sm p-1 text-left transition-colors noscript:hidden"
+    data-email={email}
+  >
+    <span class="solo-lectores">Copiar email:</span>
+    <span class="text-h3 min-w-0 wrap-anywhere">{email}</span>
+    <Icono nombre="copy" class="group-data-copiado/copiar:hidden" />
+    <Icono nombre="check" class="hidden group-data-copiado/copiar:block" />
+  </button>
+  <a class="text-h3 hover:text-accent hidden rounded-sm p-1 wrap-anywhere noscript:inline-block" href={`mailto:${email}`}>
+    {email}
+  </a>
+  <span class="text-label-s text-success group-data-error/copiar:text-danger" role="status"></span>
+</div>
+
+<script>
+  // Eventos delegados en document: válidos también después de las transiciones del ClientRouter.
+  const temporizadores = new WeakMap<Element, number>();
+
+  document.addEventListener('click', async (evento) => {
+    if (!(evento.target instanceof Element)) return;
+    const boton = evento.target.closest<HTMLButtonElement>('[data-copiar-email] button');
+    const raiz = boton?.closest('[data-copiar-email]');
+    const estado = raiz?.querySelector('[role="status"]');
+    if (!boton || !raiz || !estado) return;
+
+    window.clearTimeout(temporizadores.get(raiz));
+    estado.textContent = '';
+
+    let copiado = true;
+    try {
+      await navigator.clipboard.writeText(boton.dataset['email'] ?? '');
+    } catch {
+      copiado = false;
+    }
+
+    raiz.toggleAttribute('data-copiado', copiado);
+    raiz.toggleAttribute('data-error', !copiado);
+    estado.textContent = copiado ? '¡Copiado!' : 'No se pudo copiar. Selecciona el email y cópialo a mano.';
+
+    if (copiado) {
+      temporizadores.set(
+        raiz,
+        window.setTimeout(() => {
+          raiz.removeAttribute('data-copiado');
+          estado.textContent = '';
+        }, 3000),
+      );
+    }
+  });
+</script>

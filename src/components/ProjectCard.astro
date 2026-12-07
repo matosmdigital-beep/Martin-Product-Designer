@@ -1,56 +1,68 @@
 ---
-import { Image } from 'astro:assets';
-import type { Proyecto } from '../lib/contenido';
+/** Figma: Project card (21:132). La portada se ve completa (contain sobre bg/surface). */
+import type { ImageMetadata } from 'astro';
+import Icono from './Icono.astro';
+import Media from './Media.astro';
 
 export interface Props {
-  proyecto: Proyecto;
+  href: string;
+  /** Meta de Figma, p. ej. "Fintech · Web · 2023". */
+  meta: string;
+  titulo: string;
+  /** Result de Figma. */
+  resultado: string;
+  /** Cover de Figma. Sin imagen se muestra el placeholder. */
+  portada?: ImageMetadata | undefined;
+  portadaAlt?: string | undefined;
   /** Nivel del título según la jerarquía de la página que usa la tarjeta. */
-  nivel?: 'h2' | 'h3';
+  nivel?: 'h2' | 'h3' | undefined;
   /** true para las primeras tarjetas visibles al cargar. */
-  prioritaria?: boolean;
+  prioritaria?: boolean | undefined;
+  /** Nombre de `transition:name` de la portada. */
+  transicion?: string | undefined;
 }
 
-const { proyecto, nivel = 'h3', prioritaria = false } = Astro.props;
-const { titulo, resumen, cliente, anio, portada, portadaAlt, etiquetas } = proyecto.data;
+const {
+  href,
+  meta,
+  titulo,
+  resultado,
+  portada,
+  portadaAlt,
+  nivel = 'h3',
+  prioritaria = false,
+  transicion,
+} = Astro.props;
 const Titulo = nivel;
-const href = `/proyectos/${proyecto.id}/`;
 ---
 
-<article class="group bg-surface relative flex flex-col overflow-hidden rounded-md">
-  <Image
-    src={portada}
+<article class="group relative flex w-full flex-col items-start gap-4 rounded-lg">
+  <Media
+    imagen={portada}
     alt={portadaAlt}
-    widths={[480, 800, 1200]}
-    sizes="(min-width: 64rem) 34rem, (min-width: 48rem) 50vw, 100vw"
-    class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-    loading={prioritaria ? 'eager' : 'lazy'}
-    fetchpriority={prioritaria ? 'high' : 'auto'}
-    transition:name={`portada-${proyecto.id}`}
+    ajuste="contain"
+    prioritaria={prioritaria}
+    transicion={transicion}
+    class="duration-base group-hover:shadow-card-hover transition-shadow"
   />
-  <div class="flex flex-1 flex-col gap-3 p-5">
-    <p class="text-muted text-sm">{cliente} · {anio}</p>
-    <Titulo class="font-display text-xl leading-snug font-bold">
-      <a href={href} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-has-[a:focus-visible]:underline">
-        {titulo}
-      </a>
+  <div class="flex flex-col gap-2">
+    <p class="text-label-s text-secondary">{meta}</p>
+    <Titulo class="text-h3 text-primary group-hover:text-accent transition-colors">
+      <a href={href} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{titulo}</a>
     </Titulo>
-    <p class="text-muted">{resumen}</p>
-    {
-      etiquetas.length > 0 && (
-        <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Etiquetas">
-          {etiquetas.map((etiqueta) => (
-            <li class="border-line rounded-sm border px-2 py-0.5 text-sm">{etiqueta}</li>
-          ))}
-        </ul>
-      )
-    }
+    <p class="text-body-m text-secondary">{resultado}</p>
   </div>
+  {/* Visual: el enlace real es el del título, que cubre toda la tarjeta. */}
+  <p class="text-label-m text-primary group-hover:text-accent-hover inline-flex items-center gap-1" aria-hidden="true">
+    Leer caso
+    <Icono nombre="arrow-right" tamano={16} />
+  </p>
 </article>
 
 <style>
   /* Anillo de foco en toda la tarjeta cuando se enfoca su enlace */
   article:has(a:focus-visible) {
     outline: 2px solid var(--tema-focus);
-    outline-offset: 2px;
+    outline-offset: 4px;
   }
 </style>

@@ -1,35 +1,179 @@
 ---
-import Wordmark from '../assets/logo/wordmark.svg';
-import { NAVEGACION, SITIO } from '../lib/sitio';
+/**
+ * Figma: Navbar (20:101), con Nav item (19:62). El selector ES/EN del diseño está oculto: el
+ * contenido solo existe en español (decisión de Martín, 7 dic 2026).
+ *
+ * Breakpoint Desktop a partir de 64rem de ancho propio (container query). Por debajo, menú desplegable:
+ * botón con aria-expanded, el foco entra al abrir, Escape cierra y devuelve el foco al botón, y se
+ * cierra al salir con el foco o al pulsar fuera. Sin JavaScript el menú queda siempre visible.
+ */
+import Boton from './Boton.astro';
+import Icono from './Icono.astro';
+import Logo from './Logo.astro';
+import { obtenerPerfil } from '../lib/contenido';
+import { CONTACTO, NAVEGACION } from '../lib/sitio';
 
-const ruta = Astro.url.pathname;
+export interface Props {
+  /** Sin fondo y superpuesto, para un hero oscuro. */
+  transparente?: boolean | undefined;
+  /** Enlace al CV. Por defecto, el del perfil; si está vacío, no se muestra. */
+  cv?: string | undefined;
+  /** Ruta que se marca como actual. Por defecto, la de la página. */
+  ruta?: string | undefined;
+  /** id del panel del menú; cámbialo si hay más de un Header en la página. */
+  id?: string | undefined;
+  /** Nombre accesible de la navegación. */
+  etiqueta?: string | undefined;
+  class?: string | undefined;
+}
+
+const perfil = await obtenerPerfil();
+const {
+  transparente = false,
+  cv = perfil.cv,
+  ruta = Astro.url.pathname,
+  id = 'menu-principal',
+  etiqueta = 'Principal',
+  class: clase,
+} = Astro.props;
+
 const normalizada = ruta.endsWith('/') ? ruta : `${ruta}/`;
 /** 'page' en la página exacta; 'true' dentro de su sección (p. ej. un caso de estudio). */
 const estadoActual = (href: string) =>
   normalizada === href ? 'page' : normalizada.startsWith(href) ? 'true' : undefined;
+
+const item =
+  'text-label-m flex flex-col gap-1 rounded-sm p-1 transition-colors hover:text-accent aria-[current]:text-accent';
+const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-100';
 ---
 
-<header class="border-line border-b">
-  <div class="contenedor flex items-center justify-between gap-4 py-4">
-    <a href="/" class="text-ink inline-flex shrink-0 items-center py-1" aria-label={`${SITIO.nombre}, ir al inicio`}>
-      <Wordmark class="h-7 w-auto sm:h-8" aria-hidden="true" focusable="false" />
+<header
+  class:list={[
+    '@container z-20',
+    transparente
+      ? 'absolute inset-x-0 top-0 bg-transparent data-abierto:bg-surface'
+      : 'bg-surface border-default relative border-b',
+    clase,
+  ]}
+  data-tema={transparente ? 'oscuro' : undefined}
+  data-navbar
+>
+  <div class="flex flex-wrap items-center justify-between px-5 py-3 @5xl:flex-nowrap @5xl:gap-8 @5xl:px-12 @5xl:py-4">
+    <a href="/" class="inline-flex shrink-0 items-center rounded-sm">
+      <Logo />
+      <span class="solo-lectores">: ir al inicio</span>
     </a>
-    <nav aria-label="Principal">
-      <ul class="flex items-center gap-4 text-sm sm:gap-8 sm:text-base">
-        {
-          NAVEGACION.map(({ href, etiqueta }) => (
-            <li>
-              <a
-                href={href}
-                aria-current={estadoActual(href)}
-                class="text-muted hover:text-ink inline-block py-2 font-medium underline-offset-8 hover:underline [&[aria-current]]:text-ink [&[aria-current]]:underline"
-              >
-                {etiqueta}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+
+    <button
+      type="button"
+      class="text-icon-primary hover:bg-neutral-hover inline-flex size-10 cursor-pointer items-center justify-center rounded-full @5xl:hidden noscript:hidden"
+      aria-expanded="false"
+      aria-controls={id}
+      data-boton-menu
+    >
+      <Icono nombre="menu" class="in-aria-expanded:hidden" />
+      <Icono nombre="close" class="hidden in-aria-expanded:block" />
+      <span class="solo-lectores">Menú</span>
+    </button>
+
+    <div
+      id={id}
+      class="hidden w-full flex-col gap-8 pt-8 pb-5 in-data-abierto:flex @5xl:ml-auto @5xl:flex @5xl:w-auto @5xl:flex-row @5xl:items-center @5xl:p-0 noscript:flex"
+      data-menu
+    >
+      <nav aria-label={etiqueta}>
+        <ul class="flex flex-col items-start gap-5 @5xl:flex-row @5xl:items-center @5xl:gap-6">
+          {
+            NAVEGACION.map(({ href, etiqueta }) => (
+              <li>
+                <a href={href} class={item} aria-current={estadoActual(href)}>
+                  {etiqueta}
+                  <span class={indicador} aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+          {
+            cv && (
+              <li>
+                <a href={cv} class={item}>
+                  <span class="inline-flex items-center gap-1">
+                    <span class="solo-lectores">Descargar </span>CV
+                    <Icono nombre="arrow-down" tamano={16} />
+                  </span>
+                  <span class={indicador} aria-hidden="true" />
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </nav>
+      <Boton
+        href={CONTACTO.href}
+        class="@5xl:text-label-m w-full @5xl:w-auto @5xl:px-4 @5xl:py-2"
+        aria-current={estadoActual(CONTACTO.href)}
+      >
+        {CONTACTO.etiqueta}
+      </Boton>
+    </div>
   </div>
 </header>
+
+<script>
+  // Eventos delegados en document: el módulo se ejecuta una sola vez y sigue valiendo después de las
+  // transiciones del ClientRouter, sin riesgo de inicializar dos veces.
+  const partes = (header: Element) => ({
+    boton: header.querySelector<HTMLButtonElement>('[data-boton-menu]'),
+    menu: header.querySelector<HTMLElement>('[data-menu]'),
+  });
+
+  function cambiar(header: Element, abrir: boolean) {
+    partes(header).boton?.setAttribute('aria-expanded', String(abrir));
+    header.toggleAttribute('data-abierto', abrir);
+  }
+
+  const abiertos = () => document.querySelectorAll('[data-navbar][data-abierto]');
+
+  document.addEventListener('click', (evento) => {
+    const destino = evento.target;
+    if (!(destino instanceof Element)) return;
+    const boton = destino.closest('[data-boton-menu]');
+    const header = destino.closest('[data-navbar]');
+
+    for (const abierto of abiertos()) {
+      if (abierto !== header) cambiar(abierto, false);
+    }
+    if (!header) return;
+
+    if (boton) {
+      const abrir = !header.hasAttribute('data-abierto');
+      cambiar(header, abrir);
+      if (abrir) partes(header).menu?.querySelector('a')?.focus();
+    } else if (destino.closest('[data-menu] a')) {
+      cambiar(header, false);
+    }
+  });
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape') return;
+    for (const header of abiertos()) {
+      cambiar(header, false);
+      partes(header).boton?.focus();
+    }
+  });
+
+  document.addEventListener('focusout', (evento) => {
+    const destino = evento.relatedTarget;
+    if (!(destino instanceof Node)) return;
+    for (const header of abiertos()) {
+      if (!header.contains(destino)) cambiar(header, false);
+    }
+  });
+
+  // Al pasar a escritorio el botón desaparece: el menú vuelve a su estado cerrado.
+  window.addEventListener('resize', () => {
+    for (const header of abiertos()) {
+      if (partes(header).boton?.offsetParent === null) cambiar(header, false);
+    }
+  });
+</script>

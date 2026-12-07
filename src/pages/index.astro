@@ -30,7 +30,17 @@ const destacados = await obtenerDestacados();
         <ul class="grid gap-8 md:grid-cols-2" role="list">
           {destacados.map((proyecto, i) => (
             <li class="flex">
-              <ProjectCard proyecto={proyecto} nivel="h3" prioritaria={i < 2} />
+              <ProjectCard
+                href={`/proyectos/${proyecto.id}/`}
+                meta={`${proyecto.data.cliente} · ${proyecto.data.anio}`}
+                titulo={proyecto.data.titulo}
+                resultado={proyecto.data.resumen}
+                portada={proyecto.data.portada}
+                portadaAlt={proyecto.data.portadaAlt}
+                nivel="h3"
+                prioritaria={i < 2}
+                transicion={`portada-${proyecto.id}`}
+              />
             </li>
           ))}
         </ul>

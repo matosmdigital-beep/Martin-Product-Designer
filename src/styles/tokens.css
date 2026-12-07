@@ -197,7 +197,8 @@
   --color-focus: var(--tema-focus);
 
   /*
-   * Alias de la base provisional (OBSOLETOS: se sustituyen al rediseñar los componentes en la fase 2).
+   * Alias de la base provisional (OBSOLETOS: los componentes ya no los usan; quedan en las páginas y el
+   * formulario, y se eliminan al rediseñarlas en la fase 4).
    * ink → text/primary · paper → bg/page · muted → text/secondary (bordes de campos, ≥ 3:1)
    * line → border/default (solo decorativo) · accent → text/accent
    */

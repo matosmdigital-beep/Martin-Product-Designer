@@ -6,13 +6,17 @@ export const SITIO = {
   idioma: 'es',
   locale: 'es_ES',
   imagenOg: '/og-default.png',
+  cargo: 'Product Designer',
+  ciudad: 'Medellín, CO',
 } as const;
 
+/** Enlaces del menú (Figma: Navbar). Contacto va aparte, como botón. */
 export const NAVEGACION = [
-  { href: '/proyectos/', etiqueta: 'Proyectos' },
+  { href: '/proyectos/', etiqueta: 'Trabajo' },
   { href: '/sobre-mi/', etiqueta: 'Sobre mí' },
-  { href: '/contacto/', etiqueta: 'Contacto' },
 ] as const;
+
+export const CONTACTO = { href: '/contacto/', etiqueta: 'Contacto' } as const;
 
 /** Opciones del campo "Tipo de proyecto" del formulario de contacto. */
 export const TIPOS_DE_PROYECTO = [

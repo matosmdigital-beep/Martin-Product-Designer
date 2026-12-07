@@ -1,4 +1,7 @@
 ---
+import Boton from './Boton.astro';
+import { CONTACTO } from '../lib/sitio';
+
 export interface Props {
   titulo?: string;
   texto?: string;
@@ -11,9 +14,9 @@ const {
 ---
 
 <section class="contenedor mt-section" aria-labelledby="cta-contacto">
-  <div class="bg-ink text-paper flex flex-col items-start gap-4 rounded-lg p-8 sm:p-12">
-    <h2 id="cta-contacto" class="font-display text-2xl leading-tight font-bold sm:text-3xl">{titulo}</h2>
-    <p class="max-w-prose text-lg opacity-90">{texto}</p>
-    <a href="/contacto/" class="boton bg-paper text-ink hover:bg-surface mt-2">Escríbeme</a>
+  <div class="flex flex-col items-start gap-4 rounded-xl p-8 sm:p-12" data-tema="oscuro">
+    <h2 id="cta-contacto" class="text-h2">{titulo}</h2>
+    <p class="text-body-l text-secondary max-w-prose">{texto}</p>
+    <Boton href={CONTACTO.href} class="mt-2">Escríbeme</Boton>
   </div>
 </section>
