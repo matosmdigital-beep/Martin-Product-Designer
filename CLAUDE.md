@@ -54,6 +54,8 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Commits pequeños con mensajes en español.
 
 ## Estado
-- Base técnica terminada con un diseño visual neutro y provisional. El siguiente paso es implementar el diseño de Figma (tokens, tipografías e imágenes) y publicar.
+- Base técnica terminada con un diseño visual neutro y provisional.
+- **El diseño en alta está especificado en `docs/diseno-alta.md`** (tokens, componentes, Home, plantilla de caso, contenido de los 5 casos, imágenes y animaciones). Úsalo como fuente para desarrollar y lee Figma solo para detalles puntuales: Martín paga las llamadas a Figma por uso.
+- Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
 - El contenido es de ejemplo: los 2 proyectos, el perfil, `hola@ejemplo.com` y las imágenes de `src/assets/` son marcadores.
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
