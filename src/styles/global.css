@@ -1,10 +1,11 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
 @import './tokens.css';
 
 @layer base {
   html {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--tema-bg-page);
+    color: var(--tema-text-primary);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -16,8 +17,9 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 3px;
+    /* Figma Focus/Ring: 2 px de hueco y 2 px de anillo */
+    outline: 2px solid var(--tema-focus);
+    outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 
@@ -41,7 +43,7 @@
   /* Contenedor con margen lateral responsive */
   .contenedor {
     width: 100%;
-    max-width: var(--container-content);
+    max-width: calc(var(--container-content) + 2 * var(--spacing-gutter-lg));
     margin-inline: auto;
     padding-inline: var(--spacing-gutter);
   }
@@ -74,7 +76,7 @@
     font-weight: 700;
   }
   .prosa a {
-    color: var(--color-accent);
+    color: var(--tema-text-accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -92,10 +94,10 @@
     margin-top: 0.5em;
   }
   .prosa blockquote {
-    border-left: 3px solid var(--color-ink);
+    border-left: 3px solid var(--tema-border-strong);
     padding-left: 1em;
     font-style: italic;
-    color: var(--color-muted);
+    color: var(--tema-text-secondary);
   }
   .prosa img {
     width: 100%;
@@ -103,7 +105,7 @@
     border-radius: var(--radius-md);
   }
   .prosa hr {
-    border-color: var(--color-line);
+    border-color: var(--tema-border-default);
   }
 
   /* Ocultar visualmente sin ocultar a lectores de pantalla */
@@ -130,8 +132,8 @@
     min-height: 2.75rem;
     padding: 0.625rem 1.25rem;
     border-radius: var(--radius-sm);
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--tema-bg-inverse);
+    color: var(--tema-text-inverse);
     font-weight: 600;
     text-decoration: none;
     transition:
@@ -139,7 +141,7 @@
       transform var(--duration-base) var(--ease-out);
   }
   .boton:hover {
-    background-color: color-mix(in srgb, var(--color-ink) 82%, var(--color-paper));
+    background-color: color-mix(in srgb, var(--tema-bg-inverse) 82%, var(--tema-bg-page));
   }
   .boton:active {
     transform: translateY(1px);
@@ -153,16 +155,16 @@
   /* Variante con borde */
   .boton-secundario {
     background-color: transparent;
-    color: var(--color-ink);
-    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+    color: var(--tema-text-primary);
+    box-shadow: inset 0 0 0 1.5px var(--tema-border-strong);
   }
   .boton-secundario:hover {
-    background-color: var(--color-surface);
+    background-color: var(--tema-bg-surface);
   }
 
   /* Enlace de texto */
   .enlace {
-    color: var(--color-accent);
+    color: var(--tema-text-accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
