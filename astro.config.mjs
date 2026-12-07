@@ -38,7 +38,7 @@ export default defineConfig({
     react(),
     markdoc(),
     sitemap({
-      filter: (page) => !page.includes('/contacto/gracias'),
+      filter: (page) => !page.includes('/contacto/gracias') && !page.includes('/componentes'),
     }),
     keystaticSoloEnDev(),
   ],
