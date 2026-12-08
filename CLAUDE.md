@@ -5,7 +5,7 @@ Sitio estático con casos de estudio. Todo el contenido y la interfaz están en 
 ## Stack
 - **Astro 7** (`output: 'static'`, sin adaptador) con TypeScript estricto (`astro/tsconfigs/strictest`).
 - **Tailwind CSS 4** vía `@tailwindcss/vite`. Los tokens están en `src/styles/tokens.css` y son el **único** lugar con colores, tipografías, espaciados, radios, sombras y anchos. Los colores por defecto de Tailwind están desactivados (`--color-*: initial`).
-- **Inter** autoalojada con `@fontsource-variable/inter` (importada en `global.css` y precargada en `BaseLayout`). **motion** instalado para las animaciones de la fase 5.
+- **Inter** autoalojada con `@fontsource-variable/inter` (importada en `global.css` y precargada en `BaseLayout`). **motion** para las animaciones (`src/scripts/animaciones.ts`).
 - **Keystatic** (`@keystatic/astro` 6 + `@keystatic/core`) en modo `storage: 'local'`. **Solo se carga con `astro dev`** gracias a la integración `keystaticSoloEnDev` de `astro.config.mjs`. El build no contiene `/keystatic` ni `/api/keystatic`.
 - **Markdoc** (`@astrojs/markdoc`) para el cuerpo de los casos de estudio (`.mdoc`).
 - **React** solo porque lo necesita el panel de Keystatic. Las islas interactivas pueden usarlo si hace falta.
@@ -37,6 +37,7 @@ src/components/         un componente por cada uno de Figma, más Seo, ContactCT
   Metrica, Paso, Callout, EncabezadoSeccion
   muestra/              solo para la página /componentes
 src/scripts/contact-form.ts    validación y envío del formulario (mejora progresiva)
+src/scripts/animaciones.ts     aparición al hacer scroll, zoom de la portada y menú sólido
 src/lib/sitio.ts        nombre del sitio, navegación, tipos de proyecto del formulario
 src/lib/contenido.ts    obtenerProyectos / obtenerCasos / obtenerOtros / siguienteDe /
                         obtenerFilas / obtenerInicio / obtenerSobreMi / obtenerPerfil
@@ -87,7 +88,9 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
 - Fase 3 hecha (7 dic 2026): el contenido real está en `src/content/` y se edita desde `/keystatic`. Es la **fuente de verdad** de los textos (se actualizó desde Figma). Hay 4 casos («Trabajo seleccionado»), 2 en «Otros proyectos» (App ICETEX y Aprobación en lote) y el Panel de notificaciones oculto.
 - Fase 4 hecha (7 dic 2026): Inicio, caso de estudio y «Sobre mí» siguen Figma en escritorio y móvil. «Trabajo», contacto, gracias y 404 no tienen pantalla en Figma: se armaron con las mismas secciones. El botón dice «Descargar CV (PDF)» (en Figma, «Ver CV completo») porque descarga el PDF.
-- La tira de pantallas de la Home es estática y sus casos están fijos en `FRANJA` (`src/pages/index.astro`). El movimiento es de la fase 5.
+- La tira de pantallas de la Home es una marquesina en CSS; sus casos están fijos en `FRANJA` (`src/pages/index.astro`).
+- Fase 5 hecha (7 dic 2026): animaciones de la especificación. `src/scripts/animaciones.ts` (motion): aparición de los bloques con `data-aparece`, zoom de la foto (`data-portada`) y menú sólido al pasarla. Titular palabra por palabra y marquesina (pausa con el cursor) son CSS. Los tiempos están en `tokens.css`. Sin JavaScript o con movimiento reducido todo se ve completo y quieto.
+- Para que un bloque nuevo aparezca al entrar en pantalla, ponle `data-aparece` (en el contenedor, no en la sección con fondo, y sin anidar).
 - El logo, los iconos de `public/` y `og-default.png` usan el acento de Figma (rombo inclinado), no la flecha de cursor de los archivos de `../Logo Martín Product Designer`.
 - El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.
 - La foto del hero es la de ejemplo de Figma (Faizur Rehman en Unsplash), con el crédito en el pie de la Home. Se cambia en Keystatic → Inicio → Portada (foto y crédito).
