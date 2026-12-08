@@ -88,7 +88,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
 - Fase 3 hecha (7 dic 2026): el contenido real está en `src/content/` y se edita desde `/keystatic`. Es la **fuente de verdad** de los textos (se actualizó desde Figma). Hay 4 casos («Trabajo seleccionado»), 2 en «Otros proyectos» (App ICETEX y Aprobación en lote) y el Panel de notificaciones oculto.
 - Fase 4 hecha (7 dic 2026): Inicio, caso de estudio y «Sobre mí» siguen Figma en escritorio y móvil. «Trabajo», contacto, gracias y 404 no tienen pantalla en Figma: se armaron con las mismas secciones. El botón dice «Descargar CV (PDF)» (en Figma, «Ver CV completo») porque descarga el PDF.
-- La tira de pantallas de la Home es una marquesina en CSS; sus casos están fijos en `FRANJA` (`src/pages/index.astro`).
+- La tira de pantallas de la Home es una marquesina en CSS; sus casos están fijos en `FRANJA` (`src/pages/index.astro`). Debajo tiene el botón «Pausar animación» (WCAG 2.2.2; 8 dic 2026, también en Figma).
 - Fase 5 hecha (7 dic 2026): animaciones de la especificación. `src/scripts/animaciones.ts` (motion): aparición de los bloques con `data-aparece`, zoom de la foto (`data-portada`) y menú sólido al pasarla. Titular palabra por palabra y marquesina (pausa con el cursor) son CSS. Los tiempos están en `tokens.css`. Sin JavaScript o con movimiento reducido todo se ve completo y quieto.
 - La portada abre con una cortina azul (`bg-accent`) que se corre y deja salir los textos (pedido de Martín, 7 dic 2026). Es CSS propio: el ejemplo de referencia de Motion es de pago (Motion+) y no se usa. Sale **una vez por visita** (por pestaña, con `sessionStorage`; decisión de Martín): para volver a verla, abre una pestaña nueva.
 - El wordmark gigante de `ContactCTA` hace la cortina azul enmascarada en las letras **solo al pasar el cursor** (pedido de Martín: nada al cargar). Es CSS (`mask` + `background-size`); en pantallas táctiles se queda en blanco.
@@ -103,6 +103,6 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - El sitio con el diseño en alta está publicado desde el 7 dic 2026.
 - Publicar es subir `main` a GitHub (Vercel despliega solo) y solo se hace cuando Martín lo confirma. Para comprobar el despliegue: `gh api repos/matosmdigital-beep/Martin-Product-Designer/commits/main/status`.
 - Pendiente de Martín: su propia foto horizontal para el hero, añadir `PUBLIC_WEB3FORMS_KEY` en Vercel (el 7 dic 2026 el formulario publicado salía inactivo) y actualizar el PDF del CV.
-- Decisiones de diseño abiertas: botón para pausar la tira de pantallas (WCAG 2.2.2) y efecto del wordmark en táctil.
+- Decisiones de diseño abiertas: efecto del wordmark en táctil.
 - La lista completa de pendientes, con los privados, está en `docs/pendientes-qa.md` (solo local).
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.

@@ -115,22 +115,30 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
 
   {
     franja.length > 0 && (
-      <div class="franja overflow-hidden py-8 lg:py-16" aria-hidden="true">
-        <ul role="list" class="pista flex w-max" style={`--pantallas: ${mitad}`}>
-          {tira.map(({ portada, repetida }) => (
-            <li class:list={['w-73 shrink-0 pr-3 lg:w-150 lg:pr-6', { repetida }]}>
-              <Image
-                src={portada}
-                alt=""
-                widths={[560, 1152]}
-                sizes="(min-width: 64rem) 36rem, 17.5rem"
-                loading="eager"
-                fetchpriority="low"
-                class="bg-surface aspect-video w-full rounded-lg object-cover lg:rounded-xl"
-              />
-            </li>
-          ))}
-        </ul>
+      <div data-tira>
+        <div class="franja overflow-hidden pt-8 lg:pt-16" aria-hidden="true">
+          <ul role="list" class="pista flex w-max" style={`--pantallas: ${mitad}`}>
+            {tira.map(({ portada, repetida }) => (
+              <li class:list={['w-73 shrink-0 pr-3 lg:w-150 lg:pr-6', { repetida }]}>
+                <Image
+                  src={portada}
+                  alt=""
+                  widths={[560, 1152]}
+                  sizes="(min-width: 64rem) 36rem, 17.5rem"
+                  loading="eager"
+                  fetchpriority="low"
+                  class="bg-surface aspect-video w-full rounded-lg object-cover lg:rounded-xl"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="contenedor flex justify-end py-4">
+          {/* Detiene la tira sin cursor (teclado, táctil). Sin animación o sin JavaScript no aparece. */}
+          <Boton tipo="secundario" tamano="s" class="motion-reduce:invisible noscript:invisible print:invisible" data-pausar-tira>
+            Pausar animación
+          </Boton>
+        </div>
       </div>
     )
   }
@@ -308,6 +316,17 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
   <ContactCTA />
 </BaseLayout>
 
+<script>
+  // Delegado en document: sigue valiendo tras las transiciones del ClientRouter sin inicializarse dos veces.
+  document.addEventListener('click', (evento) => {
+    if (!(evento.target instanceof Element)) return;
+    const boton = evento.target.closest('[data-pausar-tira]');
+    const tira = boton?.closest('[data-tira]');
+    if (!boton || !tira) return;
+    boton.textContent = tira.toggleAttribute('data-pausada') ? 'Reanudar animación' : 'Pausar animación';
+  });
+</script>
+
 <style>
   /* Quieta, la franja empieza donde empieza el contenido y se sale por la derecha. */
   .franja {
@@ -357,7 +376,8 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
     .pista {
       animation: marquesina calc(var(--pantallas) * var(--duration-pantalla)) linear infinite;
     }
-    .franja:hover .pista {
+    .franja:hover .pista,
+    [data-pausada] .pista {
       animation-play-state: paused;
     }
   }
