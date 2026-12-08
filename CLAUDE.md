@@ -91,6 +91,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - La tira de pantallas de la Home es una marquesina en CSS; sus casos están fijos en `FRANJA` (`src/pages/index.astro`).
 - Fase 5 hecha (7 dic 2026): animaciones de la especificación. `src/scripts/animaciones.ts` (motion): aparición de los bloques con `data-aparece`, zoom de la foto (`data-portada`) y menú sólido al pasarla. Titular palabra por palabra y marquesina (pausa con el cursor) son CSS. Los tiempos están en `tokens.css`. Sin JavaScript o con movimiento reducido todo se ve completo y quieto.
 - La portada abre con una cortina azul (`bg-accent`) que se corre y deja salir los textos (pedido de Martín, 7 dic 2026). Es CSS propio: el ejemplo de referencia de Motion es de pago (Motion+) y no se usa. Sale **una vez por visita** (por pestaña, con `sessionStorage`; decisión de Martín): para volver a verla, abre una pestaña nueva.
+- El wordmark gigante de `ContactCTA` hace la cortina azul enmascarada en las letras **solo al pasar el cursor** (pedido de Martín: nada al cargar). Es CSS (`mask` + `background-size`); en pantallas táctiles se queda en blanco.
 - El menú empieza con «Inicio» (pedido de Martín, aún no está en Figma); solo se marca como actual en la Home.
 - Las cifras de la prueba social cuentan desde cero al entrar en pantalla (`<Metrica contar />`, pedido de Martín); las de los casos se quedan quietas.
 - Para que un bloque nuevo aparezca al entrar en pantalla, ponle `data-aparece` (en el contenedor, no en la sección con fondo, y sin anidar).

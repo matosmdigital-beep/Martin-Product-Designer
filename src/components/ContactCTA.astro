@@ -2,7 +2,7 @@
 /** Figma: sección «Contacto» con la que terminan el inicio, los casos, Trabajo y Sobre mí. */
 import Boton from './Boton.astro';
 import CopiarEmail from './CopiarEmail.astro';
-import Wordmark from '../assets/logo/wordmark.svg';
+import wordmark from '../assets/logo/wordmark.svg?url';
 import { obtenerInicio, obtenerPerfil } from '../lib/contenido';
 import { CONTACTO } from '../lib/sitio';
 
@@ -31,6 +31,31 @@ const redes = [
         )
       }
     </div>
-    <Wordmark class="text-primary mt-10 h-auto w-full lg:mt-16" aria-hidden="true" focusable="false" />
+    <div class="wordmark mt-10 w-full lg:mt-16" style={`--logo: url("${wordmark}")`} aria-hidden="true"></div>
   </div>
 </section>
+
+<style>
+  /*
+   * El logo es una máscara: el color de dentro es el del texto y, al pasar el cursor, una cortina azul
+   * entra por la izquierda; al salir, se va por la derecha. La proporción es la del viewBox del SVG.
+   */
+  .wordmark {
+    aspect-ratio: 546 / 153;
+    mask: var(--logo) center / contain no-repeat;
+    /* Color e imagen por separado: con dos capas en `background`, el tamaño salta en vez de animarse. */
+    background-color: var(--tema-text-primary);
+    background-image: linear-gradient(var(--tema-bg-accent), var(--tema-bg-accent));
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: 0% 100%;
+    transition: background-size var(--duration-cortina) var(--ease-cortina);
+    forced-color-adjust: none;
+  }
+  @media (hover: hover) {
+    .wordmark:hover {
+      background-position: left;
+      background-size: 100% 100%;
+    }
+  }
+</style>
