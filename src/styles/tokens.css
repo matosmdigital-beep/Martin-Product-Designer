@@ -311,6 +311,14 @@
   --duration-base: 200ms;
 }
 
+/* Movimiento de las animaciones. Fuera de @theme para que Tailwind no los descarte: solo los usa CSS propio. */
+:root {
+  --duration-aparecer: 600ms; /* bloques al entrar en pantalla y palabras del titular */
+  --delay-palabra: 70ms; /* entre una palabra del titular y la siguiente */
+  --duration-pantalla: 10s; /* lo que tarda cada pantalla de la tira en avanzar su propio ancho */
+  --distancia-aparecer: 1rem; /* cuánto sube un bloque al aparecer */
+}
+
 /* Figma: Overline (Semi Bold 12, interlineado 140 %, letras +6 %, mayúsculas) */
 @utility text-overline {
   font-size: 0.75rem;

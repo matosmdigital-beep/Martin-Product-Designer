@@ -54,7 +54,7 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
   class:list={[
     '@container z-20',
     transparente
-      ? 'absolute inset-x-0 top-0 bg-transparent data-abierto:bg-surface'
+      ? 'border-default data-abierto:bg-surface data-fijo:bg-surface absolute inset-x-0 top-0 bg-transparent data-fijo:fixed data-fijo:max-h-dvh data-fijo:overflow-y-auto data-fijo:border-b'
       : 'bg-surface border-default relative border-b',
     clase,
   ]}

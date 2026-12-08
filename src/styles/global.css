@@ -27,6 +27,11 @@
     color: inherit;
   }
 
+  /* Con el menú fijo, lo que se enfoca o se enlaza no queda tapado por él. */
+  html:has(body > [data-navbar][data-fijo]) {
+    scroll-padding-top: calc(var(--spacing) * 20);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -40,6 +45,23 @@
 }
 
 @layer components {
+  /* Aparición al entrar en pantalla (scripts/animaciones.ts). Sin JavaScript no existe el estado oculto. */
+  [data-aparece='oculto'] {
+    opacity: 0;
+    translate: 0 var(--distancia-aparecer);
+  }
+  [data-aparece='visible'] {
+    transition:
+      opacity var(--duration-aparecer) var(--ease-out),
+      translate var(--duration-aparecer) var(--ease-out);
+  }
+  @media print {
+    [data-aparece] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
   /* Contenedor con margen lateral responsive */
   .contenedor {
     width: 100%;
