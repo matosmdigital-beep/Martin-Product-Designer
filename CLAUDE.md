@@ -27,7 +27,7 @@ src/assets/
   proyectos/<slug>/     imágenes de cada caso (portada y cuerpo); se optimizan con astro:assets
   perfil/               foto de perfil
   inicio/hero/          foto horizontal de la portada de la Home
-  logo/wordmark.svg     logo del header (fill="currentColor")
+  logo/wordmark.svg     logo del header y del cierre de contacto, el de Figma 16:65 (fill="currentColor")
 src/styles/tokens.css   tokens de diseño (único lugar)
 src/styles/global.css   estilos base, .contenedor y .prosa
 src/layouts/BaseLayout.astro   <head> con SEO, favicon, ClientRouter, skip link, header y footer
@@ -90,5 +90,5 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - La tira de pantallas de la Home es estática y sus casos están fijos en `FRANJA` (`src/pages/index.astro`). El movimiento es de la fase 5.
 - El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.
 - La foto del hero es la de ejemplo de Figma (Faizur Rehman en Unsplash), con el crédito en el pie de la Home. Se cambia en Keystatic → Inicio → Portada (foto y crédito).
-- Pendiente de Martín: su propia foto horizontal para el hero; decidir el acento del logo (`wordmark.svg` usa una flecha de cursor, recortada arriba por su `viewBox`; Figma muestra un rombo inclinado); y añadir `PUBLIC_WEB3FORMS_KEY` en Vercel (el 7 dic 2026 el formulario publicado salía inactivo).
+- Pendiente de Martín: su propia foto horizontal para el hero; decidir si el icono de la pestaña, los iconos de `public/` y `og-default.png` pasan al acento nuevo (siguen con la flecha de cursor); y añadir `PUBLIC_WEB3FORMS_KEY` en Vercel (el 7 dic 2026 el formulario publicado salía inactivo).
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
