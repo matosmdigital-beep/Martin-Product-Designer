@@ -22,7 +22,7 @@ import { obtenerPerfil, obtenerProyectos } from '../lib/contenido';
 import { TRAZOS, type NombreIcono } from '../lib/iconos';
 
 const perfil = await obtenerPerfil();
-const portada = (await obtenerProyectos())[0]?.data.portada;
+const portada = (await obtenerProyectos())[0]?.data.portada ?? undefined;
 const iconos = Object.keys(TRAZOS) as NombreIcono[];
 const temas = ['claro', 'oscuro'] as const;
 // Enlaces de ejemplo: en la web real salen del perfil.

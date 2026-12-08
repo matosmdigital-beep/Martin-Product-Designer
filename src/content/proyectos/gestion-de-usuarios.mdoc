@@ -1,0 +1,77 @@
+---
+titulo: Gestión de usuarios
+publicado: true
+grupo: caso
+orden: 1
+meta: Negocios Fiduciarios · Web · 2026
+resultado: >-
+  De una pantalla de back office saturada a un flujo de 3 pasos, validado con 5
+  clientes y en producción.
+metaCaso: >-
+  Fintech · Credicorp Capital Colombia · Negocios Fiduciarios · Segmento
+  corporativo · Web · 2026
+bajada: >-
+  Rediseñé la asignación de roles y permisos para clientes corporativos: una
+  pantalla de back office que iba a salir sin validar se convirtió en un flujo
+  de 3 pasos probado con usuarios.
+ficha:
+  rol: Product Designer · research a alta fidelidad
+  equipo: 1 PM · 2 Engineers · 1 Designer · 1 QA
+  plataforma: Web · Portal de Autogestión NNFF
+  anio: 2026
+resumen:
+  problema: >-
+    Una interfaz de roles y permisos pensada para el back office iba a salir a
+    producción para clientes sin testear. Los testeos con 5 usuarios confirmaron
+    una pantalla saturada y elementos que no parecían clicables.
+  trabajo: >-
+    Testeos moderados de usabilidad, benchmark (AWS y Jira), redefinición del
+    flujo, alta fidelidad y negociación de alcance con desarrollo.
+  resultado: >-
+    Funcionalidad liberada a producción en el segundo semestre de 2026, sin
+    rehacer la arquitectura ya desarrollada.
+impacto:
+  antetitulo: Impacto
+  titulo: Resultados para el negocio
+  metricas:
+    - valor: 1 → 3
+      etiqueta: pantalla saturada convertida en un flujo de 3 pasos
+    - valor: '5'
+      etiqueta: clientes en testeos moderados de usabilidad
+    - valor: 200 → 300
+      etiqueta: clientes migrados a la plataforma (meta al cierre de 2026)
+    - valor: '300'
+      etiqueta: roles asignados con la nueva funcionalidad (meta)
+  nota: >-
+    Liberada a producción en el segundo semestre de 2026. El cierre de
+    resultados está programado para el Q4 de 2026.
+decisiones:
+  - titulo: Conservé la arquitectura ya desarrollada
+    texto: >-
+      El plazo no daba para rediseñar desde cero. Negocié enfocar el esfuerzo en
+      la capa de interacción y usabilidad sin perder el trabajo técnico ya
+      invertido.
+  - titulo: Dividí una pantalla saturada en 3 pasos
+    texto: >-
+      Crear usuario → asignar roles → asignar permisos y funcionalidades. Fue la
+      decisión que más redujo la fricción detectada en los testeos.
+  - titulo: Negocié el alcance de los componentes nuevos
+    texto: >-
+      Acordé a tiempo con desarrollo qué resolver con el UI kit existente y qué
+      componentes nuevos crear, para no bloquear el desarrollo.
+habilidades:
+  - Testeo moderado de usabilidad
+  - Benchmark (AWS, Jira)
+  - Negociación de alcance
+  - Flujos de roles y permisos
+cta:
+  titulo: ¿Quieres ver el proceso completo?
+  texto: >-
+    Testeos, benchmark, userflow y aprendizajes, paso a paso, en el caso
+    completo en Notion.
+enlaceNotion: https://acidic-baboon-f8e.notion.site/3e557c2cd27080b682a6d91d8cfc5924
+portada: ../../assets/proyectos/gestion-de-usuarios/portada.png
+portadaAlt: >-
+  Portada con el logo de Credicorp Capital y la pantalla para asignar un
+  fideicomiso a un usuario, en el paso 2 de 3
+---

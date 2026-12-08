@@ -1,10 +1,15 @@
-nombre: Martín García
-titular: Product Designer. Diseño productos digitales claros, útiles y medibles.
+nombre: Martín Ulloa
 bio: >-
-  Texto de ejemplo. Escribe aquí tu bio: en qué tipo de productos trabajas,
-  cómo abordas el diseño y qué te diferencia.
+  Product Designer con 5+ años diseñando productos digitales para banca,
+  inversión y gobierno en Latinoamérica. Me especializo en UX Research y
+  decisiones basadas en datos, y hoy trabajo en el cruce entre estrategia,
+  diseño e IA.
 foto: ../assets/perfil/foto.jpg
-fotoAlt: Retrato de Martín García
-email: hola@ejemplo.com
-linkedin: https://www.linkedin.com/
-cv: ''
+fotoAlt: >-
+  Martín Ulloa sentado en un restaurante, con un buzo verde y lámparas de papel
+  al fondo
+email: matos.mdigital@gmail.com
+linkedin: https://www.linkedin.com/in/martinulloa
+medium: https://medium.com/@matos.mdigital
+whatsapp: https://wa.me/573104113315
+cv: /cv/cv.pdf

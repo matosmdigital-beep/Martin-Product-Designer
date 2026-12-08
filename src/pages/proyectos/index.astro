@@ -1,29 +1,45 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import FilaLista from '../../components/FilaLista.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
-import { obtenerProyectos } from '../../lib/contenido';
+import { obtenerCasos, obtenerInicio, obtenerOtros, obtenerSobreMi } from '../../lib/contenido';
+import { SITIO } from '../../lib/sitio';
 
-const proyectos = await obtenerProyectos();
+const casos = await obtenerCasos();
+const inicio = await obtenerInicio();
+const sobreMi = await obtenerSobreMi();
+
+const filas = [
+  ...(await obtenerOtros()).map((proyecto) => ({
+    href: `/proyectos/${proyecto.id}/`,
+    titulo: proyecto.data.titulo,
+    subtitulo: proyecto.data.meta,
+    externo: false,
+  })),
+  ...sobreMi.escritos
+    .filter((escrito) => escrito.enInicio)
+    .map(({ url, titulo, subtitulo }) => ({ href: url, titulo, subtitulo, externo: true })),
+];
 ---
 
-<BaseLayout titulo="Proyectos" descripcion="Casos de estudio de producto digital, UX e interfaces de Martín García.">
+<BaseLayout titulo="Proyectos" descripcion={`Casos de estudio de producto digital, UX e interfaces de ${SITIO.nombre}.`}>
   <div class="contenedor pt-section">
     <header class="mb-10 max-w-2xl">
       <h1 class="font-display text-3xl font-bold sm:text-4xl">Proyectos</h1>
       <p class="text-muted mt-4 text-lg">Una selección de casos de estudio: el problema, el proceso y el resultado.</p>
     </header>
     {
-      proyectos.length > 0 ? (
+      casos.length > 0 ? (
         <ul class="grid gap-8 md:grid-cols-2" role="list">
-          {proyectos.map((proyecto, i) => (
+          {casos.map((proyecto, i) => (
             <li class="flex">
               <ProjectCard
                 href={`/proyectos/${proyecto.id}/`}
-                meta={`${proyecto.data.cliente} · ${proyecto.data.anio}`}
+                meta={proyecto.data.meta}
                 titulo={proyecto.data.titulo}
-                resultado={proyecto.data.resumen}
-                portada={proyecto.data.portada}
+                resultado={proyecto.data.resultado}
+                portada={proyecto.data.portada ?? undefined}
                 portadaAlt={proyecto.data.portadaAlt}
                 nivel="h2"
                 prioritaria={i < 2}
@@ -34,6 +50,24 @@ const proyectos = await obtenerProyectos();
         </ul>
       ) : (
         <p class="text-muted">Todavía no hay proyectos publicados.</p>
+      )
+    }
+    {inicio.trabajo.notaNda && <p class="text-body-s text-secondary mt-8">{inicio.trabajo.notaNda}</p>}
+
+    {
+      filas.length > 0 && (
+        <section class="mt-section" aria-labelledby="otros">
+          <h2 id="otros" class="text-h2">
+            Otros proyectos y escritos
+          </h2>
+          <ul class="mt-6" role="list">
+            {filas.map((fila) => (
+              <li>
+                <FilaLista {...fila} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )
     }
   </div>

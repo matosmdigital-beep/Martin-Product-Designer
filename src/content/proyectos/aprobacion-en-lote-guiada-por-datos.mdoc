@@ -1,0 +1,69 @@
+---
+titulo: Aprobación en lote guiada por datos
+publicado: true
+grupo: otro
+orden: 6
+meta: Credicorp Capital · Banca corporativa · Hotjar y tickets de soporte · 2023
+metaCaso: Fintech · Credicorp Capital Colombia · Segmento corporativo · Web · 2023
+bajada: >-
+  Con grabaciones de Hotjar y tickets de soporte encontré por qué los clientes
+  corporativos no lograban aprobar operaciones en lote, y lo resolví con un
+  modal de confirmación.
+ficha:
+  rol: Product Designer · de los datos a la alta fidelidad
+  equipo: 1 PM · 2 Engineers · 1 Designer · 1 QA
+  plataforma: Web · banca corporativa
+  anio: 2023
+resumen:
+  problema: >-
+    Los clientes marcaban el checkbox para seleccionar todas las operaciones,
+    pero el sistema no les decía cuántas estaban aprobando. Las aprobaciones no
+    se reflejaban y llegaban tickets de soporte.
+  trabajo: >-
+    Analicé grabaciones de Hotjar y los tickets de soporte para ubicar el punto
+    de fricción, y llevé la solución de baja a alta fidelidad con negocio y
+    tecnología.
+  resultado: >-
+    Un modal que confirma cuántas operaciones se van a aprobar antes de mover
+    dinero. Salió a producción con el nuevo flujo de Aprobación de operaciones.
+impacto:
+  antetitulo: Cómo se mide
+  titulo: Indicadores de éxito definidos
+  metricas:
+    - valor: '3'
+      etiqueta: clientes con aprobaciones bloqueadas, casi todas en USD
+    - valor: '2'
+      etiqueta: 'fuentes de datos: grabaciones de Hotjar y tickets de soporte'
+    - valor: '6'
+      etiqueta: KPIs definidos en usabilidad, negocio y experiencia
+decisiones:
+  - titulo: Los datos antes que la intuición
+    texto: >-
+      El problema no salió de una suposición. En las grabaciones de Hotjar vi
+      que los clientes marcaban «seleccionar todo» sin saber cuántas operaciones
+      aprobaban, y lo crucé con los tickets de soporte para confirmarlo.
+  - titulo: Una heurística bastaba, no otro benchmark
+    texto: >-
+      Para un problema de feedback tan puntual no hacía falta investigar más:
+      aplicamos la visibilidad del estado del sistema y lo decidimos entre
+      negocio y tecnología. Un modal que dice cuántas operaciones se aprueban da
+      seguridad antes de mover dinero.
+  - titulo: Pocos usuarios, mucho dinero
+    texto: >-
+      Solo 3 clientes reportaron el problema, pero sus operaciones eran en
+      dólares. Definimos 6 KPIs para medir el cambio: tasa de confirmación,
+      tiempo de interacción, reducción de errores, monto aprobado en USD, CSAT y
+      tasa de abandono del modal.
+habilidades:
+  - Análisis con Hotjar
+  - Heurísticas de usabilidad
+  - KPIs de éxito
+  - Negocio y tecnología
+cta:
+  titulo: ¿Quieres ver el proyecto completo?
+  texto: >-
+    Esta mejora es parte del rediseño de Aprobación de operaciones: benchmark,
+    nuevo flujo y resultados.
+casoPrincipal: aprobacion-de-operaciones
+siguiente: formularios-cambiarios-de-divisas
+---

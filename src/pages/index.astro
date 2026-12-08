@@ -2,40 +2,42 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ContactCTA from '../components/ContactCTA.astro';
-import { obtenerDestacados, obtenerPerfil } from '../lib/contenido';
+import { obtenerCasos, obtenerInicio, obtenerPerfil } from '../lib/contenido';
+import { SITIO } from '../lib/sitio';
 
 const perfil = await obtenerPerfil();
-const destacados = await obtenerDestacados();
+const inicio = await obtenerInicio();
+const casos = await obtenerCasos();
 ---
 
-<BaseLayout descripcion={`${perfil.nombre}, Product Designer. ${perfil.titular}`}>
+<BaseLayout descripcion={`${perfil.nombre}, ${SITIO.cargo}. ${inicio.hero.titular}`}>
   <section class="contenedor py-section sm:py-section-lg" aria-labelledby="titular">
-    <p class="text-muted mb-4 font-semibold">{perfil.nombre} · Product Designer</p>
+    <p class="text-muted mb-4 font-semibold">{`${perfil.nombre} · ${SITIO.cargo}`}</p>
     <h1 id="titular" class="font-display max-w-3xl text-3xl leading-tight font-bold sm:text-4xl">
-      {perfil.titular}
+      {inicio.hero.titular}
     </h1>
     <div class="mt-8 flex flex-wrap gap-4">
-      <a href="/proyectos/" class="boton">Ver proyectos</a>
+      <a href="/proyectos/" class="boton">Ver casos de estudio</a>
       <a href="/contacto/" class="boton boton-secundario">Contactar</a>
     </div>
   </section>
 
   <section class="contenedor" aria-labelledby="destacados">
     <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-      <h2 id="destacados" class="font-display text-2xl font-bold">Proyectos destacados</h2>
+      <h2 id="destacados" class="font-display text-2xl font-bold">Trabajo seleccionado</h2>
       <a href="/proyectos/" class="enlace">Ver todos los proyectos</a>
     </div>
     {
-      destacados.length > 0 ? (
+      casos.length > 0 ? (
         <ul class="grid gap-8 md:grid-cols-2" role="list">
-          {destacados.map((proyecto, i) => (
+          {casos.map((proyecto, i) => (
             <li class="flex">
               <ProjectCard
                 href={`/proyectos/${proyecto.id}/`}
-                meta={`${proyecto.data.cliente} · ${proyecto.data.anio}`}
+                meta={proyecto.data.meta}
                 titulo={proyecto.data.titulo}
-                resultado={proyecto.data.resumen}
-                portada={proyecto.data.portada}
+                resultado={proyecto.data.resultado}
+                portada={proyecto.data.portada ?? undefined}
                 portadaAlt={proyecto.data.portadaAlt}
                 nivel="h3"
                 prioritaria={i < 2}
@@ -45,9 +47,10 @@ const destacados = await obtenerDestacados();
           ))}
         </ul>
       ) : (
-        <p class="text-muted">Pronto publicaré aquí mis proyectos destacados.</p>
+        <p class="text-muted">Pronto publicaré aquí mis casos de estudio.</p>
       )
     }
+    {inicio.trabajo.notaNda && <p class="text-body-s text-secondary mt-8">{inicio.trabajo.notaNda}</p>}
   </section>
 
   <ContactCTA />

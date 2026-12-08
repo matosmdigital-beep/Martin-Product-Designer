@@ -1,0 +1,89 @@
+titulo: Hola, soy Martín.
+datos:
+  - etiqueta: Base
+    valor: Medellín, Colombia
+  - etiqueta: Experiencia
+    valor: 5+ años en producto digital
+  - etiqueta: Sectores
+    valor: Banca, inversión y gobierno
+  - etiqueta: Formación
+    valor: Esp. en Creatividad Estratégica
+experiencia:
+  - empresa: Credicorp Capital Latam
+    cargo: Product Designer · COE de Experiencia, Canales Digitales
+    periodo: Ago 2022 — Sep 2026
+    descripcion: >-
+      Diseñé productos de inversión para Colombia, Perú y Chile, del discovery
+      al handoff: más de 30 entrevistas con usuarios, análisis con Hotjar y
+      Microsoft Clarity, y componentes para el Design System del equipo.
+  - empresa: One Click Colombia
+    cargo: UX/UI Designer
+    periodo: Feb 2021 — Jul 2022
+    descripcion: >-
+      Productos digitales para clientes públicos y privados: la experiencia de
+      4-72 (Servicios Postales Nacionales), asesoría UX para la Universidad
+      Minuto de Dios y la app de pagos de ICETEX.
+aportes:
+  - titulo: UX Research y Discovery
+    texto: >-
+      Más de 30 entrevistas con usuarios y pruebas de usabilidad para validar
+      hipótesis antes de lanzar, no después.
+  - titulo: UI y Design Systems
+    texto: >-
+      Flujos en alta fidelidad en Figma y componentes reutilizables y
+      documentados para productos en tres países.
+  - titulo: Diseño basado en datos
+    texto: >-
+      Hotjar y Microsoft Clarity para encontrar fricciones reales, y KPIs
+      definidos para saber si una mejora funcionó.
+  - titulo: Estrategia e IA
+    texto: >-
+      Especialista en Creatividad Estratégica. Uso la IA como copiloto para
+      investigar, explorar y prototipar más rápido, sin delegarle el criterio.
+recomendaciones:
+  - cita: >-
+      Su mayor fortaleza radica en su capacidad de análisis y resolución de
+      problemas: nunca se queda en la superficie de un brief, sino que realiza
+      investigaciones exhaustivas para encontrar insights sólidos y accionables.
+    autor: Santiago Arango Vélez
+    detalle: Especialista en Growth Marketing, Conecty · Compañero en Publicidad
+  - cita: >-
+      Tiene un perfil único que combina la sensibilidad del diseño UX/UI con una
+      mente analítica enfocada en estrategia de producto y marketing. […]
+      Destaco su dominio en AI Product Design.
+    autor: Juan Camilo Gil Suárez
+    detalle: Estratega en Social Media · Cliente · Diseño de su sitio web
+enlaceRecomendaciones: https://www.linkedin.com/in/martinulloa/details/recommendations/
+herramientas:
+  - Figma
+  - Maze
+  - Hotjar
+  - Microsoft Clarity
+  - Notion
+  - Jira
+  - Confluence
+  - Framer
+  - Claude
+metodos:
+  - Doble diamante
+  - Design Thinking
+  - Lean UX
+  - Agile / Scrum
+  - Pruebas de usabilidad
+formacion:
+  - titulo: Especialización en Creatividad Estratégica
+    institucion: Colegiatura Colombiana · Medellín
+    periodo: 2025 — 2026
+  - titulo: Profesional en Publicidad
+    institucion: Universidad Católica Luis Amigó · Medellín
+    periodo: '2016'
+escritos:
+  - titulo: 'Caso de estudio: PQR 4-72'
+    subtitulo: Medium · Govtech · Servicios Postales Nacionales
+    url: https://medium.com/@matos.mdigital/caso-de-estudio-pqr-4-72-793aa2c1cb73
+    enInicio: false
+  - titulo: 3 prompts de ChatGPT para Product Designers
+    subtitulo: Artículo en LinkedIn
+    url: >-
+      https://www.linkedin.com/pulse/3-prompts-de-chat-gpt-para-perder-el-trabajo-como-ux-martin-ulloa-t76ue/
+    enInicio: true

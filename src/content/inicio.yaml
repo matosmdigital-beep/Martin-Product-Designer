@@ -1,0 +1,85 @@
+hero:
+  estado: Escríbeme y hablemos de tu idea
+  titular: Diseño productos financieros que la gente entiende y el negocio puede medir.
+  datos:
+    - Martín Ulloa
+    - Esp. Creatividad Estratégica
+    - Product Designer
+    - 5+ años en fintech y govtech
+pruebaSocial:
+  titulo: He diseñado para
+  empresas:
+    - Credicorp Capital
+    - One Click
+  metricas:
+    - valor: 5+
+      etiqueta: años diseñando productos digitales
+    - valor: '+30'
+      etiqueta: entrevistas con usuarios lideradas
+    - valor: '3'
+      etiqueta: 'países: Colombia, Perú y Chile'
+    - valor: 87,5 %
+      etiqueta: éxito mínimo en tareas clave (Maze)
+trabajo:
+  meta: 4 casos · Fintech y banca corporativa
+  notaNda: >-
+    🔒 Algunos proyectos están bajo NDA. Te muestro el proceso completo en una
+    llamada.
+pasos:
+  - titulo: UX Research & Discovery
+    descripcion: >-
+      Entrevistas, pruebas de usabilidad y benchmark para resolver el problema
+      correcto.
+  - titulo: UI y prototipado
+    descripcion: De wireframe a alta fidelidad en Figma, alineado al sistema de diseño.
+  - titulo: Design Systems
+    descripcion: Componentes reutilizables para productos en varios mercados.
+  - titulo: Diseño basado en datos
+    descripcion: Hotjar y Microsoft Clarity para detectar fricciones reales.
+ia:
+  subtitulo: La IA acelera. El criterio y la decisión son míos.
+  intro: >-
+    Uso la IA como copiloto en cada fase del proceso: me ayuda a ver más y a
+    llegar antes a algo que se pueda probar. Yo encuadro el problema, elijo el
+    camino y respondo por la decisión.
+  fases:
+    - fase: Entender el problema
+      yo: >-
+        Defino el problema, el usuario y la métrica de éxito con negocio. Hablo
+        con usuarios: la empatía no se delega.
+      ia: >-
+        Sintetiza entrevistas, datos de Hotjar y Clarity y research de
+        escritorio, y me señala patrones y supuestos que luego valido.
+    - fase: Explorar soluciones
+      yo: >-
+        Elijo qué caminos vale la pena explorar y descarto los que no encajan
+        con el negocio ni con la tecnología.
+      ia: >-
+        Genera alternativas, benchmark exprés y casos borde, para explorar más
+        opciones en menos tiempo.
+    - fase: Prototipar y testear
+      yo: >-
+        Diseño en Figma con el sistema de diseño y pongo el prototipo frente a
+        usuarios reales.
+      ia: >-
+        Convierte el diseño en prototipos funcionales en código, para testear
+        antes y con datos reales.
+    - fase: Decidir y medir
+      yo: Tomo la decisión, la defiendo con evidencia y respondo por el resultado.
+      ia: >-
+        Acelera el análisis de testeos y métricas, y me ayuda a documentar
+        decisiones y handoff.
+  ejemploTitulo: 'Un ejemplo real: este sitio'
+  ejemploTexto: >-
+    Diseñé este portafolio en Figma con mi propio sistema de diseño y lo
+    construí con Claude como copiloto de código, sobre Astro y Vercel. La IA
+    escribió el código; yo definí la estrategia, el contenido y cada decisión de
+    diseño.
+sobreMi:
+  titulo: Hola, soy Martín 👋
+  texto: >-
+    Product Designer. He diseñado para govtech y banca. Combino investigación
+    con usuarios, análisis de datos y alta fidelidad para tomar decisiones
+    fundamentadas, no solo estéticas.
+contacto:
+  titulo: ¿Tienes un producto que necesita claridad? Hablemos.
