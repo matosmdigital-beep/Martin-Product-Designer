@@ -88,7 +88,8 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Fase 3 hecha (7 dic 2026): el contenido real está en `src/content/` y se edita desde `/keystatic`. Es la **fuente de verdad** de los textos (se actualizó desde Figma). Hay 4 casos («Trabajo seleccionado»), 2 en «Otros proyectos» (App ICETEX y Aprobación en lote) y el Panel de notificaciones oculto.
 - Fase 4 hecha (7 dic 2026): Inicio, caso de estudio y «Sobre mí» siguen Figma en escritorio y móvil. «Trabajo», contacto, gracias y 404 no tienen pantalla en Figma: se armaron con las mismas secciones. El botón dice «Descargar CV (PDF)» (en Figma, «Ver CV completo») porque descarga el PDF.
 - La tira de pantallas de la Home es estática y sus casos están fijos en `FRANJA` (`src/pages/index.astro`). El movimiento es de la fase 5.
+- El logo, los iconos de `public/` y `og-default.png` usan el acento de Figma (rombo inclinado), no la flecha de cursor de los archivos de `../Logo Martín Product Designer`.
 - El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.
 - La foto del hero es la de ejemplo de Figma (Faizur Rehman en Unsplash), con el crédito en el pie de la Home. Se cambia en Keystatic → Inicio → Portada (foto y crédito).
-- Pendiente de Martín: su propia foto horizontal para el hero; decidir si el icono de la pestaña, los iconos de `public/` y `og-default.png` pasan al acento nuevo (siguen con la flecha de cursor); y añadir `PUBLIC_WEB3FORMS_KEY` en Vercel (el 7 dic 2026 el formulario publicado salía inactivo).
+- Pendiente de Martín: su propia foto horizontal para el hero y añadir `PUBLIC_WEB3FORMS_KEY` en Vercel (el 7 dic 2026 el formulario publicado salía inactivo).
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
