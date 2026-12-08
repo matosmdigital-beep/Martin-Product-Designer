@@ -17,6 +17,17 @@ const DURACION_CONTEO = 1600;
 
 const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
 let desmontar: Array<() => void> = [];
+/** La cortina de la portada sale una vez por visita: `sessionStorage` la recuerda mientras dure la pestaña. */
+let cortinaVista = document.documentElement.dataset['cortina'] === 'vista';
+
+function recordarCortina() {
+  cortinaVista = true;
+  try {
+    sessionStorage.setItem('cortina-vista', 'si');
+  } catch {
+    // Sin almacenamiento (modo privado estricto) solo se recuerda hasta recargar.
+  }
+}
 
 /**
  * Solo se ocultan los bloques `[data-aparece]` que están por debajo de la pantalla: lo que ya se ve no
@@ -162,13 +173,15 @@ function iniciar() {
   contarCifras();
   const portada = document.querySelector<HTMLElement>('[data-portada]');
   if (portada) {
+    recordarCortina();
     zoomDeLaPortada(portada);
     menuSobreLaPortada(portada);
   }
 }
 
 document.addEventListener('astro:page-load', iniciar);
-document.addEventListener('astro:before-swap', () => {
+document.addEventListener('astro:before-swap', (evento) => {
+  if (cortinaVista) evento.newDocument.documentElement.dataset['cortina'] = 'vista';
   for (const soltar of desmontar) soltar();
   desmontar = [];
 });

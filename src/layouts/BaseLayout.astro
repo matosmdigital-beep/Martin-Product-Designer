@@ -30,6 +30,12 @@ const { cabecera = 'oscura', creditoPie, ...seo } = Astro.props;
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo {...seo} />
+    {/* Antes de pintar: si en esta visita ya se vio la cortina de la portada, no se repite (scripts/animaciones.ts). */}
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem('cortina-vista')) document.documentElement.dataset.cortina = 'vista';
+      } catch {}
+    </script>
     <ClientRouter />
   </head>
   <body class="flex min-h-dvh flex-col">

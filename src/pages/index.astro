@@ -331,6 +331,14 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
     }
   }
 
+  /* Ya vista en esta visita: sin cortina, y los textos salen sin esperarla. */
+  :global([data-cortina='vista']) .cortina {
+    display: none;
+  }
+  :global([data-cortina='vista']) .contenedor {
+    --delay-texto: 0ms;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     /* Tras la cortina salen los textos; las palabras del titular, una tras otra. */
     .palabra {
