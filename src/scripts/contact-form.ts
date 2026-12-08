@@ -56,7 +56,7 @@ function mostrarEstado(
   contenido: string,
 ) {
   const estilos: Record<typeof tipo, string> = {
-    enviando: 'text-muted',
+    enviando: 'text-secondary',
     exito: 'border-success text-success bg-surface rounded-sm border-l-4 p-4',
     error: 'border-danger text-danger bg-surface rounded-sm border-l-4 p-4',
     invalido: 'text-danger',
@@ -77,7 +77,7 @@ function iniciar() {
   const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (!region || !boton) return;
 
-  const textoBoton = boton.textContent ?? 'Enviar mensaje';
+  const textoBoton = boton.textContent?.trim() || 'Enviar mensaje';
   const email = form.dataset['email'] ?? '';
   const enlaceEmail = `<a class="enlace" href="mailto:${escapar(email)}">${escapar(email)}</a>`;
   const campos = Array.from(form.querySelectorAll<Campo>('input[required], select[required], textarea[required]'));

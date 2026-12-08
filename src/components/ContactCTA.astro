@@ -1,22 +1,36 @@
 ---
+/** Figma: sección «Contacto» con la que terminan el inicio, los casos, Trabajo y Sobre mí. */
 import Boton from './Boton.astro';
+import CopiarEmail from './CopiarEmail.astro';
+import Wordmark from '../assets/logo/wordmark.svg';
+import { obtenerInicio, obtenerPerfil } from '../lib/contenido';
 import { CONTACTO } from '../lib/sitio';
 
-export interface Props {
-  titulo?: string;
-  texto?: string;
-}
-
-const {
-  titulo = '¿Hablamos de tu próximo proyecto?',
-  texto = 'Cuéntame qué necesitas y te respondo en un par de días.',
-} = Astro.props;
+const perfil = await obtenerPerfil();
+const { contacto } = await obtenerInicio();
+const redes = [
+  { etiqueta: 'LinkedIn', href: perfil.linkedin },
+  { etiqueta: 'WhatsApp', href: perfil.whatsapp },
+];
 ---
 
-<section class="contenedor mt-section" aria-labelledby="cta-contacto">
-  <div class="flex flex-col items-start gap-4 rounded-xl p-8 sm:p-12" data-tema="oscuro">
-    <h2 id="cta-contacto" class="text-h2">{titulo}</h2>
-    <p class="text-body-l text-secondary max-w-prose">{texto}</p>
-    <Boton href={CONTACTO.href} class="mt-2">Escríbeme</Boton>
+<section class="pt-section pb-12 lg:pt-section-xl lg:pb-16" data-tema="oscuro" aria-labelledby="cta-contacto">
+  <div class="contenedor flex flex-col items-center gap-8 text-center">
+    <h2 id="cta-contacto" class="text-h2 lg:text-h1 max-w-220">{contacto.titulo || 'Hablemos.'}</h2>
+    <CopiarEmail email={perfil.email} class="justify-center" />
+    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
+      <Boton href={CONTACTO.href} icono="arrow-right">Escríbeme</Boton>
+      {
+        redes.map(
+          ({ etiqueta, href }) =>
+            href && (
+              <Boton href={href} tipo="secundario" icono="arrow-up-right" externo>
+                {etiqueta}
+              </Boton>
+            ),
+        )
+      }
+    </div>
+    <Wordmark class="text-primary mt-10 h-auto w-full lg:mt-16" aria-hidden="true" focusable="false" />
   </div>
 </section>

@@ -1,4 +1,5 @@
 ---
+import Boton from './Boton.astro';
 import { TIPOS_DE_PROYECTO } from '../lib/sitio';
 
 export interface Props {
@@ -15,15 +16,15 @@ const configurado = claveAcceso.trim().length > 0;
 const urlGracias = new URL('/contacto/gracias/', Astro.site).href;
 
 const campo =
-  'bg-surface border-muted text-ink w-full rounded-sm border px-3 py-2.5 text-base transition-colors ' +
-  'hover:border-ink focus-visible:border-ink aria-[invalid=true]:border-danger';
-const etiqueta = 'font-semibold';
-const error = 'text-danger text-sm empty:hidden';
+  'bg-surface border-field text-primary text-body-m w-full rounded-md border px-3 py-2.5 transition-colors ' +
+  'hover:border-strong focus-visible:border-strong aria-[invalid=true]:border-danger';
+const etiqueta = 'text-label-l';
+const error = 'text-danger text-body-s empty:hidden';
 ---
 
 {
   import.meta.env.DEV && !configurado && (
-    <p class="border-line bg-surface mb-6 rounded-sm border p-4 text-sm" role="note">
+    <p class="border-default bg-surface text-body-s mb-6 rounded-md border p-4" role="note">
       <strong>Aviso solo visible en desarrollo:</strong> falta <code>PUBLIC_WEB3FORMS_KEY</code> en tu archivo
       <code>.env</code>. El formulario se muestra, pero no enviará mensajes hasta que la añadas.
     </p>
@@ -52,7 +53,7 @@ const error = 'text-danger text-sm empty:hidden';
     </label>
   </div>
 
-  <p class="text-muted text-sm">Los campos marcados con * son obligatorios.</p>
+  <p class="text-secondary text-body-s">Los campos marcados con * son obligatorios.</p>
 
   <div class="flex flex-col gap-2">
     <label for="campo-nombre" class={etiqueta}>Nombre *</label>
@@ -90,7 +91,7 @@ const error = 'text-danger text-sm empty:hidden';
 
   <div class="flex flex-col gap-2">
     <label for="campo-empresa" class={etiqueta}>
-      Empresa <span class="text-muted font-normal">(opcional)</span>
+      Empresa <span class="text-secondary text-body-m">(opcional)</span>
     </label>
     <input
       id="campo-empresa"
@@ -131,12 +132,12 @@ const error = 'text-danger text-sm empty:hidden';
       class={campo}
       data-mensaje-requerido="Escribe tu mensaje."
       data-mensaje-corto="El mensaje es muy corto: escribe al menos 10 caracteres."></textarea>
-    <p id="ayuda-mensaje" class="text-muted text-sm">Cuéntame en qué consiste el proyecto y los plazos.</p>
+    <p id="ayuda-mensaje" class="text-secondary text-body-s">Cuéntame en qué consiste el proyecto y los plazos.</p>
     <p id="error-mensaje" class={error}></p>
   </div>
 
   <div class="flex flex-col items-start gap-4">
-    <button type="submit" class="boton" data-texto-enviando="Enviando…">Enviar mensaje</button>
+    <Boton type="submit" class="w-full sm:w-auto" data-texto-enviando="Enviando…">Enviar mensaje</Boton>
     <div id="estado-formulario" role="status" aria-live="polite" class="w-full"></div>
   </div>
 </form>

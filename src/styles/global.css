@@ -57,23 +57,18 @@
   /* Texto largo de los casos de estudio (salida de Markdoc) */
   .prosa {
     max-width: var(--container-prose);
-    font-size: var(--text-lg);
+    font-size: var(--text-body-l);
   }
   .prosa > * + * {
     margin-top: 1.25em;
   }
   .prosa h2 {
+    @apply text-h2;
     margin-top: 2.5em;
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    line-height: 1.25;
-    font-weight: 700;
   }
   .prosa h3 {
+    @apply text-h3;
     margin-top: 2em;
-    font-size: var(--text-xl);
-    line-height: 1.3;
-    font-weight: 700;
   }
   .prosa a {
     color: var(--tema-text-accent);

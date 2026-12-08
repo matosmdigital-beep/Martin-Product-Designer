@@ -181,6 +181,7 @@
   --border-color-strong: var(--tema-border-strong);
   --border-color-accent: var(--tema-border-accent);
   --border-color-disabled: var(--tema-border-disabled);
+  --border-color-field: var(--tema-text-secondary); /* bordes de campos: ≥ 3:1 (no está en Figma) */
 
   /* text-icon-*, fill-icon-*, stroke-icon-* (Figma: color/icon/*) */
   --color-icon-primary: var(--tema-icon-primary);
@@ -196,18 +197,6 @@
   --color-danger: var(--tema-danger);
   --color-focus: var(--tema-focus);
 
-  /*
-   * Alias de la base provisional (OBSOLETOS: los componentes ya no los usan; quedan en las páginas y el
-   * formulario, y se eliminan al rediseñarlas en la fase 4).
-   * ink → text/primary · paper → bg/page · muted → text/secondary (bordes de campos, ≥ 3:1)
-   * line → border/default (solo decorativo) · accent → text/accent
-   */
-  --color-ink: var(--tema-text-primary);
-  --color-paper: var(--tema-bg-page);
-  --color-muted: var(--tema-text-secondary);
-  --color-line: var(--tema-border-default);
-  --color-accent: var(--tema-text-accent);
-
   /* Sombras (Figma: efectos). Focus/Ring usa el fondo del tema para el hueco. */
   --shadow-focus: 0 0 0 2px var(--tema-bg-page), 0 0 0 4px var(--tema-focus);
 }
@@ -217,7 +206,6 @@
   /* Familia (Inter autoalojada con @fontsource-variable/inter: Regular 400, Medium 500, Semi Bold 600) */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
-  --font-display: var(--font-sans); /* obsoleto: usa font-sans */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Estilos de texto de Figma. Cada utilidad text-* aplica tamaño, interlineado, letras y peso. */
@@ -288,32 +276,18 @@
 
   /* Overline: sus valores están en la utilidad text-overline (abajo), porque también pone mayúsculas. */
 
-  /* Escala genérica (la usan las páginas provisionales; obsoleta al rediseñar). Valores de Figma. */
-  --text-sm: 0.875rem; /* 14, Body/S */
-  --text-sm--line-height: 1.5;
-  --text-base: 1rem; /* 16, Body/M */
-  --text-base--line-height: 1.6;
-  --text-lg: 1.125rem; /* 18, Body/L */
-  --text-lg--line-height: 1.6;
-  --text-xl: 1.375rem; /* 22, H3 */
-  --text-xl--line-height: 1.3;
-  --text-2xl: 2rem; /* 32, H2 */
-  --text-2xl--line-height: 1.2;
-  --text-3xl: 2.5rem; /* 40, Display/Mobile */
-  --text-3xl--line-height: 1.1;
-  --text-4xl: 3rem; /* 48, H1 */
-  --text-4xl--line-height: 1.1;
-
   /*
    * Espaciado (Figma: Dimension). Base de 4 px: p-0.5 = 2, p-1 = 4, p-2 = 8, p-3 = 12, p-4 = 16,
    * p-5 = 20, p-6 = 24, p-8 = 32, p-10 = 40, p-12 = 48, p-16 = 64, p-20 = 80, p-24 = 96, p-30 = 120.
    */
   --spacing: 0.25rem;
-  --spacing-gutter: 1rem; /* margen lateral en móvil (16) */
+  --spacing-gutter: 1.25rem; /* margen lateral en móvil (20) */
   --spacing-gutter-lg: 2rem; /* margen lateral en escritorio (32; con 1200 de contenido quedan 120 a 1440) */
   --spacing-section: 4rem; /* padding vertical de sección compacto (64) */
   --spacing-section-lg: 6rem; /* padding vertical de sección estándar (96) */
   --spacing-section-xl: 7.5rem; /* padding vertical de sección amplio (120) */
+  --spacing-hero-movil: 39.8125rem; /* alto mínimo de la portada del inicio en móvil (637) */
+  --spacing-hero: clamp(39.8125rem, 100svh, 53.75rem); /* en escritorio, hasta 860 */
 
   /* Anchos (Figma: retícula de 1440 con 1200 de contenido) */
   --container-content: 75rem; /* 1200 */
@@ -344,4 +318,14 @@
   letter-spacing: 0.06em;
   font-weight: 600;
   text-transform: uppercase;
+}
+
+/* Figma: degradado sobre la foto de la portada (35 % arriba → 15 % al medio → 92 % abajo). */
+@utility velo-hero {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--tema-bg-page) 35%, transparent),
+    color-mix(in srgb, var(--tema-bg-page) 15%, transparent) 50%,
+    color-mix(in srgb, var(--tema-bg-page) 92%, transparent)
+  );
 }

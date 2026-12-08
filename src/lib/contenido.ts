@@ -53,3 +53,19 @@ export async function obtenerSobreMi() {
   }
   return sobreMi.data;
 }
+
+/** Filas de «Otros proyectos y escritos»: los otros proyectos y los escritos marcados para el inicio. */
+export async function obtenerFilas() {
+  const [otros, sobreMi] = await Promise.all([obtenerOtros(), obtenerSobreMi()]);
+  return [
+    ...otros.map((proyecto) => ({
+      href: `/proyectos/${proyecto.id}/`,
+      titulo: proyecto.data.titulo,
+      subtitulo: proyecto.data.meta,
+      externo: false,
+    })),
+    ...sobreMi.escritos
+      .filter((escrito) => escrito.enInicio)
+      .map(({ url, titulo, subtitulo }) => ({ href: url, titulo, subtitulo, externo: true })),
+  ];
+}
