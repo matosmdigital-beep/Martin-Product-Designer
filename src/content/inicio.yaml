@@ -6,6 +6,8 @@ hero:
     - Esp. Creatividad Estratégica
     - Product Designer
     - 5+ años en fintech y govtech
+  foto: ../assets/inicio/hero/foto.jpg
+  fotoCredito: 'Foto del header: Faizur Rehman en Unsplash'
 pruebaSocial:
   titulo: He diseñado para
   empresas:

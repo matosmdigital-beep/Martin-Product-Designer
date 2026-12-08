@@ -49,8 +49,14 @@ const proyectos = defineCollection({
 
 const inicio = defineCollection({
   loader: glob({ pattern: 'inicio.yaml', base: './src/content' }),
-  schema: z.object({
-    hero: z.object({ estado: texto, titular: z.string(), datos: textos }),
+  schema: ({ image }) => z.object({
+    hero: z.object({
+      estado: texto,
+      titular: z.string(),
+      datos: textos,
+      foto: image().nullish(),
+      fotoCredito: texto,
+    }),
     pruebaSocial: z.object({ titulo: texto, empresas: textos, metricas }).prefault({}),
     trabajo: z.object({ meta: texto, notaNda: texto }).prefault({}),
     pasos: z.array(z.object({ titulo: z.string(), descripcion: texto })).default([]),

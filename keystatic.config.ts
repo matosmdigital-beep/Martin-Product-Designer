@@ -202,6 +202,13 @@ export default config({
             estado: texto('Aviso sobre el titular'),
             titular: obligatorio('Titular'),
             datos: listaDeTextos('Franja de datos', 'Dato'),
+            foto: fields.image({
+              label: 'Foto de fondo',
+              description: 'Horizontal (unos 1600 × 950 px o más). Se muestra en blanco y negro y oscurecida.',
+              directory: 'src/assets/inicio',
+              publicPath: '../assets/inicio/',
+            }),
+            fotoCredito: texto('Crédito de la foto', 'Aparece al final del inicio. Vacío si la foto es tuya.'),
           },
           { label: 'Portada' },
         ),
