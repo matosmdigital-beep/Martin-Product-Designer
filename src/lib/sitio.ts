@@ -16,6 +16,7 @@ export const NOMBRE_CV = 'CV-Martin-Ulloa.pdf';
 
 /** Enlaces del menú (Figma: Navbar). Contacto va aparte, como botón. */
 export const NAVEGACION = [
+  { href: '/', etiqueta: 'Inicio' },
   { href: '/proyectos/', etiqueta: 'Trabajo' },
   { href: '/sobre-mi/', etiqueta: 'Sobre mí' },
 ] as const;

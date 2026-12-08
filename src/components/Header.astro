@@ -43,7 +43,7 @@ const {
 const normalizada = ruta.endsWith('/') ? ruta : `${ruta}/`;
 /** 'page' en la página exacta; 'true' dentro de su sección (p. ej. un caso de estudio). */
 const estadoActual = (href: string) =>
-  normalizada === href ? 'page' : normalizada.startsWith(href) ? 'true' : undefined;
+  normalizada === href ? 'page' : href !== '/' && normalizada.startsWith(href) ? 'true' : undefined;
 
 const item =
   'text-label-m flex flex-col gap-1 rounded-sm p-1 transition-colors hover:text-accent aria-[current]:text-accent';
