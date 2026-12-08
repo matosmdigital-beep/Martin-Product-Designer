@@ -313,7 +313,11 @@
 
 /* Movimiento de las animaciones. Fuera de @theme para que Tailwind no los descarte: solo los usa CSS propio. */
 :root {
-  --duration-aparecer: 600ms; /* bloques al entrar en pantalla y palabras del titular */
+  --delay-cortina: 250ms; /* lo que la cortina azul de la portada espera quieta */
+  --duration-cortina: 800ms; /* lo que tarda en correrse */
+  --ease-cortina: cubic-bezier(0.76, 0, 0.24, 1);
+  --delay-texto: calc(var(--delay-cortina) + var(--duration-cortina) * 0.85); /* el texto sale tras la cortina */
+  --duration-aparecer: 600ms; /* bloques al entrar en pantalla y textos de la portada */
   --delay-palabra: 70ms; /* entre una palabra del titular y la siguiente */
   --duration-pantalla: 10s; /* lo que tarda cada pantalla de la tira en avanzar su propio ancho */
   --distancia-aparecer: 1rem; /* cuánto sube un bloque al aparecer */

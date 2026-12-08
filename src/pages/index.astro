@@ -74,11 +74,17 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
     <div class="velo-hero absolute inset-0 -z-10" aria-hidden="true"></div>
 
     <div class="contenedor pt-20 pb-8 lg:pt-30 lg:pb-10">
-      {hero.estado && <Estado etiqueta={hero.estado} />}
+      {
+        hero.estado && (
+          <div class="entra">
+            <Estado etiqueta={hero.estado} />
+          </div>
+        )
+      }
       <h1 id="titular" class="text-display-mobile lg:text-display-desktop mt-6 max-w-220">
         {palabras.map((palabra, i) => [i > 0 && ' ', <span class="palabra" style={`--orden: ${i}`}>{palabra}</span>])}
       </h1>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div class="entra mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--orden: 6">
         <Boton href="#trabajo" icono="arrow-down">Ver casos de estudio</Boton>
         {
           perfil.cv && (
@@ -90,7 +96,11 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
       </div>
       {
         hero.datos.length > 0 && (
-          <ul role="list" class="border-default mt-8 grid grid-cols-2 gap-x-5 gap-y-3 border-t pt-6 lg:flex lg:justify-between">
+          <ul
+            role="list"
+            class="entra border-default mt-8 grid grid-cols-2 gap-x-5 gap-y-3 border-t pt-6 lg:flex lg:justify-between"
+            style="--orden: 6"
+          >
             {hero.datos.map((dato) => (
               <li class="text-overline text-secondary">{dato}</li>
             ))}
@@ -98,6 +108,9 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
         )
       }
     </div>
+
+    {/* Cortina azul que se corre al cargar. Solo adorno: no tapa los clics ni al menú. */}
+    <div class="cortina bg-accent absolute inset-0 z-10" aria-hidden="true"></div>
   </section>
 
   {
@@ -306,12 +319,27 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
     }
   }
 
+  /* Sin animaciones (movimiento reducido o al imprimir) no hay cortina. */
+  .cortina {
+    display: none;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .cortina {
+      display: block;
+      pointer-events: none;
+      animation: correr-cortina var(--duration-cortina) var(--ease-cortina) var(--delay-cortina) both;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    /* Las palabras del titular aparecen una tras otra. */
+    /* Tras la cortina salen los textos; las palabras del titular, una tras otra. */
     .palabra {
       display: inline-block;
-      animation: aparecer-palabra var(--duration-aparecer) var(--ease-out) both;
-      animation-delay: calc(var(--orden) * var(--delay-palabra));
+    }
+    .palabra,
+    .entra {
+      animation: aparecer-texto var(--duration-aparecer) var(--ease-out) both;
+      animation-delay: calc(var(--delay-texto) + var(--orden, 0) * var(--delay-palabra));
     }
 
     /* En marcha, la franja va de borde a borde y se detiene al pasar el cursor. */
@@ -332,7 +360,13 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
     }
   }
 
-  @keyframes aparecer-palabra {
+  @keyframes correr-cortina {
+    to {
+      translate: 100% 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes aparecer-texto {
     from {
       opacity: 0;
       translate: 0 0.25em;
