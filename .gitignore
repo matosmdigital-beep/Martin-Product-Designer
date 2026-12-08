@@ -24,3 +24,6 @@ npm-debug.log*
 
 # documentos internos: el repositorio es público
 docs/
+
+# foto original de iPhone (puede llevar la ubicación); la copia limpia está en src/assets/perfil
+/Foto_perfil.png
