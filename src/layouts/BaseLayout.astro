@@ -39,8 +39,10 @@ const { cabecera = 'oscura', creditoPie, ...seo } = Astro.props;
     <ClientRouter />
   </head>
   <body class="flex min-h-dvh flex-col">
+    {/* Aparece sobre el menú oscuro: con el tema oscuro, la píldora «inverse» sale clara. */}
     <a
       href="#contenido"
+      data-tema="oscuro"
       class="bg-inverse text-inverse text-label-m fixed top-2 left-2 z-50 -translate-y-24 rounded-full px-4 py-2 focus:translate-y-0"
     >
       Saltar al contenido
