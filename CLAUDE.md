@@ -99,6 +99,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.
 - La foto del hero es la de ejemplo de Figma (Faizur Rehman en Unsplash), con el crédito en el pie de la Home. Se cambia en Keystatic → Inicio → Portada (foto y crédito).
 - Fase 6 (7 dic 2026): QA hecho. `npm run build` sin errores; páginas, enlaces internos, SEO, teclado, contraste, movimiento reducido y formulario (con el envío simulado) comprobados en el navegador. El build borra de `dist/` las imágenes que ninguna página usa (`sinImagenesSobrantes` en `astro.config.mjs`), para no publicar las de proyectos ocultos.
+- El sitio con el diseño en alta está publicado desde el 7 dic 2026.
 - Publicar es subir `main` a GitHub (Vercel despliega solo) y solo se hace cuando Martín lo confirma. Para comprobar el despliegue: `gh api repos/matosmdigital-beep/Martin-Product-Designer/commits/main/status`.
 - Pendiente de Martín: su propia foto horizontal para el hero, añadir `PUBLIC_WEB3FORMS_KEY` en Vercel (el 7 dic 2026 el formulario publicado salía inactivo) y actualizar el PDF del CV.
 - Decisiones de diseño abiertas: botón para pausar la tira de pantallas (WCAG 2.2.2), contraste del menú mientras pasa la cortina, efecto del wordmark en táctil y «Inicio» en Figma.
