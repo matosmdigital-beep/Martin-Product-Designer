@@ -26,7 +26,7 @@ const { trabajo } = await obtenerInicio();
       casos.length > 0 ? (
         <ul role="list" class="mt-8 grid gap-8 md:grid-cols-2 md:gap-y-16 lg:mt-12">
           {casos.map((proyecto, i) => (
-            <li class="flex">
+            <li class="flex" data-aparece>
               <ProjectCard
                 href={`/proyectos/${proyecto.id}/`}
                 meta={proyecto.data.meta}
@@ -45,11 +45,11 @@ const { trabajo } = await obtenerInicio();
         <p class="text-body-m text-secondary mt-8">Todavía no hay proyectos publicados.</p>
       )
     }
-    {trabajo.notaNda && <p class="text-body-s text-secondary mt-12">{trabajo.notaNda}</p>}
+    {trabajo.notaNda && <p class="text-body-s text-secondary mt-12" data-aparece>{trabajo.notaNda}</p>}
 
     {
       filas.length > 0 && (
-        <section class="pt-section lg:pt-section-lg" aria-labelledby="otros">
+        <section class="pt-section lg:pt-section-lg" aria-labelledby="otros" data-aparece>
           <EncabezadoSeccion id="otros" overline="Más trabajo" titulo="Otros proyectos y escritos" />
           <ul role="list" class="mt-8">
             {filas.map((fila) => (

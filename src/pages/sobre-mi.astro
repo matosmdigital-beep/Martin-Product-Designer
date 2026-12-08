@@ -91,7 +91,7 @@ const seccion = 'contenedor pt-section lg:pt-section-lg';
 
   {
     datos.length > 0 && (
-      <div class="contenedor pt-12 lg:pt-16">
+      <div class="contenedor pt-12 lg:pt-16" data-aparece>
         <dl class="border-default grid gap-8 border-y py-6 sm:grid-cols-2 lg:grid-cols-4">
           {datos.map(({ etiqueta, valor }) => (
             <div>
@@ -106,7 +106,7 @@ const seccion = 'contenedor pt-section lg:pt-section-lg';
 
   {
     experiencia.length > 0 && (
-      <section class={seccion} aria-labelledby="experiencia">
+      <section class={seccion} aria-labelledby="experiencia" data-aparece>
         <EncabezadoSeccion id="experiencia" overline={numero('Experiencia')} titulo="Dónde he trabajado" />
         <ol role="list" class="mt-8">
           {experiencia.map((puesto) => (
@@ -126,7 +126,7 @@ const seccion = 'contenedor pt-section lg:pt-section-lg';
 
   {
     aportes.length > 0 && (
-      <section class={seccion} aria-labelledby="aportes">
+      <section class={seccion} aria-labelledby="aportes" data-aparece>
         <EncabezadoSeccion id="aportes" overline={numero('Lo que aporto')} titulo="Lo que aporto a un equipo" />
         <ul role="list" class="mt-8 grid gap-4 md:grid-cols-2">
           {aportes.map((aporte) => (
@@ -143,7 +143,7 @@ const seccion = 'contenedor pt-section lg:pt-section-lg';
 
   {
     recomendaciones.length > 0 && (
-      <section class={seccion} aria-labelledby="recomendaciones">
+      <section class={seccion} aria-labelledby="recomendaciones" data-aparece>
         <EncabezadoSeccion
           id="recomendaciones"
           overline={numero('Recomendaciones')}
@@ -169,7 +169,7 @@ const seccion = 'contenedor pt-section lg:pt-section-lg';
 
   {
     grupos.length > 0 && (
-      <section class={seccion} aria-labelledby="herramientas">
+      <section class={seccion} aria-labelledby="herramientas" data-aparece>
         <EncabezadoSeccion id="herramientas" overline={numero('Herramientas')} titulo="Con qué trabajo" />
         <div class="mt-8 flex flex-col gap-6">
           {grupos.map((grupo) => (
@@ -191,7 +191,7 @@ const seccion = 'contenedor pt-section lg:pt-section-lg';
 
   {
     formacion.length > 0 && (
-      <section class={seccion} aria-labelledby="formacion">
+      <section class={seccion} aria-labelledby="formacion" data-aparece>
         <EncabezadoSeccion id="formacion" overline={numero('Formación')} titulo="Formación" />
         <ol role="list" class="mt-8">
           {formacion.map((estudio) => (
@@ -210,7 +210,7 @@ const seccion = 'contenedor pt-section lg:pt-section-lg';
 
   {
     escritos.length > 0 && (
-      <section class={seccion} aria-labelledby="escritos">
+      <section class={seccion} aria-labelledby="escritos" data-aparece>
         <EncabezadoSeccion id="escritos" overline={numero('Escritos')} titulo="Escribo sobre diseño" />
         <ul role="list" class="mt-8">
           {escritos.map((escrito) => (
