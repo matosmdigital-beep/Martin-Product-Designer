@@ -31,14 +31,15 @@ const redes = [
         )
       }
     </div>
-    <div class="wordmark mt-10 w-full lg:mt-16" style={`--logo: url("${wordmark}")`} aria-hidden="true"></div>
+    <div class="wordmark mt-10 w-full lg:mt-16" style={`--logo: url("${wordmark}")`} aria-hidden="true" data-wordmark></div>
   </div>
 </section>
 
 <style>
   /*
    * El logo es una máscara: el color de dentro es el del texto y, al pasar el cursor, una cortina azul
-   * entra por la izquierda; al salir, se va por la derecha. La proporción es la del viewBox del SVG.
+   * entra por la izquierda; al salir, se va por la derecha. En táctil no hay cursor: la cortina pasa
+   * entera una vez al llegar con scroll (scripts/animaciones.ts). La proporción es la del viewBox del SVG.
    */
   .wordmark {
     aspect-ratio: 546 / 153;
@@ -56,6 +57,28 @@ const redes = [
     .wordmark:hover {
       background-position: left;
       background-size: 100% 100%;
+    }
+  }
+  .wordmark[data-wordmark='cortina'] {
+    animation: pasar-cortina calc(var(--duration-cortina) * 2.25) var(--ease-cortina) both;
+  }
+  /* Entra por la izquierda, se detiene un instante cubriendo las letras y sale por la derecha. */
+  @keyframes pasar-cortina {
+    from {
+      background-position: left;
+      background-size: 0% 100%;
+    }
+    45% {
+      background-position: left;
+      background-size: 100% 100%;
+    }
+    55% {
+      background-position: right;
+      background-size: 100% 100%;
+    }
+    to {
+      background-position: right;
+      background-size: 0% 100%;
     }
   }
 </style>

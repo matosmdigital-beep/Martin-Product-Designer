@@ -1,6 +1,6 @@
 /**
- * Animaciones que necesitan JavaScript: aparición al entrar en pantalla, cifras que cuentan, zoom de la
- * foto de la portada y menú sólido al pasarla. El titular y la tira de pantallas se animan solo con CSS (pages/index.astro).
+ * Animaciones que necesitan JavaScript: aparición al entrar en pantalla, cifras que cuentan, cortina del
+ * wordmark en táctil, zoom de la foto de la portada y menú sólido al pasarla. El titular y la tira de pantallas se animan solo con CSS (pages/index.astro).
  *
  * Todo es mejora progresiva: sin JavaScript no se oculta nada, y con movimiento reducido no se anima.
  * Se inicia en cada `astro:page-load` y se desmonta antes de cambiar de página.
@@ -101,6 +101,23 @@ function contarCifras() {
   }
 }
 
+/** Sin cursor (táctil), la cortina del wordmark gigante pasa una vez cuando el logo ya casi se ve entero. */
+function cortinaDelWordmark() {
+  if (movimientoReducido.matches || !window.matchMedia('(hover: none)').matches) return;
+
+  const logo = document.querySelector('[data-wordmark]');
+  if (!logo) return;
+  desmontar.push(
+    inView(
+      logo,
+      () => {
+        logo.setAttribute('data-wordmark', 'cortina');
+      },
+      { amount: 0.8 },
+    ),
+  );
+}
+
 function zoomDeLaPortada(portada: HTMLElement) {
   const foto = portada.querySelector<HTMLElement>('[data-portada-foto]');
   if (!foto || movimientoReducido.matches) return;
@@ -171,6 +188,7 @@ function iniciar() {
 
   aparecerAlEntrar();
   contarCifras();
+  cortinaDelWordmark();
   const portada = document.querySelector<HTMLElement>('[data-portada]');
   if (portada) {
     recordarCortina();
