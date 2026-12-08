@@ -1,6 +1,6 @@
 /**
- * Animaciones que necesitan JavaScript: aparición al entrar en pantalla, zoom de la foto de la portada
- * y menú sólido al pasarla. El titular y la tira de pantallas se animan solo con CSS (pages/index.astro).
+ * Animaciones que necesitan JavaScript: aparición al entrar en pantalla, cifras que cuentan, zoom de la
+ * foto de la portada y menú sólido al pasarla. El titular y la tira de pantallas se animan solo con CSS (pages/index.astro).
  *
  * Todo es mejora progresiva: sin JavaScript no se oculta nada, y con movimiento reducido no se anima.
  * Se inicia en cada `astro:page-load` y se desmonta antes de cambiar de página.
@@ -12,6 +12,8 @@ import { animate } from 'motion/mini';
 const ZOOM_PORTADA = 1.08;
 /** Duración (s) y curva del menú sólido al entrar y salir: las de --duration-base y --ease-out. */
 const MENU = { duration: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] };
+/** Lo que tarda (ms) una cifra en contar de cero a su valor. */
+const DURACION_CONTEO = 1600;
 
 const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
 let desmontar: Array<() => void> = [];
@@ -39,6 +41,53 @@ function aparecerAlEntrar() {
   };
   document.addEventListener('focusin', alEnfocar);
   desmontar.push(() => document.removeEventListener('focusin', alEnfocar));
+}
+
+/**
+ * Las cifras `[data-contar]` cuentan desde cero cuando entran en pantalla, conservando lo que las rodea
+ * («+30», «87,5 %»). Un valor con más de un número se queda quieto. Los lectores de pantalla oyen
+ * siempre el valor final.
+ */
+function contarCifras() {
+  if (movimientoReducido.matches) return;
+
+  for (const cifra of document.querySelectorAll<HTMLElement>('[data-contar]')) {
+    const valor = cifra.textContent?.trim() ?? '';
+    const partes = /^(\D*)(\d+(?:,\d+)?)(\D*)$/.exec(valor);
+    if (!partes) continue;
+
+    const [, antes = '', numero = '', despues = ''] = partes;
+    const decimales = numero.split(',')[1]?.length ?? 0;
+
+    const soltar = inView(
+      cifra,
+      () => {
+        const real = document.createElement('span');
+        real.className = 'solo-lectores';
+        real.textContent = valor;
+        const visible = document.createElement('span');
+        visible.setAttribute('aria-hidden', 'true');
+        const escribir = (n: number) => {
+          visible.textContent = `${antes}${n.toFixed(decimales).replace('.', ',')}${despues}`;
+        };
+        escribir(0);
+        cifra.replaceChildren(real, visible);
+
+        // A mano: el `animate` de motion para números sueltos multiplicaba por cinco el peso del script.
+        const meta = Number(numero.replace(',', '.'));
+        let inicio: number | undefined;
+        let cuadro = requestAnimationFrame(function avanzar(ahora) {
+          inicio ??= ahora;
+          const avance = Math.min((ahora - inicio) / DURACION_CONTEO, 1);
+          escribir(meta * (1 - (1 - avance) ** 3)); // frena al llegar, como --ease-out
+          if (avance < 1) cuadro = requestAnimationFrame(avanzar);
+        });
+        desmontar.push(() => cancelAnimationFrame(cuadro));
+      },
+      { margin: '0px 0px -10% 0px' },
+    );
+    desmontar.push(soltar);
+  }
 }
 
 function zoomDeLaPortada(portada: HTMLElement) {
@@ -110,6 +159,7 @@ function iniciar() {
   document.body.dataset['animaciones'] = 'iniciadas';
 
   aparecerAlEntrar();
+  contarCifras();
   const portada = document.querySelector<HTMLElement>('[data-portada]');
   if (portada) {
     zoomDeLaPortada(portada);

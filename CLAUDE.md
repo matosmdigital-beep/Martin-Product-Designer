@@ -90,6 +90,8 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Fase 4 hecha (7 dic 2026): Inicio, caso de estudio y «Sobre mí» siguen Figma en escritorio y móvil. «Trabajo», contacto, gracias y 404 no tienen pantalla en Figma: se armaron con las mismas secciones. El botón dice «Descargar CV (PDF)» (en Figma, «Ver CV completo») porque descarga el PDF.
 - La tira de pantallas de la Home es una marquesina en CSS; sus casos están fijos en `FRANJA` (`src/pages/index.astro`).
 - Fase 5 hecha (7 dic 2026): animaciones de la especificación. `src/scripts/animaciones.ts` (motion): aparición de los bloques con `data-aparece`, zoom de la foto (`data-portada`) y menú sólido al pasarla. Titular palabra por palabra y marquesina (pausa con el cursor) son CSS. Los tiempos están en `tokens.css`. Sin JavaScript o con movimiento reducido todo se ve completo y quieto.
+- El menú empieza con «Inicio» (pedido de Martín, aún no está en Figma); solo se marca como actual en la Home.
+- Las cifras de la prueba social cuentan desde cero al entrar en pantalla (`<Metrica contar />`, pedido de Martín); las de los casos se quedan quietas.
 - Para que un bloque nuevo aparezca al entrar en pantalla, ponle `data-aparece` (en el contenedor, no en la sección con fondo, y sin anidar).
 - El logo, los iconos de `public/` y `og-default.png` usan el acento de Figma (rombo inclinado), no la flecha de cursor de los archivos de `../Logo Martín Product Designer`.
 - El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.

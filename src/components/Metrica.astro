@@ -5,13 +5,20 @@ export interface Props {
   etiqueta: string;
   /** Size de Figma. */
   tamano?: 'l' | 'm' | undefined;
+  /** La cifra cuenta desde cero al entrar en pantalla (scripts/animaciones.ts). */
+  contar?: boolean | undefined;
   class?: string | undefined;
 }
 
-const { valor, etiqueta, tamano = 'l', class: clase } = Astro.props;
+const { valor, etiqueta, tamano = 'l', contar = false, class: clase } = Astro.props;
 ---
 
 <p class:list={['flex flex-col gap-1', clase]}>
-  <span class:list={['text-primary', tamano === 'l' ? 'text-metric-l' : 'text-h2']}>{valor}</span>
+  <span
+    class:list={['text-primary', tamano === 'l' ? 'text-metric-l' : 'text-h2', { 'tabular-nums': contar }]}
+    data-contar={contar ? '' : undefined}
+  >
+    {valor}
+  </span>
   <span class="text-body-s text-secondary">{etiqueta}</span>
 </p>
