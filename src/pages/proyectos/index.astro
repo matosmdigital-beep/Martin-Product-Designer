@@ -1,37 +1,30 @@
 ---
+/** Trabajo: no tiene marco propio en Figma; reúne las secciones «Trabajo seleccionado» y «Otros proyectos» del inicio. */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import FilaLista from '../../components/FilaLista.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
-import { obtenerCasos, obtenerInicio, obtenerOtros, obtenerSobreMi } from '../../lib/contenido';
+import EncabezadoSeccion from '../../components/EncabezadoSeccion.astro';
+import FilaLista from '../../components/FilaLista.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { obtenerCasos, obtenerFilas, obtenerInicio } from '../../lib/contenido';
 import { SITIO } from '../../lib/sitio';
 
 const casos = await obtenerCasos();
-const inicio = await obtenerInicio();
-const sobreMi = await obtenerSobreMi();
-
-const filas = [
-  ...(await obtenerOtros()).map((proyecto) => ({
-    href: `/proyectos/${proyecto.id}/`,
-    titulo: proyecto.data.titulo,
-    subtitulo: proyecto.data.meta,
-    externo: false,
-  })),
-  ...sobreMi.escritos
-    .filter((escrito) => escrito.enInicio)
-    .map(({ url, titulo, subtitulo }) => ({ href: url, titulo, subtitulo, externo: true })),
-];
+const filas = await obtenerFilas();
+const { trabajo } = await obtenerInicio();
 ---
 
-<BaseLayout titulo="Proyectos" descripcion={`Casos de estudio de producto digital, UX e interfaces de ${SITIO.nombre}.`}>
-  <div class="contenedor pt-section">
-    <header class="mb-10 max-w-2xl">
-      <h1 class="font-display text-3xl font-bold sm:text-4xl">Proyectos</h1>
-      <p class="text-muted mt-4 text-lg">Una selección de casos de estudio: el problema, el proceso y el resultado.</p>
-    </header>
+<BaseLayout titulo="Trabajo" descripcion={`Casos de estudio de producto digital, UX e interfaces de ${SITIO.nombre}.`}>
+  <div class="contenedor py-section lg:py-section-lg">
+    <EncabezadoSeccion
+      nivel="h1"
+      tamano="display"
+      overline="Casos de estudio"
+      titulo="Trabajo seleccionado"
+      meta={trabajo.meta}
+    />
     {
       casos.length > 0 ? (
-        <ul class="grid gap-8 md:grid-cols-2" role="list">
+        <ul role="list" class="mt-8 grid gap-8 md:grid-cols-2 md:gap-y-16 lg:mt-12">
           {casos.map((proyecto, i) => (
             <li class="flex">
               <ProjectCard
@@ -49,18 +42,16 @@ const filas = [
           ))}
         </ul>
       ) : (
-        <p class="text-muted">Todavía no hay proyectos publicados.</p>
+        <p class="text-body-m text-secondary mt-8">Todavía no hay proyectos publicados.</p>
       )
     }
-    {inicio.trabajo.notaNda && <p class="text-body-s text-secondary mt-8">{inicio.trabajo.notaNda}</p>}
+    {trabajo.notaNda && <p class="text-body-s text-secondary mt-12">{trabajo.notaNda}</p>}
 
     {
       filas.length > 0 && (
-        <section class="mt-section" aria-labelledby="otros">
-          <h2 id="otros" class="text-h2">
-            Otros proyectos y escritos
-          </h2>
-          <ul class="mt-6" role="list">
+        <section class="pt-section lg:pt-section-lg" aria-labelledby="otros">
+          <EncabezadoSeccion id="otros" overline="Más trabajo" titulo="Otros proyectos y escritos" />
+          <ul role="list" class="mt-8">
             {filas.map((fila) => (
               <li>
                 <FilaLista {...fila} />

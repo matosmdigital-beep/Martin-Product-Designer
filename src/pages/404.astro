@@ -1,15 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/Boton.astro';
 ---
 
 <BaseLayout titulo="Página no encontrada" descripcion="La página que buscas no existe o cambió de dirección." noIndex>
-  <div class="contenedor py-section max-w-2xl">
-    <p class="text-muted font-semibold">Error 404</p>
-    <h1 class="font-display mt-2 text-3xl font-bold sm:text-4xl">No encontré esta página</h1>
-    <p class="text-muted mt-4 text-lg">Puede que la dirección esté mal escrita o que la página haya cambiado de lugar.</p>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <a href="/" class="boton">Ir al inicio</a>
-      <a href="/proyectos/" class="boton boton-secundario">Ver proyectos</a>
+  <section class="py-section lg:py-section-xl flex flex-1 items-center" data-tema="oscuro">
+    <div class="contenedor flex flex-col items-center gap-6 text-center">
+      <p class="text-overline text-accent">Error 404</p>
+      <h1 class="text-h2 lg:text-h1">No encontré esta página</h1>
+      <p class="text-body-m lg:text-body-l text-secondary max-w-prose">
+        Puede que la dirección esté mal escrita o que la página haya cambiado de lugar.
+      </p>
+      <div class="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <Boton href="/">Ir al inicio</Boton>
+        <Boton href="/proyectos/" tipo="secundario">Ver proyectos</Boton>
+      </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>
