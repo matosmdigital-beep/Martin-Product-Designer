@@ -1,4 +1,4 @@
-# Portafolio de Martín García (Product Designer)
+# Portafolio de Martín Ulloa (Product Designer)
 
 Sitio estático con casos de estudio. Todo el contenido y la interfaz están en español.
 
@@ -16,11 +16,13 @@ Sitio estático con casos de estudio. Todo el contenido y la interfaz están en 
 ## Estructura
 ```
 astro.config.mjs        integraciones; Keystatic solo en dev
-keystatic.config.ts     campos del panel (colección "proyectos", singleton "perfil")
+keystatic.config.ts     campos del panel (colección "proyectos"; singletons "inicio", "sobreMi" y "perfil")
 src/content.config.ts   esquemas de Astro: deben reflejar keystatic.config.ts
 src/content/
   proyectos/*.mdoc      un archivo por caso; el nombre del archivo es el slug
-  perfil.yaml           singleton del perfil
+  inicio.yaml           textos de la Home
+  sobre-mi.yaml         experiencia, recomendaciones, formación, escritos…
+  perfil.yaml           nombre, presentación, foto, contacto y CV
 src/assets/
   proyectos/<slug>/     imágenes de cada caso (portada y cuerpo); se optimizan con astro:assets
   perfil/               foto de perfil
@@ -35,17 +37,20 @@ src/components/         un componente por cada uno de Figma, más Seo, ContactCT
   muestra/              solo para la página /componentes
 src/scripts/contact-form.ts    validación y envío del formulario (mejora progresiva)
 src/lib/sitio.ts        nombre del sitio, navegación, tipos de proyecto del formulario
-src/lib/contenido.ts    obtenerProyectos / obtenerDestacados / obtenerPerfil
+src/lib/contenido.ts    obtenerProyectos / obtenerCasos / obtenerOtros / siguienteDe /
+                        obtenerInicio / obtenerSobreMi / obtenerPerfil
 src/lib/iconos.ts       trazos SVG de los iconos de Figma
 src/pages/              /, /proyectos, /proyectos/[slug], /sobre-mi, /contacto, /contacto/gracias, 404
                         y /componentes (muestra interna: noindex y fuera del sitemap)
 public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-default.png, site.webmanifest
+                        y cv/cv.pdf (se sube desde Keystatic → Perfil y contacto)
 ```
 
 ## Comandos
 - `npm run dev`: servidor local en http://127.0.0.1:4321 y panel en http://127.0.0.1:4321/keystatic. Keystatic fuerza el host `127.0.0.1`. Si Astro lo deja en segundo plano: `npx astro dev stop`, `npx astro dev logs`.
 - `npm run build`: `astro check` (tipos) y build estático en `dist/`.
 - `npm run preview`: sirve `dist/`.
+- Si tras cambiar los esquemas (o tras un `npm run build` con `dev` abierto) la web local muestra contenido viejo o vacío, reinicia: `npx astro dev stop` y `npm run dev`.
 
 ## Variables de entorno (`.env`, ver `.env.example`)
 - `PUBLIC_WEB3FORMS_KEY`: clave de acceso de Web3Forms. Se inserta en el HTML en el build. Sin ella, el formulario se muestra, pero avisa de que no está activo y ofrece el email.
@@ -63,6 +68,14 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - El formulario debe funcionar sin JavaScript: POST nativo a Web3Forms con `redirect` a `/contacto/gracias/`.
 - Commits pequeños con mensajes en español.
 
+## Reglas de contenido (decisiones de Martín)
+- El repositorio es público y algunos proyectos están bajo NDA: todo lo que se guarde aquí lo puede ver cualquiera, también los proyectos con «Publicado» desmarcado.
+- De cada caso se enlaza el caso completo en Notion. **Nunca** archivos de Figma de empresas. La excepción es el prototipo propio de la app de ICETEX (campo «Prototipo propio»).
+- Una meta sin resultado medido se presenta como «meta» u «objetivo», nunca como logro.
+- «He diseñado para» muestra Credicorp Capital y One Click (no ICETEX: la app se hizo para One Click).
+- El nombre público es **Martín Ulloa** (está en Keystatic → Perfil y en `SITIO.nombre`).
+- El botón de CV descarga el PDF, no abre Notion.
+
 ## Estado
 - Base técnica terminada con un diseño visual neutro y provisional.
 - **El diseño en alta está especificado en `docs/diseno-alta.md`** (tokens, componentes, Home, plantilla de caso, contenido de los 5 casos, imágenes y animaciones). Úsalo como fuente para desarrollar y lee Figma solo para detalles puntuales: Martín paga las llamadas a Figma por uso.
@@ -70,5 +83,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Fase 1 hecha (7 dic 2026): `tokens.css` tiene los tokens de Figma. El **tema oscuro se aplica por sección** con `data-tema="oscuro"`, que redefine las variables `--tema-*`. Inter está autoalojada con `@fontsource-variable/inter`, los 14 estilos de texto son utilidades `text-*` y `motion` ya está instalado. La estructura de la página de alta está guardada en `docs/figma/metadata-30-356.xml`, para no releer Figma.
 - Fase 2 hecha (7 dic 2026): los componentes de Figma existen y se revisan en `/componentes`. Las páginas ya usan el Header, el Footer y las tarjetas nuevas; su rediseño es la fase 4. El selector ES/EN está oculto (decisión de Martín).
 - Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
-- El contenido es de ejemplo: los 2 proyectos, el perfil, `hola@ejemplo.com` y las imágenes de `src/assets/` son marcadores.
+- Fase 3 hecha (7 dic 2026): el contenido real está en `src/content/` y se edita desde `/keystatic`. Es la **fuente de verdad** de los textos (se actualizó desde Figma). Hay 4 casos («Trabajo seleccionado»), 2 en «Otros proyectos» (App ICETEX y Aprobación en lote) y el Panel de notificaciones oculto.
+- Pendiente para la fase 4: diseñar las páginas. Ya están en el contenido, pero **todavía no se muestran**: del inicio, el aviso, la franja de datos, la prueba social, «Cómo trabajo», «Cómo trabajo con IA», el adelanto de «Sobre mí» y el titular de contacto; de «Sobre mí», todo menos el saludo. La plantilla de caso es provisional (sin secciones oscuras).
+- Pendiente de Martín: portada de «Aprobación en lote» y foto horizontal para el hero (la de ejemplo de Figma es de Unsplash y pide crédito).
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
