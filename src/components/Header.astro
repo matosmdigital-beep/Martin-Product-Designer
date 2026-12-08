@@ -14,7 +14,7 @@ import { obtenerPerfil } from '../lib/contenido';
 import { CONTACTO, NAVEGACION, NOMBRE_CV } from '../lib/sitio';
 
 export interface Props {
-  /** Sin fondo y superpuesto, para un hero oscuro. */
+  /** Superpuesto a un hero oscuro, con el fondo semitransparente. */
   transparente?: boolean | undefined;
   /** `oscuro` para las páginas que empiezan en oscuro; sin él hereda el tema. */
   tema?: 'claro' | 'oscuro' | undefined;
@@ -54,7 +54,7 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
   class:list={[
     '@container z-20',
     transparente
-      ? 'border-default data-abierto:bg-surface data-fijo:bg-surface absolute inset-x-0 top-0 bg-transparent data-fijo:fixed data-fijo:max-h-dvh data-fijo:overflow-y-auto data-fijo:border-b'
+      ? 'border-default data-abierto:bg-surface data-fijo:bg-surface velo-menu absolute inset-x-0 top-0 data-fijo:fixed data-fijo:max-h-dvh data-fijo:overflow-y-auto data-fijo:border-b'
       : 'bg-surface border-default relative border-b',
     clase,
   ]}

@@ -341,3 +341,9 @@
     color-mix(in srgb, var(--tema-bg-page) 92%, transparent)
   );
 }
+
+/* Fondo del menú sobre la portada. Al 80 %, sus textos llegan a 4,5:1 tanto sobre la cortina
+ * azul como sobre una foto clara. */
+@utility velo-menu {
+  background-color: color-mix(in srgb, var(--tema-bg-page) 80%, transparent);
+}
