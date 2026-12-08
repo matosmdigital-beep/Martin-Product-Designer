@@ -8,21 +8,28 @@ export interface Props {
   overline?: string | undefined;
   meta?: string | undefined;
   nivel?: 'h1' | 'h2' | 'h3' | undefined;
+  /** `display`: el título grande de «Trabajo seleccionado». */
+  tamano?: 'm' | 'display' | undefined;
   /** id del título. */
   id?: string | undefined;
   class?: string | undefined;
 }
 
-const { titulo, overline, meta, nivel = 'h2', id, class: clase } = Astro.props;
+const { titulo, overline, meta, nivel = 'h2', tamano = 'm', id, class: clase } = Astro.props;
 const Titulo = nivel;
 ---
 
 <div class:list={['@container', clase]}>
   <div class="flex flex-col gap-2 @2xl:flex-row @2xl:items-end @2xl:justify-between @2xl:gap-6">
-    <div class="flex flex-col gap-2">
+    <div class:list={['flex flex-col', tamano === 'display' ? 'gap-3' : 'gap-2']}>
       {overline && <p class="text-overline text-accent">{overline}</p>}
-      <Titulo id={id} class="text-h2 text-primary">{titulo}</Titulo>
+      <Titulo
+        id={id}
+        class:list={['text-primary', tamano === 'display' ? 'text-display-mobile lg:text-display-desktop' : 'text-h2']}
+      >
+        {titulo}
+      </Titulo>
     </div>
-    {meta && <p class="text-label-s text-secondary">{meta}</p>}
+    {meta && <p class:list={['text-secondary', tamano === 'display' ? 'text-body-m' : 'text-label-s']}>{meta}</p>}
   </div>
 </div>

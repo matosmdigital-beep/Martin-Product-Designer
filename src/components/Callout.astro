@@ -5,20 +5,24 @@ export interface Props {
   /** Tone de Figma. */
   tono?: 'neutro' | 'acento' | undefined;
   nivel?: 'h2' | 'h3' | 'h4' | undefined;
+  /** Recomendación: `titulo` es la cita y el slot, quién la dijo. */
+  cita?: boolean | undefined;
   class?: string | undefined;
 }
 
-const { titulo, tono = 'neutro', nivel = 'h3', class: clase } = Astro.props;
-const Titulo = nivel;
+const { titulo, tono = 'neutro', nivel = 'h3', cita = false, class: clase } = Astro.props;
+const Caja = cita ? 'figure' : 'div';
+const Titulo = cita ? 'blockquote' : nivel;
+const Cuerpo = cita ? 'figcaption' : 'div';
 ---
 
-<div
+<Caja
   class:list={[
     'flex flex-col gap-2 rounded-lg border p-6',
     tono === 'acento' ? 'bg-accent-subtle border-accent' : 'bg-surface border-strong',
     clase,
   ]}
 >
-  <Titulo class="text-h4 text-primary">{titulo}</Titulo>
-  <div class="text-body-m text-primary"><slot /></div>
-</div>
+  <Titulo class="text-h4 text-primary">{cita ? `“${titulo}”` : titulo}</Titulo>
+  <Cuerpo class="text-body-m text-primary"><slot /></Cuerpo>
+</Caja>

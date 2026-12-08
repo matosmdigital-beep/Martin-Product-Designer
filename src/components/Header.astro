@@ -16,6 +16,8 @@ import { CONTACTO, NAVEGACION, NOMBRE_CV } from '../lib/sitio';
 export interface Props {
   /** Sin fondo y superpuesto, para un hero oscuro. */
   transparente?: boolean | undefined;
+  /** `oscuro` para las páginas que empiezan en oscuro; sin él hereda el tema. */
+  tema?: 'claro' | 'oscuro' | undefined;
   /** Enlace al CV. Por defecto, el del perfil; si está vacío, no se muestra. */
   cv?: string | undefined;
   /** Ruta que se marca como actual. Por defecto, la de la página. */
@@ -30,6 +32,7 @@ export interface Props {
 const perfil = await obtenerPerfil();
 const {
   transparente = false,
+  tema,
   cv = perfil.cv ?? undefined,
   ruta = Astro.url.pathname,
   id = 'menu-principal',
@@ -55,7 +58,7 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
       : 'bg-surface border-default relative border-b',
     clase,
   ]}
-  data-tema={transparente ? 'oscuro' : undefined}
+  data-tema={transparente ? 'oscuro' : tema}
   data-navbar
 >
   <div class="flex flex-wrap items-center justify-between px-5 py-3 @5xl:flex-nowrap @5xl:gap-8 @5xl:px-12 @5xl:py-4">
