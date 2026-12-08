@@ -1,57 +1,291 @@
 ---
+/** Figma: «01 · Home» (34:9 en escritorio, 120:1137 en móvil). Los textos salen de `src/content/`. */
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Boton from '../components/Boton.astro';
+import Callout from '../components/Callout.astro';
 import ContactCTA from '../components/ContactCTA.astro';
-import { obtenerCasos, obtenerInicio, obtenerPerfil } from '../lib/contenido';
-import { SITIO } from '../lib/sitio';
+import EncabezadoSeccion from '../components/EncabezadoSeccion.astro';
+import Enlace from '../components/Enlace.astro';
+import Estado from '../components/Estado.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import FilaLista from '../components/FilaLista.astro';
+import Metrica from '../components/Metrica.astro';
+import Paso from '../components/Paso.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { obtenerCasos, obtenerFilas, obtenerInicio, obtenerPerfil, obtenerProyectos } from '../lib/contenido';
+import { NOMBRE_CV, SITIO } from '../lib/sitio';
 
 const perfil = await obtenerPerfil();
-const inicio = await obtenerInicio();
+const { hero, pruebaSocial, trabajo, pasos, ia, sobreMi } = await obtenerInicio();
+const proyectos = await obtenerProyectos();
 const casos = await obtenerCasos();
+const filas = await obtenerFilas();
+
+// Portadas de la franja de mockups, en el orden de Figma. Si un proyecto se oculta, se salta.
+const FRANJA = [
+  'formularios-cambiarios-de-divisas',
+  'portal-juridico-peru',
+  'aprobacion-de-operaciones',
+  'aprobacion-en-lote-guiada-por-datos',
+];
+const franja = FRANJA.map((id) => proyectos.find((p) => p.id === id)?.data.portada).filter(
+  (portada) => portada !== undefined && portada !== null,
+);
+
+const dosCifras = (n: number) => String(n).padStart(2, '0');
+const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
 ---
 
-<BaseLayout descripcion={`${perfil.nombre}, ${SITIO.cargo}. ${inicio.hero.titular}`}>
-  <section class="contenedor py-section sm:py-section-lg" aria-labelledby="titular">
-    <p class="text-muted mb-4 font-semibold">{`${perfil.nombre} · ${SITIO.cargo}`}</p>
-    <h1 id="titular" class="font-display max-w-3xl text-3xl leading-tight font-bold sm:text-4xl">
-      {inicio.hero.titular}
-    </h1>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <a href="/proyectos/" class="boton">Ver casos de estudio</a>
-      <a href="/contacto/" class="boton boton-secundario">Contactar</a>
+<BaseLayout
+  descripcion={`${perfil.nombre}, ${SITIO.cargo}. ${hero.titular}`}
+  cabecera="transparente"
+  creditoPie={hero.foto ? hero.fotoCredito : undefined}
+>
+  <section
+    class="min-h-hero-movil lg:min-h-hero relative isolate flex flex-col justify-end overflow-hidden"
+    data-tema="oscuro"
+    aria-labelledby="titular"
+  >
+    {
+      hero.foto && (
+        <Image
+          src={hero.foto}
+          alt=""
+          widths={[640, 960, 1280, hero.foto.width].filter((ancho) => ancho <= (hero.foto?.width ?? 0))}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="absolute inset-0 -z-10 size-full object-cover object-[75%_50%] brightness-60 grayscale lg:object-center"
+        />
+      )
+    }
+    <div class="velo-hero absolute inset-0 -z-10" aria-hidden="true"></div>
+
+    <div class="contenedor pt-20 pb-8 lg:pt-30 lg:pb-10">
+      {hero.estado && <Estado etiqueta={hero.estado} />}
+      <h1 id="titular" class="text-display-mobile lg:text-display-desktop mt-6 max-w-220">{hero.titular}</h1>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Boton href="#trabajo" icono="arrow-down">Ver casos de estudio</Boton>
+        {
+          perfil.cv && (
+            <Boton href={perfil.cv} tipo="secundario" icono="download" download={NOMBRE_CV}>
+              Descargar CV (PDF)
+            </Boton>
+          )
+        }
+      </div>
+      {
+        hero.datos.length > 0 && (
+          <ul role="list" class="border-default mt-8 grid grid-cols-2 gap-x-5 gap-y-3 border-t pt-6 lg:flex lg:justify-between">
+            {hero.datos.map((dato) => (
+              <li class="text-overline text-secondary">{dato}</li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </section>
 
-  <section class="contenedor" aria-labelledby="destacados">
-    <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-      <h2 id="destacados" class="font-display text-2xl font-bold">Trabajo seleccionado</h2>
-      <a href="/proyectos/" class="enlace">Ver todos los proyectos</a>
-    </div>
-    {
-      casos.length > 0 ? (
-        <ul class="grid gap-8 md:grid-cols-2" role="list">
-          {casos.map((proyecto, i) => (
-            <li class="flex">
-              <ProjectCard
-                href={`/proyectos/${proyecto.id}/`}
-                meta={proyecto.data.meta}
-                titulo={proyecto.data.titulo}
-                resultado={proyecto.data.resultado}
-                portada={proyecto.data.portada ?? undefined}
-                portadaAlt={proyecto.data.portadaAlt}
-                nivel="h3"
-                prioritaria={i < 2}
-                transicion={`portada-${proyecto.id}`}
+  {
+    franja.length > 0 && (
+      <div class="franja overflow-hidden py-8 lg:py-16" aria-hidden="true">
+        <ul role="list" class="flex gap-3 lg:gap-6">
+          {franja.map((portada) => (
+            <li class="w-70 shrink-0 lg:w-144">
+              <Image
+                src={portada}
+                alt=""
+                widths={[560, 1152]}
+                sizes="(min-width: 64rem) 36rem, 17.5rem"
+                class="bg-surface aspect-video w-full rounded-lg object-cover lg:rounded-xl"
               />
             </li>
           ))}
         </ul>
-      ) : (
-        <p class="text-muted">Pronto publicaré aquí mis casos de estudio.</p>
-      )
-    }
-    {inicio.trabajo.notaNda && <p class="text-body-s text-secondary mt-8">{inicio.trabajo.notaNda}</p>}
+      </div>
+    )
+  }
+
+  <section class="bg-subtle py-12 lg:py-16" aria-labelledby="clientes">
+    <div class="contenedor">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h2 id="clientes" class="text-label-m text-secondary">{pruebaSocial.titulo}</h2>
+        <ul role="list" class="flex flex-wrap gap-2">
+          {
+            pruebaSocial.empresas.map((empresa) => (
+              <li>
+                <Etiqueta estilo="sutil">{empresa}</Etiqueta>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <ul role="list" class="mt-10 grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4 lg:gap-8">
+        {
+          pruebaSocial.metricas.map((metrica) => (
+            <li>
+              <Metrica valor={metrica.valor} etiqueta={metrica.etiqueta} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="trabajo" class="py-section lg:py-section-lg" aria-labelledby="titulo-trabajo">
+    <div class="contenedor">
+      <EncabezadoSeccion
+        id="titulo-trabajo"
+        tamano="display"
+        overline="01 · Casos de estudio"
+        titulo="Trabajo seleccionado"
+        meta={trabajo.meta}
+      />
+      {
+        casos.length > 0 ? (
+          <ul role="list" class="mt-8 grid gap-8 md:grid-cols-2 md:gap-y-16 lg:mt-12">
+            {casos.map((proyecto) => (
+              <li class="flex">
+                <ProjectCard
+                  href={`/proyectos/${proyecto.id}/`}
+                  meta={proyecto.data.meta}
+                  titulo={proyecto.data.titulo}
+                  resultado={proyecto.data.resultado}
+                  portada={proyecto.data.portada ?? undefined}
+                  portadaAlt={proyecto.data.portadaAlt}
+                  transicion={`portada-${proyecto.id}`}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-body-m text-secondary mt-8">Pronto publicaré aquí mis casos de estudio.</p>
+        )
+      }
+      {trabajo.notaNda && <p class="text-body-s text-secondary mt-12">{trabajo.notaNda}</p>}
+    </div>
+  </section>
+
+  {
+    filas.length > 0 && (
+      <section class="pb-section lg:pb-section-lg" aria-labelledby="titulo-otros">
+        <div class="contenedor">
+          <EncabezadoSeccion id="titulo-otros" overline="02 · Más trabajo" titulo="Otros proyectos y escritos" />
+          <ul role="list" class="mt-8">
+            {filas.map((fila) => (
+              <li>
+                <FilaLista {...fila} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    pasos.length > 0 && (
+      <section class="py-section lg:py-section-xl" data-tema="oscuro" aria-labelledby="titulo-proceso">
+        <div class="contenedor">
+          <EncabezadoSeccion id="titulo-proceso" overline="03 · Proceso" titulo="Cómo trabajo" />
+          <ol role="list" class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {pasos.map((paso, i) => (
+              <li>
+                <Paso numero={dosCifras(i + 1)} titulo={paso.titulo} descripcion={paso.descripcion} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    ia.fases.length > 0 && (
+      <section class="py-section lg:py-section-xl" aria-labelledby="titulo-ia">
+        <div class="contenedor">
+          <EncabezadoSeccion
+            id="titulo-ia"
+            overline="04 · Diseño con IA"
+            titulo="Cómo trabajo con IA"
+            meta={ia.subtitulo}
+          />
+          <p class="text-body-m lg:text-body-l text-secondary mt-8 max-w-190 lg:mt-12">{ia.intro}</p>
+
+          <div class="lg:border-strong mt-8 lg:mt-12 lg:border-t">
+            {/* Cabecera visual de la tabla: cada celda ya lleva su rótulo para los lectores de pantalla. */}
+            <div class:list={['border-default hidden border-b py-4', columnasIa]} aria-hidden="true">
+              <p class="text-overline text-secondary">Fase</p>
+              <p class="text-overline text-secondary">Yo, como Product Designer</p>
+              <p class="text-overline text-accent">La IA, como copiloto</p>
+            </div>
+            <ol role="list">
+              {ia.fases.map((fase, i) => (
+                <li class:list={['border-default border-b py-6', columnasIa]}>
+                  <h3>
+                    <span class="text-overline text-accent block" aria-hidden="true">
+                      {dosCifras(i + 1)}
+                    </span>
+                    <span class="text-h4 mt-1 block">{fase.fase}</span>
+                  </h3>
+                  <dl class="mt-5 flex flex-col gap-2 lg:contents">
+                    <div class="flex flex-col gap-2">
+                      <dt class="text-overline text-secondary lg:sr-only">Yo, como Product Designer</dt>
+                      <dd class="text-body-m">{fase.yo}</dd>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <dt class="text-overline text-accent lg:sr-only">La IA, como copiloto</dt>
+                      <dd class="text-body-m text-secondary">{fase.ia}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {ia.ejemploTitulo && (
+            <Callout titulo={ia.ejemploTitulo} tono="acento" class="mt-8 lg:mt-12">
+              {ia.ejemploTexto}
+            </Callout>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bg-subtle py-section lg:py-section-lg" aria-labelledby="titulo-sobre-mi">
+    <div class="contenedor flex flex-col items-start gap-10 md:flex-row md:items-center md:gap-16">
+      {
+        perfil.foto && (
+          <Image
+            src={perfil.foto}
+            alt={perfil.fotoAlt ?? `Retrato de ${perfil.nombre}`}
+            widths={[160, 320, 640]}
+            sizes="(min-width: 48rem) 20rem, 10rem"
+            class="size-40 shrink-0 rounded-lg object-cover object-bottom md:size-80"
+          />
+        )
+      }
+      <div class="flex flex-col items-start gap-4">
+        <h2 id="titulo-sobre-mi" class="text-h2">{sobreMi.titulo || 'Sobre mí'}</h2>
+        <p class="text-body-m lg:text-body-l text-secondary">{sobreMi.texto}</p>
+        <Enlace href="/sobre-mi/" icono="arrow-right">Más sobre mí</Enlace>
+      </div>
+    </div>
   </section>
 
   <ContactCTA />
 </BaseLayout>
+
+<style>
+  /* La franja empieza donde empieza el contenido y se sale por la derecha. */
+  .franja {
+    padding-inline-start: var(--spacing-gutter);
+  }
+  @media (min-width: 48rem) {
+    .franja {
+      padding-inline-start: max(var(--spacing-gutter-lg), calc((100% - var(--container-content)) / 2));
+    }
+  }
+</style>
