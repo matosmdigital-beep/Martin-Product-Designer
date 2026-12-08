@@ -85,5 +85,6 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
 - Fase 3 hecha (7 dic 2026): el contenido real está en `src/content/` y se edita desde `/keystatic`. Es la **fuente de verdad** de los textos (se actualizó desde Figma). Hay 4 casos («Trabajo seleccionado»), 2 en «Otros proyectos» (App ICETEX y Aprobación en lote) y el Panel de notificaciones oculto.
 - Pendiente para la fase 4: diseñar las páginas. Ya están en el contenido, pero **todavía no se muestran**: del inicio, el aviso, la franja de datos, la prueba social, «Cómo trabajo», «Cómo trabajo con IA», el adelanto de «Sobre mí» y el titular de contacto; de «Sobre mí», todo menos el saludo. La plantilla de caso es provisional (sin secciones oscuras).
-- Pendiente de Martín: portada de «Aprobación en lote» y foto horizontal para el hero (la de ejemplo de Figma es de Unsplash y pide crédito).
+- El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.
+- Pendiente de Martín: foto horizontal para el hero (la de ejemplo de Figma es de Unsplash y pide crédito).
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
