@@ -1,4 +1,7 @@
 // @ts-check
+import { readFile, readdir, rm } from 'node:fs/promises';
+import { basename, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 import markdoc from '@astrojs/markdoc';
@@ -30,6 +33,36 @@ function keystaticSoloEnDev() {
   };
 }
 
+/**
+ * Astro copia a `dist/` las imágenes de todos los proyectos, también las de los que tienen
+ * «Publicado» desmarcado. Esto borra las que ninguna página usa, para que no queden en la web.
+ * @returns {import('astro').AstroIntegration}
+ */
+function sinImagenesSobrantes() {
+  return {
+    name: 'sin-imagenes-sobrantes',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        const raiz = fileURLToPath(dir);
+        const archivos = await readdir(raiz, { recursive: true });
+        const textos = await Promise.all(
+          archivos
+            .filter((archivo) => /\.(html|css|js|json|xml|webmanifest)$/.test(archivo))
+            .map((archivo) => readFile(join(raiz, archivo), 'utf8')),
+        );
+        const sobrantes = archivos.filter(
+          (archivo) =>
+            archivo.startsWith('_astro') &&
+            /\.(png|jpe?g|webp|avif|gif|svg)$/.test(archivo) &&
+            !textos.some((texto) => texto.includes(basename(archivo))),
+        );
+        await Promise.all(sobrantes.map((archivo) => rm(join(raiz, archivo))));
+        logger.info(`${sobrantes.length} imágenes sin usar fuera de dist/`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: PUBLIC_SITE_URL || 'https://martin-product-designer.vercel.app',
   output: 'static',
@@ -41,6 +74,7 @@ export default defineConfig({
       filter: (page) => !page.includes('/contacto/gracias') && !page.includes('/componentes'),
     }),
     keystaticSoloEnDev(),
+    sinImagenesSobrantes(),
   ],
   vite: {
     plugins: [tailwindcss()],
