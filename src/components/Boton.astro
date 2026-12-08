@@ -57,7 +57,7 @@ const boton = resto as HTMLAttributes<'button'>;
       {externo && <span class="solo-lectores"> (se abre en una pestaña nueva)</span>}
     </a>
   ) : (
-    <button type="button" {...boton} class:list={clases} disabled={deshabilitado}>
+    <button {...boton} type={boton.type ?? 'button'} class:list={clases} disabled={deshabilitado}>
       <slot />
       {icono && <Icono nombre={icono} tamano={medidaIcono} />}
     </button>
