@@ -1,14 +1,18 @@
 /** Datos generales del sitio que no se editan desde Keystatic. */
 export const SITIO = {
-  nombre: 'Martín García',
+  /** El mismo de Keystatic → Perfil: aquí lo usan el SEO y las redes sociales. */
+  nombre: 'Martín Ulloa',
   descripcion:
-    'Portafolio de Martín García, Product Designer. Casos de estudio de producto digital, UX e interfaces.',
+    'Portafolio de Martín Ulloa, Product Designer. Casos de estudio de producto digital, UX e interfaces.',
   idioma: 'es',
   locale: 'es_ES',
   imagenOg: '/og-default.png',
   cargo: 'Product Designer',
   ciudad: 'Medellín, CO',
 } as const;
+
+/** Nombre con el que se descarga el CV (el archivo se sube desde Keystatic). */
+export const NOMBRE_CV = 'CV-Martin-Ulloa.pdf';
 
 /** Enlaces del menú (Figma: Navbar). Contacto va aparte, como botón. */
 export const NAVEGACION = [
