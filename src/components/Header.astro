@@ -11,7 +11,7 @@ import Boton from './Boton.astro';
 import Icono from './Icono.astro';
 import Logo from './Logo.astro';
 import { obtenerPerfil } from '../lib/contenido';
-import { CONTACTO, NAVEGACION } from '../lib/sitio';
+import { CONTACTO, NAVEGACION, NOMBRE_CV } from '../lib/sitio';
 
 export interface Props {
   /** Sin fondo y superpuesto, para un hero oscuro. */
@@ -30,7 +30,7 @@ export interface Props {
 const perfil = await obtenerPerfil();
 const {
   transparente = false,
-  cv = perfil.cv,
+  cv = perfil.cv ?? undefined,
   ruta = Astro.url.pathname,
   id = 'menu-principal',
   etiqueta = 'Principal',
@@ -96,7 +96,7 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
           {
             cv && (
               <li>
-                <a href={cv} class={item}>
+                <a href={cv} class={item} download={NOMBRE_CV}>
                   <span class="inline-flex items-center gap-1">
                     <span class="solo-lectores">Descargar </span>CV
                     <Icono nombre="arrow-down" tamano={16} />

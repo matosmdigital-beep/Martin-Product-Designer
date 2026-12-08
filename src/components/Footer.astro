@@ -1,11 +1,11 @@
 ---
 /**
  * Figma: Footer (20:158). Breakpoint Desktop a partir de 64rem de ancho propio.
- * Cada enlace se muestra solo si hay dato; por defecto, email, LinkedIn y CV salen del perfil.
+ * Cada enlace se muestra solo si hay dato; por defecto, todos salen del perfil.
  */
 import Enlace from './Enlace.astro';
 import { obtenerPerfil } from '../lib/contenido';
-import { SITIO } from '../lib/sitio';
+import { NOMBRE_CV, SITIO } from '../lib/sitio';
 
 export interface Props {
   /** `oscuro` para las páginas que terminan en oscuro; sin él hereda el tema. */
@@ -22,10 +22,10 @@ const perfil = await obtenerPerfil();
 const {
   tema,
   email = perfil.email,
-  linkedin = perfil.linkedin,
-  medium,
-  whatsapp,
-  cv = perfil.cv,
+  linkedin = perfil.linkedin ?? undefined,
+  medium = perfil.medium ?? undefined,
+  whatsapp = perfil.whatsapp ?? undefined,
+  cv = perfil.cv ?? undefined,
   class: clase,
 } = Astro.props;
 
@@ -56,7 +56,7 @@ const redes = [
       {
         cv && (
           <li>
-            <Enlace href={cv} icono="arrow-down">
+            <Enlace href={cv} icono="arrow-down" download={NOMBRE_CV}>
               <span class="solo-lectores">Descargar </span>CV
             </Enlace>
           </li>
