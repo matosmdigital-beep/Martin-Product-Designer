@@ -26,9 +26,10 @@ src/content/
 src/assets/
   proyectos/<slug>/     imágenes de cada caso (portada y cuerpo); se optimizan con astro:assets
   perfil/               foto de perfil
+  inicio/hero/          foto horizontal de la portada de la Home
   logo/wordmark.svg     logo del header (fill="currentColor")
 src/styles/tokens.css   tokens de diseño (único lugar)
-src/styles/global.css   base, .contenedor, .prosa, .boton, .enlace, .solo-lectores
+src/styles/global.css   estilos base, .contenedor y .prosa
 src/layouts/BaseLayout.astro   <head> con SEO, favicon, ClientRouter, skip link, header y footer
 src/components/         un componente por cada uno de Figma, más Seo, ContactCTA y ContactForm
   Boton, Enlace, Etiqueta, Estado, Icono, Logo, Media
@@ -38,7 +39,7 @@ src/components/         un componente por cada uno de Figma, más Seo, ContactCT
 src/scripts/contact-form.ts    validación y envío del formulario (mejora progresiva)
 src/lib/sitio.ts        nombre del sitio, navegación, tipos de proyecto del formulario
 src/lib/contenido.ts    obtenerProyectos / obtenerCasos / obtenerOtros / siguienteDe /
-                        obtenerInicio / obtenerSobreMi / obtenerPerfil
+                        obtenerFilas / obtenerInicio / obtenerSobreMi / obtenerPerfil
 src/lib/iconos.ts       trazos SVG de los iconos de Figma
 src/pages/              /, /proyectos, /proyectos/[slug], /sobre-mi, /contacto, /contacto/gracias, 404
                         y /componentes (muestra interna: noindex y fuera del sitemap)
@@ -59,10 +60,11 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 ## Convenciones
 - **Al añadir o cambiar un campo de contenido**, cambia a la vez `keystatic.config.ts` y `src/content.config.ts`.
 - Imágenes de contenido: siempre en `src/assets/...` con rutas relativas (`../../assets/proyectos/<slug>/archivo.jpg`) para que pasen por `<Image />`. Nunca en `public/`.
-- Estilos: utilidades de Tailwind generadas por los tokens (`bg-page`, `text-secondary`, `text-h2`, `mt-section`…). No escribas valores de color ni de espaciado sueltos: añade un token si falta. Los alias `ink`, `paper`, `muted`, `line` y `accent` (y la escala `text-sm`…`text-4xl`) están obsoletos: quedan solo en las páginas sin rediseñar.
+- Estilos: utilidades de Tailwind generadas por los tokens (`bg-page`, `text-secondary`, `text-h2`, `mt-section`…). No escribas valores de color ni de espaciado sueltos: añade un token si falta. Tamaños de texto: solo los 14 estilos `text-*` de Figma.
 - Color en CSS propio (`<style>`, `global.css`): usa `var(--tema-*)` para que siga al `data-tema` de la sección; nunca los primitivos (`--neutral-*`, `--cobalt-*`). `danger` y `focus` no están en Figma: se añadieron para que el error y el foco cumplan el contraste en oscuro.
 - Componentes: úsalos antes de escribir HTML suelto. Las propiedades están en español (`tipo`, `tamano`, `estilo`, `tono`) y reflejan las variantes de Figma. Funcionan en claro y en oscuro (`data-tema`) sin cambios.
-- Accesibilidad: HTML semántico, un solo `h1` por página, labels visibles, errores con `aria-describedby` y `aria-invalid`, estados en `role="status"`, foco visible (token `focus`). Los bordes de los campos usan `muted` (≥3:1); `line` es solo decorativo.
+- Páginas: `BaseLayout` pone el Header y el Footer oscuros; `cabecera="transparente"` es para la Home (el header va sobre la foto) y `creditoPie` añade un crédito al pie. Casi todas cierran con `<ContactCTA />`.
+- Accesibilidad: HTML semántico, un solo `h1` por página, labels visibles, errores con `aria-describedby` y `aria-invalid`, estados en `role="status"`, foco visible (token `focus`). Los bordes de los campos usan `border-field` (≥3:1); `border-default` es solo decorativo. Las listas sin viñetas llevan `role="list"`.
 - Scripts del cliente: deben sobrevivir a las transiciones del ClientRouter sin inicializarse dos veces. Usa eventos delegados en `document` (Header, CopiarEmail) o inicializa en `astro:page-load` con una marca de "ya iniciado".
 - En Astro, un salto de línea entre dos expresiones no deja espacio: escribe el texto en una sola cadena.
 - El formulario debe funcionar sin JavaScript: POST nativo a Web3Forms con `redirect` a `/contacto/gracias/`.
@@ -77,14 +79,16 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - El botón de CV descarga el PDF, no abre Notion.
 
 ## Estado
-- Base técnica terminada con un diseño visual neutro y provisional.
+- Base técnica terminada y páginas con el diseño en alta.
 - **El diseño en alta está especificado en `docs/diseno-alta.md`** (tokens, componentes, Home, plantilla de caso, contenido de los 5 casos, imágenes y animaciones). Úsalo como fuente para desarrollar y lee Figma solo para detalles puntuales: Martín paga las llamadas a Figma por uso.
 - **`docs/` no se sube a GitHub** (decisión de Martín: el repositorio es público). Está en `.gitignore` y solo existe en la carpeta principal del proyecto: un worktree o un clon no la tienen. No la añadas con `git add -f` ni subas la referencia local `refs/respaldo/main-con-docs`.
 - Fase 1 hecha (7 dic 2026): `tokens.css` tiene los tokens de Figma. El **tema oscuro se aplica por sección** con `data-tema="oscuro"`, que redefine las variables `--tema-*`. Inter está autoalojada con `@fontsource-variable/inter`, los 14 estilos de texto son utilidades `text-*` y `motion` ya está instalado. La estructura de la página de alta está guardada en `docs/figma/metadata-30-356.xml`, para no releer Figma.
-- Fase 2 hecha (7 dic 2026): los componentes de Figma existen y se revisan en `/componentes`. Las páginas ya usan el Header, el Footer y las tarjetas nuevas; su rediseño es la fase 4. El selector ES/EN está oculto (decisión de Martín).
+- Fase 2 hecha (7 dic 2026): los componentes de Figma existen y se revisan en `/componentes`. El selector ES/EN está oculto (decisión de Martín).
 - Plan de desarrollo, una sesión nueva por fase: 1 tokens y tipografía → 2 componentes → 3 contenido (Keystatic) → 4 páginas → 5 animaciones (`motion`) → 6 QA y publicación.
 - Fase 3 hecha (7 dic 2026): el contenido real está en `src/content/` y se edita desde `/keystatic`. Es la **fuente de verdad** de los textos (se actualizó desde Figma). Hay 4 casos («Trabajo seleccionado»), 2 en «Otros proyectos» (App ICETEX y Aprobación en lote) y el Panel de notificaciones oculto.
-- Pendiente para la fase 4: diseñar las páginas. Ya están en el contenido, pero **todavía no se muestran**: del inicio, el aviso, la franja de datos, la prueba social, «Cómo trabajo», «Cómo trabajo con IA», el adelanto de «Sobre mí» y el titular de contacto; de «Sobre mí», todo menos el saludo. La plantilla de caso es provisional (sin secciones oscuras).
+- Fase 4 hecha (7 dic 2026): Inicio, caso de estudio y «Sobre mí» siguen Figma en escritorio y móvil. «Trabajo», contacto, gracias y 404 no tienen pantalla en Figma: se armaron con las mismas secciones. El botón dice «Descargar CV (PDF)» (en Figma, «Ver CV completo») porque descarga el PDF.
+- La tira de pantallas de la Home es estática y sus casos están fijos en `FRANJA` (`src/pages/index.astro`). El movimiento es de la fase 5.
 - El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.
-- Pendiente de Martín: foto horizontal para el hero (la de ejemplo de Figma es de Unsplash y pide crédito).
+- La foto del hero es la de ejemplo de Figma (Faizur Rehman en Unsplash), con el crédito en el pie de la Home. Se cambia en Keystatic → Inicio → Portada (foto y crédito).
+- Pendiente de Martín: su propia foto horizontal para el hero; decidir el acento del logo (`wordmark.svg` usa una flecha de cursor, recortada arriba por su `viewBox`; Figma muestra un rombo inclinado); y añadir `PUBLIC_WEB3FORMS_KEY` en Vercel (el 7 dic 2026 el formulario publicado salía inactivo).
 - `../artefactos` y `../Logo Martín Product Designer` son material de referencia fuera del repo: no modificarlos.
