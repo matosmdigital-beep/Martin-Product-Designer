@@ -89,6 +89,9 @@
   /* Añadidos del código (no están en Figma) */
   --tema-danger: var(--red-600);
   --tema-focus: var(--cobalt-500);
+  /* Los dos azules del borde que recorre las portadas; las secciones oscuras los heredan. */
+  --tema-degradado-inicio: var(--cobalt-500);
+  --tema-degradado-fin: var(--cobalt-300);
 
   color-scheme: light;
 }
@@ -321,7 +324,7 @@
   --delay-palabra: 70ms; /* entre una palabra del titular y la siguiente */
   --duration-pantalla: 10s; /* lo que tarda cada pantalla de la tira en avanzar su propio ancho */
   --distancia-aparecer: 1rem; /* cuánto sube un bloque al aparecer */
-  --duration-recorrido: 700ms; /* lo que tarda el borde en rodear una tarjeta de caso */
+  --duration-recorrido: 800ms; /* lo que tarda el borde en rodear la portada de una tarjeta de caso */
 }
 
 /* Figma: Overline (Semi Bold 12, interlineado 140 %, letras +6 %, mayúsculas) */

@@ -98,7 +98,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - Para que un bloque nuevo aparezca al entrar en pantalla, ponle `data-aparece` (en el contenedor, no en la sección con fondo, y sin anidar).
 - El logo, los iconos de `public/` y `og-default.png` usan el acento de Figma (rombo inclinado), no la flecha de cursor de los archivos de `../Logo Martín Product Designer`.
 - El retrato (`src/assets/perfil/foto.jpg`) es el de Figma: blanco y negro (ya aplicado en el archivo) y 4:5, como en «Sobre mí». Para el cuadrado de la Home sirve el mismo con `object-bottom`.
-- Al pasar el cursor por una tarjeta de caso, además de la sombra y el título en azul, un borde de 2 px la recorre (`ProjectCard`, pedido de Martín, 8 dic 2026). En táctil no sale; con movimiento reducido aparece de golpe.
+- Al pasar el cursor por una tarjeta de caso, además de la sombra y el título en azul, un borde de 4 px con degradado entre los dos azules recorre **solo la portada**, pegado a ella, en 0,8 s (`ProjectCard`, pedido de Martín, 8 dic 2026). En táctil no sale; con movimiento reducido aparece de golpe.
 - La foto del hero es la de ejemplo de Figma (Faizur Rehman en Unsplash), con el crédito en el pie de la Home. Se cambia en Keystatic → Inicio → Portada (foto y crédito).
 - Fase 6 (7 dic 2026): QA hecho. `npm run build` sin errores; páginas, enlaces internos, SEO, teclado, contraste, movimiento reducido y formulario (con el envío simulado) comprobados en el navegador. El build borra de `dist/` las imágenes que ninguna página usa (`sinImagenesSobrantes` en `astro.config.mjs`), para no publicar las de proyectos ocultos.
 - El sitio con el diseño en alta está publicado desde el 7 dic 2026.

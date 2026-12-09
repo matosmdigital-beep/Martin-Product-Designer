@@ -34,17 +34,29 @@ const {
   transicion,
 } = Astro.props;
 const Titulo = nivel;
+// Un id por tarjeta: el degradado del borde se referencia con url(#…).
+const degradado = `borde-${href.replace(/[^a-z0-9]+/gi, '-')}`;
 ---
 
 <article class="group relative flex w-full flex-col items-start gap-4 rounded-lg">
-  <Media
-    imagen={portada}
-    alt={portadaAlt}
-    ajuste="contain"
-    prioritaria={prioritaria}
-    transicion={transicion}
-    class="duration-base group-hover:shadow-card-hover transition-shadow"
-  />
+  <div class="relative w-full">
+    <Media
+      imagen={portada}
+      alt={portadaAlt}
+      ajuste="contain"
+      prioritaria={prioritaria}
+      transicion={transicion}
+      class="duration-base group-hover:shadow-card-hover transition-shadow"
+    />
+    {/* Borde que recorre la portada al pasar el cursor. `pathLength="1"` hace que el trazo mida 1. */}
+    <svg class="borde" aria-hidden="true" focusable="false">
+      <linearGradient id={degradado} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0"></stop>
+        <stop offset="1"></stop>
+      </linearGradient>
+      <rect pathLength="1" stroke={`url(#${degradado})`}></rect>
+    </svg>
+  </div>
   <div class="flex flex-col gap-2">
     <p class="text-label-s text-secondary">{meta}</p>
     <Titulo class="text-h3 text-primary group-hover:text-accent transition-colors">
@@ -57,10 +69,6 @@ const Titulo = nivel;
     Leer caso
     <Icono nombre="arrow-right" tamano={16} />
   </p>
-  {/* Borde que recorre la tarjeta al pasar el cursor. `pathLength="1"` hace que el trazo mida 1. */}
-  <svg class="borde" aria-hidden="true" focusable="false">
-    <rect pathLength="1"></rect>
-  </svg>
 </article>
 
 <style>
@@ -70,25 +78,25 @@ const Titulo = nivel;
     outline-offset: 4px;
   }
 
-  /* Rodea la tarjeta por fuera (12 px) sin mover nada; el radio es concéntrico con el de la portada. */
+  /* 4 px pegados a la portada por fuera, sin tapar la imagen ni mover nada. */
   .borde {
     position: absolute;
-    top: calc(var(--spacing) * -3);
-    left: calc(var(--spacing) * -3);
-    width: calc(100% + var(--spacing) * 6);
-    height: calc(100% + var(--spacing) * 6);
+    top: calc(var(--spacing) * -1);
+    left: calc(var(--spacing) * -1);
+    width: calc(100% + var(--spacing) * 2);
+    height: calc(100% + var(--spacing) * 2);
     overflow: visible;
     pointer-events: none;
     fill: none;
   }
   .borde rect {
-    x: 1px;
-    y: 1px;
-    width: calc(100% - 2px);
-    height: calc(100% - 2px);
-    rx: calc(var(--spacing) * 6);
-    stroke: var(--tema-border-accent);
-    stroke-width: 2px;
+    x: calc(var(--spacing) / 2);
+    y: calc(var(--spacing) / 2);
+    width: calc(100% - var(--spacing));
+    height: calc(100% - var(--spacing));
+    /* Concéntrico con el radio de la portada. */
+    rx: calc(var(--radius-lg) + var(--spacing) / 2);
+    stroke-width: var(--spacing);
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     /* Invisible en reposo: se oculta cuando la línea ya se ha recogido. */
@@ -96,6 +104,12 @@ const Titulo = nivel;
     transition:
       stroke-dashoffset var(--duration-recorrido) ease-in-out,
       opacity 0s var(--duration-recorrido);
+  }
+  .borde stop:first-child {
+    stop-color: var(--tema-degradado-inicio);
+  }
+  .borde stop:last-child {
+    stop-color: var(--tema-degradado-fin);
   }
   @media (hover: hover) {
     article:hover .borde rect {
