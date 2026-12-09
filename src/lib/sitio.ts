@@ -12,7 +12,7 @@ export const SITIO = {
 } as const;
 
 /** Nombre con el que se descarga el CV (el archivo se sube desde Keystatic). */
-export const NOMBRE_CV = 'CV-Martin-Ulloa.pdf';
+export const NOMBRE_CV = 'CV-Martin-Ulloa-27.pdf';
 
 /** Enlaces del menú (Figma: Navbar). Contacto va aparte, como botón. */
 export const NAVEGACION = [
