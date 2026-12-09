@@ -29,14 +29,18 @@ trabajo:
     llamada.
 pasos:
   - titulo: UX Research & Discovery
+    icono: search-user
     descripcion: >-
       Entrevistas, pruebas de usabilidad y benchmark para resolver el problema
       correcto.
   - titulo: UI y prototipado
+    icono: prototype
     descripcion: De wireframe a alta fidelidad en Figma, alineado al sistema de diseño.
   - titulo: Design Systems
+    icono: blocks
     descripcion: Componentes reutilizables para productos en varios mercados.
   - titulo: Diseño basado en datos
+    icono: insights
     descripcion: Hotjar y Microsoft Clarity para detectar fricciones reales.
 ia:
   subtitulo: La IA acelera. El criterio y la decisión son míos.

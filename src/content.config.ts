@@ -59,7 +59,15 @@ const inicio = defineCollection({
     }),
     pruebaSocial: z.object({ titulo: texto, empresas: textos, metricas }).prefault({}),
     trabajo: z.object({ meta: texto, notaNda: texto }).prefault({}),
-    pasos: z.array(z.object({ titulo: z.string(), descripcion: texto })).default([]),
+    pasos: z
+      .array(
+        z.object({
+          titulo: z.string(),
+          descripcion: texto,
+          icono: z.enum(['search-user', 'prototype', 'blocks', 'insights']).default('search-user'),
+        }),
+      )
+      .default([]),
     ia: z
       .object({
         subtitulo: texto,
