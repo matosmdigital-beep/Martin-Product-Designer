@@ -16,6 +16,8 @@ import { CONTACTO, NAVEGACION, NOMBRE_CV } from '../lib/sitio';
 export interface Props {
   /** Superpuesto a un hero oscuro, con el fondo semitransparente. */
   transparente?: boolean | undefined;
+  /** El menú acompaña el scroll. Solo el de la página: las muestras de /componentes se quedan en su sitio. */
+  acompana?: boolean | undefined;
   /** `oscuro` para las páginas que empiezan en oscuro; sin él hereda el tema. */
   tema?: 'claro' | 'oscuro' | undefined;
   /** Enlace al CV. Por defecto, el del perfil; si está vacío, no se muestra. */
@@ -32,6 +34,7 @@ export interface Props {
 const perfil = await obtenerPerfil();
 const {
   transparente = false,
+  acompana = false,
   tema,
   cv = perfil.cv ?? undefined,
   ruta = Astro.url.pathname,
@@ -52,10 +55,16 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
 
 <header
   class:list={[
-    '@container z-20',
+    '@container border-default z-20',
     transparente
-      ? 'border-default data-abierto:bg-surface data-fijo:bg-surface velo-menu absolute inset-x-0 top-0 data-fijo:fixed data-fijo:max-h-dvh data-fijo:overflow-y-auto data-fijo:border-b'
-      : 'bg-surface border-default relative border-b',
+      ? 'data-abierto:bg-surface data-solido:bg-surface data-solido:border-b velo-menu duration-base inset-x-0 top-0 transition-colors'
+      : 'bg-surface border-b',
+    // Sin JavaScript el menú móvil va siempre desplegado: entonces no puede quedarse encima de la página.
+    transparente
+      ? acompana ? 'noscript:absolute fixed print:absolute' : 'absolute'
+      : acompana ? 'noscript:static sticky top-0 print:static' : 'relative',
+    // Si el menú desplegado no cabe en la pantalla, se desplaza por dentro.
+    acompana && 'max-h-dvh overflow-y-auto',
     clase,
   ]}
   data-tema={transparente ? 'oscuro' : tema}
@@ -130,18 +139,22 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
     menu: header.querySelector<HTMLElement>('[data-menu]'),
   });
 
-  function cambiar(header: Element, abrir: boolean) {
+  function cambiar(header: HTMLElement, abrir: boolean) {
     partes(header).boton?.setAttribute('aria-expanded', String(abrir));
+    header.style.removeProperty('margin-bottom');
+    const alto = header.offsetHeight;
     header.toggleAttribute('data-abierto', abrir);
+    // Cuando acompaña el scroll, el menú desplegado cubre la página en vez de empujarla.
+    if (abrir && getComputedStyle(header).position === 'sticky') header.style.marginBottom = `${alto - header.offsetHeight}px`;
   }
 
-  const abiertos = () => document.querySelectorAll('[data-navbar][data-abierto]');
+  const abiertos = () => document.querySelectorAll<HTMLElement>('[data-navbar][data-abierto]');
 
   document.addEventListener('click', (evento) => {
     const destino = evento.target;
     if (!(destino instanceof Element)) return;
     const boton = destino.closest('[data-boton-menu]');
-    const header = destino.closest('[data-navbar]');
+    const header = destino.closest<HTMLElement>('[data-navbar]');
 
     for (const abierto of abiertos()) {
       if (abierto !== header) cambiar(abierto, false);
@@ -163,7 +176,7 @@ const indicador = 'h-0.5 w-full bg-current opacity-0 in-aria-[current]:opacity-1
     if (evento.key !== 'Escape') return;
     for (const header of abiertos()) {
       cambiar(header, false);
-      partes(header).boton?.focus();
+      partes(header).boton?.focus({ preventScroll: true });
     }
   });
 
