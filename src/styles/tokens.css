@@ -321,6 +321,7 @@
   --delay-palabra: 70ms; /* entre una palabra del titular y la siguiente */
   --duration-pantalla: 10s; /* lo que tarda cada pantalla de la tira en avanzar su propio ancho */
   --distancia-aparecer: 1rem; /* cuánto sube un bloque al aparecer */
+  --duration-recorrido: 700ms; /* lo que tarda el borde en rodear una tarjeta de caso */
 }
 
 /* Figma: Overline (Semi Bold 12, interlineado 140 %, letras +6 %, mayúsculas) */

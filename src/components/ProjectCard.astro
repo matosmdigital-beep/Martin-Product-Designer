@@ -57,6 +57,10 @@ const Titulo = nivel;
     Leer caso
     <Icono nombre="arrow-right" tamano={16} />
   </p>
+  {/* Borde que recorre la tarjeta al pasar el cursor. `pathLength="1"` hace que el trazo mida 1. */}
+  <svg class="borde" aria-hidden="true" focusable="false">
+    <rect pathLength="1"></rect>
+  </svg>
 </article>
 
 <style>
@@ -64,5 +68,45 @@ const Titulo = nivel;
   article:has(a:focus-visible) {
     outline: 2px solid var(--tema-focus);
     outline-offset: 4px;
+  }
+
+  /* Rodea la tarjeta por fuera (12 px) sin mover nada; el radio es concéntrico con el de la portada. */
+  .borde {
+    position: absolute;
+    top: calc(var(--spacing) * -3);
+    left: calc(var(--spacing) * -3);
+    width: calc(100% + var(--spacing) * 6);
+    height: calc(100% + var(--spacing) * 6);
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+  }
+  .borde rect {
+    x: 1px;
+    y: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    rx: calc(var(--spacing) * 6);
+    stroke: var(--tema-border-accent);
+    stroke-width: 2px;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    /* Invisible en reposo: se oculta cuando la línea ya se ha recogido. */
+    opacity: 0;
+    transition:
+      stroke-dashoffset var(--duration-recorrido) ease-in-out,
+      opacity 0s var(--duration-recorrido);
+  }
+  @media (hover: hover) {
+    article:hover .borde rect {
+      stroke-dashoffset: 0;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .borde rect {
+      transition: none;
+    }
   }
 </style>
