@@ -27,9 +27,12 @@
     color: inherit;
   }
 
-  /* Con el menú fijo, lo que se enfoca o se enlaza no queda tapado por él. */
-  html:has(body > [data-navbar][data-fijo]) {
-    scroll-padding-top: calc(var(--spacing) * 20);
+  /*
+   * El menú acompaña el scroll: lo que se enfoca o se enlaza en la página no queda tapado por él. Va en
+   * los destinos y no como scroll-padding de la página, que la haría saltar al enfocar el propio menú.
+   */
+  :where(main, main [id], :is(main, footer) :is(a, button, input, select, textarea, summary, [tabindex])) {
+    scroll-margin-top: calc(var(--spacing) * 20);
   }
 
   @media (prefers-reduced-motion: reduce) {

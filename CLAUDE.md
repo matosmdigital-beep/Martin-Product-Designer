@@ -94,6 +94,7 @@ public/                 favicon.svg/.ico, apple-touch-icon, icon-192/512, og-def
 - El wordmark gigante de `ContactCTA` hace la cortina azul enmascarada en las letras **solo al pasar el cursor** (pedido de Martín: nada al cargar). Es CSS (`mask` + `background-size`). En táctil, donde no hay cursor, la cortina pasa entera una vez en cada página al llegar con scroll (`cortinaDelWordmark`; 8 dic 2026).
 - El menú empieza con «Inicio» (pedido de Martín, ya en Figma); solo se marca como actual en la Home.
 - Sobre la portada, el menú tiene el fondo oscuro al 80 % (`velo-menu`) para no fundirse con la cortina azul (pedido de Martín, 8 dic 2026; igual en Figma).
+- El menú acompaña el scroll en todas las páginas (pedido de Martín, 8 dic 2026: así no hacen falta botones de «volver arriba»). En la Home es `fixed` y se vuelve sólido al pasar la portada (`data-solido`); en el resto, `sticky`.
 - Las cifras de la prueba social cuentan desde cero al entrar en pantalla (`<Metrica contar />`, pedido de Martín); las de los casos se quedan quietas.
 - Para que un bloque nuevo aparezca al entrar en pantalla, ponle `data-aparece` (en el contenedor, no en la sección con fondo, y sin anidar).
 - El logo, los iconos de `public/` y `og-default.png` usan el acento de Figma (rombo inclinado), no la flecha de cursor de los archivos de `../Logo Martín Product Designer`.
