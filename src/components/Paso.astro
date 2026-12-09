@@ -1,20 +1,69 @@
 ---
-/** Figma: Step (21:161). */
+/** Figma: Step (21:161). Un paso sobre su línea de tiempo: vertical en móvil, horizontal en escritorio. */
+import Icono from './Icono.astro';
+import type { NombreIcono } from '../lib/iconos';
+
 export interface Props {
   numero: string;
   titulo: string;
   descripcion: string;
+  icono: NombreIcono;
+  /** El último paso no lleva flecha hacia el siguiente. */
+  ultimo?: boolean | undefined;
   /** Nivel del título según la jerarquía de la página. */
   nivel?: 'h2' | 'h3' | 'h4' | undefined;
   class?: string | undefined;
 }
 
-const { numero, titulo, descripcion, nivel = 'h3', class: clase } = Astro.props;
+const { numero, titulo, descripcion, icono, ultimo = false, nivel = 'h3', class: clase } = Astro.props;
 const Titulo = nivel;
 ---
 
-<div class:list={['border-strong flex flex-col gap-2 border-t-2 pt-4', clase]}>
-  <p class="text-overline text-accent" aria-hidden="true">{numero}</p>
-  <Titulo class="text-h4 text-primary">{titulo}</Titulo>
-  <p class="text-body-s text-secondary">{descripcion}</p>
+<div class:list={['grid h-full grid-cols-[auto_1fr] grid-rows-[auto_1fr] gap-x-5 lg:grid-cols-1 lg:grid-rows-[auto_auto_1fr]', clase]}>
+  <Icono nombre={icono} tamano={48} class="text-icon-primary col-start-2 row-start-1 lg:col-start-1" />
+  <div class:list={['col-start-1 row-span-2 row-start-1 flex flex-col items-center gap-2 lg:row-span-1 lg:row-start-2 lg:mt-6 lg:flex-row lg:gap-3', { 'pb-2 lg:pb-0': !ultimo }]}>
+    <p class="border-accent bg-accent-subtle text-overline text-accent flex size-10 shrink-0 items-center justify-center rounded-full border" aria-hidden="true">
+      {numero}
+    </p>
+    {!ultimo && <span class="flecha" aria-hidden="true" />}
+  </div>
+  <div class:list={['col-start-2 row-start-2 flex flex-col gap-2 pt-4 lg:col-start-1 lg:row-start-3 lg:pt-5 lg:pr-6 lg:pb-0', { 'pb-10': !ultimo }]}>
+    <Titulo class="text-h4 text-primary">{titulo}</Titulo>
+    <p class="text-body-s text-secondary">{descripcion}</p>
+  </div>
 </div>
+
+<style>
+  /* Línea con punta hacia el paso siguiente: hacia abajo en móvil, hacia la derecha en escritorio. */
+  .flecha {
+    position: relative;
+    flex: 1;
+    border-inline-start: 1px solid var(--tema-border-accent);
+  }
+  .flecha::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -0.5px;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1px solid var(--tema-border-accent);
+    border-bottom: 1px solid var(--tema-border-accent);
+    translate: -50% 0;
+    rotate: 45deg;
+  }
+  @media (min-width: 64rem) {
+    .flecha {
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--tema-border-accent);
+    }
+    .flecha::after {
+      top: -0.5px;
+      right: 0;
+      bottom: auto;
+      left: auto;
+      translate: 0 -50%;
+      rotate: -45deg;
+    }
+  }
+</style>

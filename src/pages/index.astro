@@ -22,9 +22,10 @@ const proyectos = await obtenerProyectos();
 const casos = await obtenerCasos();
 const filas = await obtenerFilas();
 
-// Portadas de la franja de mockups, en el orden de Figma. Si un proyecto se oculta, se salta.
+// Portadas de la franja de mockups. Si un proyecto se oculta, se salta.
 const FRANJA = [
   'formularios-cambiarios-de-divisas',
+  'app-de-pagos-icetex',
   'portal-juridico-peru',
   'aprobacion-de-operaciones',
   'aprobacion-en-lote-guiada-por-datos',
@@ -115,8 +116,8 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
 
   {
     franja.length > 0 && (
-      <div data-tira>
-        <div class="franja overflow-hidden pt-8 lg:pt-16" aria-hidden="true">
+      <div class="relative" data-tira>
+        <div class="franja overflow-hidden py-8 lg:py-16" aria-hidden="true">
           <ul role="list" class="pista flex w-max" style={`--pantallas: ${mitad}`}>
             {tira.map(({ portada, repetida }) => (
               <li class:list={['w-73 shrink-0 pr-3 lg:w-150 lg:pr-6', { repetida }]}>
@@ -133,11 +134,9 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
             ))}
           </ul>
         </div>
-        <div class="contenedor flex justify-end py-4">
-          {/* Detiene la tira sin cursor (teclado, táctil). Sin animación o sin JavaScript no aparece. */}
-          <Boton tipo="secundario" tamano="s" class="motion-reduce:invisible noscript:invisible print:invisible" data-pausar-tira>
-            Pausar animación
-          </Boton>
+        {/* Para teclado y lectores de pantalla: solo se ve al enfocarlo. Con cursor basta pasar por encima y, en táctil, tocar la tira. */}
+        <div class="contenedor pointer-events-none absolute inset-x-0 bottom-2 flex justify-end opacity-0 focus-within:pointer-events-auto focus-within:opacity-100 motion-reduce:hidden noscript:hidden lg:bottom-4 print:hidden">
+          <Boton tipo="secundario" tamano="s" data-pausar-tira>Pausar animación</Boton>
         </div>
       </div>
     )
@@ -227,10 +226,16 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
       <section class="py-section lg:py-section-xl" data-tema="oscuro" aria-labelledby="titulo-proceso">
         <div class="contenedor" data-aparece>
           <EncabezadoSeccion id="titulo-proceso" overline="03 · Proceso" titulo="Cómo trabajo" />
-          <ol role="list" class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <ol role="list" class="mt-10 lg:mt-16 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:gap-4">
             {pasos.map((paso, i) => (
               <li>
-                <Paso numero={dosCifras(i + 1)} titulo={paso.titulo} descripcion={paso.descripcion} />
+                <Paso
+                  numero={dosCifras(i + 1)}
+                  titulo={paso.titulo}
+                  descripcion={paso.descripcion}
+                  icono={paso.icono}
+                  ultimo={i === pasos.length - 1}
+                />
               </li>
             ))}
           </ol>
@@ -320,10 +325,13 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
   // Delegado en document: sigue valiendo tras las transiciones del ClientRouter sin inicializarse dos veces.
   document.addEventListener('click', (evento) => {
     if (!(evento.target instanceof Element)) return;
-    const boton = evento.target.closest('[data-pausar-tira]');
-    const tira = boton?.closest('[data-tira]');
-    if (!boton || !tira) return;
-    boton.textContent = tira.toggleAttribute('data-pausada') ? 'Reanudar animación' : 'Pausar animación';
+    const tira = evento.target.closest('[data-tira]');
+    if (!tira) return;
+    // Sobre las pantallas solo cuenta el toque: con cursor ya se detienen al pasar por encima.
+    if (!evento.target.closest('[data-pausar-tira]') && !window.matchMedia('(hover: none)').matches) return;
+    const pausada = tira.toggleAttribute('data-pausada');
+    const boton = tira.querySelector('[data-pausar-tira]');
+    if (boton) boton.textContent = pausada ? 'Reanudar animación' : 'Pausar animación';
   });
 </script>
 
@@ -369,16 +377,28 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
       animation-delay: calc(var(--delay-texto) + var(--orden, 0) * var(--delay-palabra));
     }
 
-    /* En marcha, la franja va de borde a borde y se detiene al pasar el cursor. */
+    /* En marcha, la franja va de borde a borde. */
     .franja {
       padding-inline-start: 0;
     }
     .pista {
       animation: marquesina calc(var(--pantallas) * var(--duration-pantalla)) linear infinite;
     }
-    .franja:hover .pista,
     [data-pausada] .pista {
       animation-play-state: paused;
+    }
+  }
+
+  /* Con cursor se detiene al pasar por encima; en táctil, al tocarla (script de arriba). */
+  @media (hover: hover) {
+    .franja:hover .pista {
+      animation-play-state: paused;
+    }
+  }
+  /* iOS solo envía el clic delegado a lo que parece pulsable. */
+  @media (hover: none) {
+    .franja {
+      cursor: pointer;
     }
   }
 

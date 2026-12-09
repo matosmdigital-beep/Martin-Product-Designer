@@ -228,7 +228,20 @@ export default config({
           { label: 'Trabajo seleccionado' },
         ),
         pasos: fields.array(
-          fields.object({ titulo: obligatorio('Título'), descripcion: parrafo('Descripción') }),
+          fields.object({
+            titulo: obligatorio('Título'),
+            descripcion: parrafo('Descripción'),
+            icono: fields.select({
+              label: 'Icono',
+              options: [
+                { label: 'Investigación (lupa con persona)', value: 'search-user' },
+                { label: 'Prototipo (pantallas y cursor)', value: 'prototype' },
+                { label: 'Sistema de diseño (bloques)', value: 'blocks' },
+                { label: 'Datos (gráfica y ojo)', value: 'insights' },
+              ],
+              defaultValue: 'search-user',
+            }),
+          }),
           { label: 'Cómo trabajo', itemLabel: (props) => props.fields.titulo.value },
         ),
         ia: fields.object(
