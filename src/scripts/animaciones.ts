@@ -10,8 +10,6 @@ import { animate } from 'motion/mini';
 
 /** Ampliación de la foto de la portada cuando termina de salir de la pantalla. */
 const ZOOM_PORTADA = 1.08;
-/** Duración (s) y curva del menú sólido al entrar y salir: las de --duration-base y --ease-out. */
-const MENU = { duration: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] };
 /** Lo que tarda (ms) una cifra en contar de cero a su valor. */
 const DURACION_CONTEO = 1600;
 
@@ -130,55 +128,20 @@ function zoomDeLaPortada(portada: HTMLElement) {
   });
 }
 
-/** El menú va transparente encima de la portada; al pasarla se queda fijo arriba con fondo sólido. */
+/** El menú va semitransparente encima de la portada y se vuelve sólido al pasarla. */
 function menuSobreLaPortada(portada: HTMLElement) {
   const menu = document.querySelector<HTMLElement>('body > [data-navbar]');
   if (!menu) return;
 
-  let fijo = false;
-  let animacion: ReturnType<typeof animate> | undefined;
-
-  const detener = () => {
-    animacion?.cancel();
-    animacion = undefined;
-    menu.style.removeProperty('translate');
-  };
-
-  const cambiar = (pasada: boolean) => {
-    if (pasada === fijo) return;
-    fijo = pasada;
-    detener();
-
-    if (pasada) {
-      menu.setAttribute('data-fijo', '');
-      if (movimientoReducido.matches) return;
-      animacion = animate(menu, { translate: ['0 -100%', '0 0'] }, MENU);
-      void animacion.then(() => fijo && detener());
-    } else if (movimientoReducido.matches) {
-      menu.removeAttribute('data-fijo');
-    } else {
-      animacion = animate(menu, { translate: ['0 0', '0 -100%'] }, MENU);
-      void animacion.then(() => {
-        if (fijo) return;
-        menu.removeAttribute('data-fijo');
-        detener();
-      });
-    }
-  };
-
   // «Pasada»: el borde inferior de la portada ya quedó por encima del alto del menú.
   const observador = new IntersectionObserver(
     ([entrada]) => {
-      if (entrada) cambiar(!entrada.isIntersecting && entrada.boundingClientRect.top < 0);
+      if (entrada) menu.toggleAttribute('data-solido', !entrada.isIntersecting && entrada.boundingClientRect.top < 0);
     },
     { rootMargin: `-${menu.offsetHeight}px 0px 0px 0px` },
   );
   observador.observe(portada);
-
-  desmontar.push(() => {
-    observador.disconnect();
-    detener();
-  });
+  desmontar.push(() => observador.disconnect());
 }
 
 function iniciar() {

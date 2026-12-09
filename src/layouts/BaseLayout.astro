@@ -47,7 +47,7 @@ const { cabecera = 'oscura', creditoPie, ...seo } = Astro.props;
     >
       Saltar al contenido
     </a>
-    <Header transparente={cabecera === 'transparente'} tema="oscuro" />
+    <Header transparente={cabecera === 'transparente'} tema="oscuro" acompana />
     <main id="contenido" tabindex="-1" class="flex flex-1 flex-col focus:outline-none" transition:animate="fade">
       <slot />
     </main>
