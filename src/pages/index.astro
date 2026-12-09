@@ -226,10 +226,16 @@ const columnasIa = 'lg:grid lg:grid-cols-[256fr_456fr_424fr] lg:gap-8';
       <section class="py-section lg:py-section-xl" data-tema="oscuro" aria-labelledby="titulo-proceso">
         <div class="contenedor" data-aparece>
           <EncabezadoSeccion id="titulo-proceso" overline="03 · Proceso" titulo="Cómo trabajo" />
-          <ol role="list" class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <ol role="list" class="mt-10 lg:mt-16 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:gap-4">
             {pasos.map((paso, i) => (
               <li>
-                <Paso numero={dosCifras(i + 1)} titulo={paso.titulo} descripcion={paso.descripcion} />
+                <Paso
+                  numero={dosCifras(i + 1)}
+                  titulo={paso.titulo}
+                  descripcion={paso.descripcion}
+                  icono={paso.icono}
+                  ultimo={i === pasos.length - 1}
+                />
               </li>
             ))}
           </ol>
